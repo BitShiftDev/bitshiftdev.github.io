@@ -11,7 +11,7 @@ Oben stehen alle vier Programme, darunter hat jedes einen Abschnitt mit eigener 
 | `style.css` | Gestaltung, hell und dunkel nach Systemeinstellung |
 | `js/regeln.js`, `js/detective.js`, `js/log.js` | Maven Detective: Regelkatalog, Diagnose, Oberfläche |
 | `js/vault.js` | Mycel: Notizen, Links und Karte |
-| `js/tag.js` | Daylane: Mails in den Tag legen |
+| `js/tag.js` | Daylane: Zeitspur, „Angekommen“ und freie Lücken |
 | `js/folien.js` | SlideHTML: Präsentation |
 | `bilder/` | Logos der Programme, Myko und Vorschaubild für geteilte Links |
 | `schriften/` | Schibsted Grotesk und JetBrains Mono (SIL Open Font License) |
