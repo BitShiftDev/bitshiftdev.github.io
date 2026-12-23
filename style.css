@@ -427,24 +427,171 @@ button:not(:disabled) {
   margin-top: 12px;
 }
 
-.befund dt {
-  margin-top: 16px;
-  color: var(--leise);
-  font-size: 15px;
+/* Diagnose-Karte: Aufbau und Farben wie im Plugin (DiagnosisCard, DetectiveColors) */
+.befund {
+  --karte: #fff;
+  --rand-karte: #d3d5db;
+  --neben: #5e6270;
+  --verweis: #2c5cba;
+  --sicher: #ddf3e2;
+  --unsicher: #fff1d6;
+  --code-grund: #f2f3f5;
 }
 
-.befund dd {
+#befund-leer {
+  color: var(--leise);
+}
+
+#befund-karte {
+  padding: 16px 18px 6px;
+  border: 1px solid var(--rand-karte);
+  border-radius: 10px;
+  background: var(--karte);
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+#befund-karte > * + * {
+  margin-top: 14px;
+}
+
+#befund,
+#befund-karte h5 {
+  position: relative;
+  padding-left: 26px;
   overflow-wrap: anywhere;
 }
 
-.befund #beleg {
-  display: -webkit-box;
-  overflow: hidden;
-  margin-top: 2px;
-  font: 14px/1.6 var(--code);
+#befund {
+  font-size: 19px;
+}
+
+#befund-karte h5 {
+  margin: 0;
+  font-size: 16px;
+  line-height: inherit;
+}
+
+/* Rotes Ausrufezeichen, grüner Haken, blaues i: die Zeichen der IDE */
+#befund::before,
+#befund-karte h5::before {
+  content: "!";
+  position: absolute;
+  top: 0.18em;
+  left: 0;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: #d64550;
+  color: #fff;
+  font: 700 12px/17px "Schibsted Grotesk", sans-serif;
+  text-align: center;
+}
+
+[data-art="gruen"] #befund::before {
+  content: "✓";
+  background: #2e7d46;
+}
+
+#befund-karte h5::before {
+  content: "i";
+  background: #3574f0;
+}
+
+#befund-karte header p {
+  margin: 6px 0 0 26px;
+  color: var(--neben);
+  font-size: 15px;
+}
+
+#befund-zeit {
+  white-space: nowrap;
+}
+
+.etikett {
+  display: inline-block;
+  margin-right: 4px;
+  padding: 1px 10px;
+  border-radius: 99px;
+  background: var(--sicher);
+  color: var(--tinte);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.etikett[data-art="wahrscheinlich"] {
+  background: var(--unsicher);
+}
+
+#ursache {
+  font-size: 17px;
+  overflow-wrap: anywhere;
+}
+
+#befund-karte ul {
+  margin: 4px 0 0 26px;
+  padding-left: 1.1em;
+  list-style: disc;
+}
+
+#belege summary,
+#befund-fuss button,
+#befund-fuss a {
+  min-height: 44px;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--verweis);
+  line-height: 44px;
+  text-decoration: none;
+}
+
+#belege summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#befund-karte > #belege,
+#befund-karte > #belege + p {
+  margin-top: 4px;
+}
+
+#befund-fuss :is(button, a):hover {
+  text-decoration: underline;
+}
+
+#befund-fuss a {
+  display: inline-block;
+}
+
+#belege pre {
+  margin-bottom: 8px;
+  padding: 6px 10px;
+  background: var(--code-grund);
+  font: 14px/1.5 var(--code);
   font-variant-ligatures: none;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+#befund-fuss {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 10px;
+  color: var(--neben);
+  line-height: 44px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .befund {
+    --karte: #191a1c;
+    --rand-karte: #43454a;
+    --neben: #a4a7ae;
+    --verweis: #7fa9fb;
+    --sicher: #2d4733;
+    --unsicher: #4d3b1f;
+    --code-grund: #2b2d30;
+  }
 }
 
 .kleingedruckt {
@@ -454,77 +601,275 @@ button:not(:disabled) {
   margin-top: 40px;
 }
 
-/* Mycel */
+/* Mycel: Farben und Maße wie in der App (waldboden.css, design.css, mini-map.css) */
 
 .vault {
+  --m-flaeche: #fff;
+  --m-rahmen: #f0f5ee;
+  --m-linie: #d9e1d9;
+  --m-text: #17261e;
+  --m-leise: #57675d;
+  --m-akzent: #e6a93d;
+  --m-verweis: #7e5310;
+  --m-marker: #fbe3ae;
+  --m-nav: #1d3a2c;
+  --m-nav-hoch: #2b4d3c;
+  --m-nav-text: #eef4ea;
+  --m-nav-leise: #b3c6b6;
+
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template: minmax(0, 640px) auto / 218px minmax(0, 1fr) 252px;
   margin-top: 16px;
   overflow: hidden;
-  border: 1px solid var(--linie);
+  border: 1px solid var(--m-linie);
+  border-radius: 12px;
+  background: var(--m-flaeche);
+  color: var(--m-text);
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.vault :focus-visible {
+  outline-color: var(--m-verweis);
+  outline-offset: -2px;
+}
+
+.vault button {
+  border: 0;
   border-radius: 8px;
+  background: none;
+  text-align: left;
+}
+
+.vault .symbol {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.seite {
+  grid-row: 1 / 3;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 0 10px 10px;
+  overflow: auto;
+  background: var(--m-nav);
+  color: var(--m-nav-text);
+  scrollbar-color: var(--m-nav-hoch) transparent;
+}
+
+.seite :focus-visible {
+  outline-color: var(--m-akzent);
+}
+
+.vaultname {
+  padding: 14px 6px 10px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.suchzeile {
+  display: flex;
+  gap: 8px;
+}
+
+.suchzeile input,
+.suchzeile button {
+  height: 38px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--m-nav-hoch);
+  color: inherit;
+}
+
+.suchzeile input {
+  flex: 1;
+  min-width: 0;
+  padding: 0 10px;
+  font: inherit;
+  font-size: 16px;
+}
+
+.suchzeile input::placeholder {
+  color: var(--m-nav-leise);
+  opacity: 1;
+}
+
+.suchzeile button {
+  padding: 0 14px;
+  font-weight: 600;
+}
+
+.seite summary {
+  display: inline-block;
+  margin: 14px 0 0 -2px;
+  padding: 8px 12px;
+  border-bottom: 2px solid var(--m-akzent);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.seite summary::-webkit-details-marker {
+  display: none;
+}
+
+#myc-baum {
+  margin: 0 -10px;
+  padding: 10px 10px 0;
+  border-top: 1px solid rgb(238 244 234 / 0.18);
+}
+
+.ordner,
+.datei {
+  display: block;
+  width: 100%;
+  min-height: 32px;
+  padding: 5px 8px 5px 24px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.darin .datei {
+  padding-left: 40px;
+}
+
+.ordner {
+  position: relative;
+}
+
+.ordner::before {
+  content: "";
+  position: absolute;
+  top: 11px;
+  left: 9px;
+  width: 6px;
+  height: 6px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+
+.ordner[aria-expanded="false"]::before {
+  transform: rotate(-45deg);
+}
+
+:is(.ordner, .datei):hover {
+  background: var(--m-nav-hoch);
+}
+
+.vault .datei[aria-current] {
+  background: var(--m-akzent);
+  color: #1b2a21;
+  font-weight: 600;
+}
+
+.treffer p {
+  padding: 0 8px 8px 24px;
+  color: var(--m-nav-leise);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.vault mark {
+  border-radius: 2px;
+  background: var(--m-marker);
+  color: inherit;
+}
+
+.seite mark {
+  background: rgb(230 169 61 / 0.35);
+  color: var(--m-nav-text);
+}
+
+.nichts {
+  padding: 20px 8px;
+  color: var(--m-nav-leise);
+  font-size: 14px;
+  text-align: center;
+}
+
+.nichts img {
+  width: 66px;
+  height: auto;
+  margin: 0 auto 8px;
+}
+
+.nichts strong {
+  color: var(--m-nav-text);
 }
 
 .notiz {
   display: flex;
   flex-direction: column;
-  min-height: 420px;
-  padding: 24px 28px;
-  background: var(--blatt);
+  min-width: 0;
+  min-height: 0;
+}
+
+.reiter {
+  display: flex;
+  flex: none;
+  padding: 0 6px;
+  border-bottom: 1px solid var(--m-linie);
+  background: var(--m-rahmen);
+  font-weight: 600;
+}
+
+.reiter > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 42px;
+  padding: 0 12px;
+  border-bottom: 2px solid var(--m-akzent);
 }
 
 .notiz header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 12px;
+  padding: 2px 8px 2px 14px;
+  color: var(--m-leise);
 }
 
-.notiz h4 {
-  font-size: 24px;
-  overflow-wrap: anywhere;
+#notiz-pfad b {
+  color: var(--m-text);
+  font-weight: 400;
 }
 
-#notiz-text > * {
-  margin-top: 14px;
+#bearbeiten {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 10px;
 }
 
-#notiz-text ul {
-  padding-left: 1.2em;
-  list-style: disc;
+#bearbeiten:hover,
+.umfeld button:hover {
+  background: rgb(127 150 135 / 0.16);
 }
 
-#notiz-text code {
-  font: 0.92em var(--code);
-  font-variant-ligatures: none;
-}
-
-.verweis {
-  display: inline;
-  padding: 2px 0;
-  border: 0;
-  background: none;
-  color: var(--akzent);
-  font-weight: 600;
-  text-align: left;
-  text-decoration: underline 1px;
-  text-underline-offset: 0.22em;
-}
-
-.verweis:hover {
-  text-decoration-thickness: 2px;
-}
-
-.verweis.fehlt {
-  text-decoration-style: dashed;
+#notiz-text,
+#notiz-feld {
+  flex: 1;
+  min-height: 0;
+  padding: 12px 36px 36px;
+  overflow: auto;
+  font-size: 17px;
+  line-height: 1.6;
 }
 
 #notiz-feld {
-  flex: 1;
   width: 100%;
-  min-height: 300px;
-  margin-top: 14px;
-  padding: 0;
   border: 0;
   background: none;
   font: 16px/1.6 var(--code);
@@ -532,78 +877,291 @@ button:not(:disabled) {
   resize: none;
 }
 
-#notiz-feld:focus-visible {
-  outline-offset: 6px;
+.eigenschaften {
+  margin-bottom: 26px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--m-linie);
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+/* Aufklapp-Pfeil wie in den Programmen */
+:is(#belege, .eigenschaften) summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+:is(#belege, .eigenschaften) summary::-webkit-details-marker {
+  display: none;
+}
+
+:is(#belege, .eigenschaften) summary::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin: 0 3px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(-45deg);
+}
+
+:is(#belege, .eigenschaften)[open] summary::before {
+  transform: translateY(-2px) rotate(45deg);
+}
+
+.eigenschaften summary {
+  padding: 6px 0;
+  color: var(--m-leise);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.eigenschaften dl {
+  display: grid;
+  grid-template-columns: minmax(96px, 130px) minmax(0, 1fr);
+}
+
+.eigenschaften dt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--m-leise);
+}
+
+.eigenschaften dd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+}
+
+.marke {
+  padding: 3px 10px;
+  border-radius: 99px;
+  background: #e5ece3;
+}
+
+.marke.tag,
+.schlagwort {
+  background: rgb(230 169 61 / 0.15);
+  color: var(--m-verweis);
+}
+
+#notiz-text h4 {
+  margin-bottom: 14px;
+  font-size: 28px;
+  overflow-wrap: anywhere;
+}
+
+#notiz-text h5 {
+  margin: 28px 0 8px;
+  font-size: 21px;
+  line-height: 1.25;
+}
+
+#notiz-text :is(p, ul) + :is(p, ul, img),
+#notiz-text img + p {
+  margin-top: 14px;
+}
+
+#notiz-text ul {
+  padding-left: 1.3em;
+  list-style: disc;
+}
+
+#notiz-text code {
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--m-rahmen);
+  font: 0.9em var(--code);
+  font-variant-ligatures: none;
+}
+
+.verweis {
+  color: var(--m-verweis);
+  text-decoration: underline 1px;
+  text-underline-offset: 2px;
+}
+
+.verweis:hover {
+  text-decoration-thickness: 2px;
+}
+
+.verweis.fehlt {
+  opacity: 0.75;
 }
 
 .umfeld {
   display: flex;
   flex-direction: column;
-  border-left: 1px solid var(--linie);
+  min-width: 0;
+  min-height: 0;
+  border-left: 1px solid var(--m-linie);
+  background: var(--m-rahmen);
 }
 
-.karte {
-  position: relative;
+.umfeld-inhalt {
   flex: 1;
-  min-height: 330px;
+  min-height: 0;
+  padding: 12px 12px 24px;
+  overflow: auto;
 }
 
-.karte svg {
+.umfeld section + section {
+  margin-top: 18px;
+}
+
+.umfeld h4 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 16px;
+}
+
+.menge {
+  padding: 1px 7px;
+  border-radius: 99px;
+  background: rgb(127 150 135 / 0.2);
+  color: var(--m-leise);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+#karte {
+  position: relative;
+  max-width: 420px;
+  margin: 0 auto;
+  height: 190px;
+  overflow: hidden;
+}
+
+#karte svg {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+  overflow: visible;
 }
 
-.karte line {
-  stroke: var(--akzent);
-  stroke-opacity: 0.4;
-  vector-effect: non-scaling-stroke;
+#karte path {
+  fill: none;
+  stroke: var(--m-text);
+  stroke-opacity: 0.32;
+  stroke-width: 1.6;
+  stroke-linecap: round;
 }
 
-.knoten {
+.vault .knoten {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  min-height: 44px;
-  padding: 9px 12px;
-  border: 1px solid var(--linie);
-  border-radius: 6px;
-  background: var(--blatt);
-  font-size: 15px;
-  line-height: 24px;
-  white-space: nowrap;
-  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: max-content;
+  padding: 0;
+  background: none;
+  font-size: 13px;
+  line-height: 1.2;
+  text-align: center;
+  transform: translate(-50%, -8px);
 }
 
-button.knoten:hover {
-  border-color: var(--akzent);
+.knoten i {
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--m-rahmen);
+  border-radius: 50%;
+  background: var(--m-text) padding-box;
 }
 
-.knoten.mitte {
-  border-color: var(--akzent);
-  background: var(--akzent);
-  color: var(--auf-akzent);
+.knoten span {
+  padding: 0 3px;
+  border-radius: 5px;
+  background: var(--m-rahmen);
+}
+
+/* Trefferfläche rund um Punkt und Namen */
+button.knoten::after {
+  content: "";
+  position: absolute;
+  inset: -6px -4px;
+}
+
+button.knoten:hover span {
+  text-decoration: underline;
+}
+
+.vault .knoten.mitte {
+  font-weight: 700;
+  transform: translate(-50%, -12px);
+}
+
+.mitte i {
+  width: 22px;
+  height: 22px;
+  background-color: var(--m-akzent);
+}
+
+#myc-rest {
+  color: var(--m-leise);
+  text-align: center;
+}
+
+#myc-gliederung button {
+  display: block;
+  width: 100%;
+  min-height: 32px;
+  padding: 4px 8px;
+  color: var(--m-leise);
+}
+
+#myc-gliederung .tiefer {
+  padding-left: 24px;
+}
+
+.eintrag {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+}
+
+.eintrag button {
+  padding: 5px 4px;
   font-weight: 600;
 }
 
-.knoten.fehlt {
-  border-style: dashed;
+.eintrag small {
+  color: var(--m-leise);
+  font-size: 13px;
 }
 
-.mykos-ecke {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  min-height: 76px;
-  padding: 0 20px 14px;
-  color: var(--leise);
-  font-size: 16px;
+.eintrag .menge {
+  margin-left: auto;
 }
 
-.mykos-ecke img {
-  width: 44px;
-  height: 46px;
+.stelle {
+  padding: 0 4px 8px 12px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.stelle.eigenschaft {
+  color: var(--m-leise);
+  font-style: italic;
+}
+
+.vault .stand {
+  grid-column: 2 / 4;
+  padding: 5px 14px;
+  border-top: 1px solid var(--m-linie);
+  background: var(--m-rahmen);
+  color: var(--m-leise);
+  font-size: 13px;
+  text-align: right;
 }
 
 .unter-vault {
@@ -616,7 +1174,48 @@ button.knoten:hover {
 }
 
 .unter-vault p {
-  max-width: 38em;
+  max-width: 44em;
+}
+
+@media (prefers-color-scheme: dark) {
+  .vault {
+    --m-flaeche: #18201b;
+    --m-rahmen: #111713;
+    --m-linie: #323e36;
+    --m-text: #e9efe6;
+    --m-leise: #a3b2a7;
+    --m-akzent: #ebb052;
+    --m-verweis: #edbf71;
+    --m-marker: #5d5530;
+    --m-nav: #0d1912;
+    --m-nav-hoch: #1e3026;
+    --m-nav-text: #e6eee2;
+    --m-nav-leise: #9fb3a4;
+  }
+
+  .marke {
+    background: #243029;
+  }
+}
+
+@media (max-width: 1000px) {
+  .vault {
+    grid-template: 560px auto auto / 218px minmax(0, 1fr);
+  }
+
+  .umfeld {
+    grid-column: 1 / 3;
+    border-top: 1px solid var(--m-linie);
+    border-left: 0;
+  }
+
+  .seite {
+    grid-row: 1;
+  }
+
+  .vault .stand {
+    grid-column: 1 / 3;
+  }
 }
 
 /* Daylane: Farben, Maße und Formen wie in der App (lane-theme.css, lane-track.css) */
@@ -1200,81 +1799,440 @@ button.knoten:hover {
   outline-color: var(--bg);
 }
 
-/* SlideHTML */
+/* SlideHTML: Editor und Standard-Theme wie im Programm (styles.css, templates.ts) */
 
-.buehne {
-  container-type: inline-size;
-}
+.editor {
+  --e-flaeche: #fff;
+  --e-seite: #fafafa;
+  --e-grund: #e9e9ec;
+  --e-taste: #f4f4f5;
+  --e-linie: #e4e4e7;
+  --e-feld: #d4d4d8;
+  --e-text: #18181b;
+  --e-leise: #52525b;
+  --e-akzent: #2563eb;
 
-.deck {
-  display: flex;
-  overflow-x: auto;
-  border: 1px solid var(--linie);
+  /* Standard-Theme der Folien, in hell und dunkel gleich */
+  --color-background: #fff;
+  --color-text: #1d2433;
+  --color-muted: #667085;
+  --color-surface: #f2f4f8;
+  --color-accent: #2f6fde;
+  --color-accent-2: #f2a541;
+
+  position: relative;
+  display: grid;
+  grid-template: auto minmax(0, 520px) auto / 168px minmax(0, 1fr) 268px;
+  margin-top: 16px;
+  overflow: hidden;
+  border: 1px solid var(--e-feld);
   border-radius: 8px;
-  background: var(--blatt);
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
+  background: var(--e-flaeche);
+  color: var(--e-text);
+  font-size: 15px;
+  line-height: 1.4;
 }
 
-.deck::-webkit-scrollbar {
+.editor :focus-visible {
+  outline-color: var(--e-akzent);
+  outline-offset: 1px;
+}
+
+.editor h4 {
+  color: var(--e-leise);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.leiste {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--e-linie);
+}
+
+.leiste p {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.leiste button,
+.steuerung button {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--e-feld);
+  border-radius: 6px;
+  background: none;
+}
+
+.leiste button:hover {
+  background: var(--e-taste);
+}
+
+.leiste .blau {
+  border-color: #2563eb;
+  background: #2563eb;
+  color: #fff;
+  font-weight: 600;
+}
+
+.leiste .blau:hover {
+  background: #1d4ed8;
+}
+
+.folienliste {
+  min-height: 0;
+  padding: 12px;
+  overflow: auto;
+  border-right: 1px solid var(--e-linie);
+  background: var(--e-seite);
+}
+
+#folien-klein {
+  margin-top: 8px;
+}
+
+#folien-klein li {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+  color: var(--e-leise);
+  font-size: 13px;
+}
+
+#folien-klein li > span {
+  width: 1ch;
+}
+
+#folien-klein button {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--e-feld);
+  border-radius: 4px;
+  background: none;
+}
+
+#folien-klein [aria-current] {
+  outline: 2px solid var(--e-akzent);
+  outline-offset: -1px;
+}
+
+.flaeche {
+  display: grid;
+  align-items: center;
+  min-width: 0;
+  padding: 28px;
+  background: var(--e-grund);
+}
+
+.blatt-rahmen {
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.16);
+}
+
+/* Folien: feste Größe in Pixeln, als Ganzes verkleinert */
+.folien {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  text-align: left;
+}
+
+.slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 960px;
+  height: 540px;
+  overflow: hidden;
+  background: var(--color-background);
+  color: var(--color-text);
+  transform: scale(var(--massstab, 0.5));
+  transform-origin: 0 0;
+}
+
+.slide[hidden] {
   display: none;
 }
 
-.folie {
+.slide .el {
+  position: absolute;
+  overflow-wrap: break-word;
+}
+
+.slide :is(h1, h2, h3) {
+  margin: 0;
+  color: inherit;
+  letter-spacing: normal;
+  line-height: 1.1;
+}
+
+.slide h1 {
+  font-size: 112px;
+}
+
+.slide h2 {
+  font-size: 72px;
+}
+
+.slide :is(p, li) {
+  font-size: 40px;
+  line-height: 1.35;
+}
+
+.slide :is(ul, ol) {
+  padding-left: 1.2em;
+  font-size: 40px;
+  list-style: disc;
+}
+
+.slide ol {
+  list-style: decimal;
+}
+
+.slide[data-layout="title"] [data-placeholder="title"] {
+  color: var(--color-accent);
+}
+
+.slide[data-layout="title"] [data-placeholder="subtitle"] {
+  color: var(--color-muted);
+}
+
+.slide[data-layout="section"] {
+  background: var(--color-accent);
+  color: #fff;
+}
+
+#folien .el {
+  cursor: pointer;
+  user-select: none;
+}
+
+#folien .el:focus-visible,
+#folien .el:hover {
+  outline: 2px dashed #2563eb;
+}
+
+#folien .slide .gewaehlt {
+  outline: 3px solid #2563eb;
+  cursor: move;
+  touch-action: none;
+}
+
+#folien .slide[data-layout="section"] .el:is(:hover, :focus-visible, .gewaehlt) {
+  outline-color: #fff;
+}
+
+.gewaehlt::after {
+  content: attr(data-masse);
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 6px);
+  padding: 4px 12px;
+  border-radius: 6px;
+  background: #2563eb;
+  color: #fff;
+  font-size: 22px;
+  line-height: 28px;
+}
+
+.inspektor {
+  min-height: 0;
+  padding: 14px 16px;
+  overflow: auto;
+  border-left: 1px solid var(--e-linie);
+}
+
+.inspektor > p:only-child,
+.inspektor .hinweis {
+  color: var(--e-leise);
+}
+
+.inspektor section {
+  margin-top: 16px;
+}
+
+.inspektor section > :not(h4) {
+  margin-top: 8px;
+}
+
+.inspektor .hinweis {
+  font-size: 13px;
+}
+
+.masse {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.masse label {
   display: flex;
-  flex: none;
-  flex-direction: column;
-  justify-content: center;
-  gap: 24px;
+  align-items: center;
+  gap: 6px;
+  color: var(--e-leise);
+}
+
+.inspektor :is(input, select, textarea) {
   width: 100%;
   min-width: 0;
-  aspect-ratio: 2 / 1;
-  padding: 8cqw;
-  background: var(--blatt);
-  scroll-snap-align: start;
+  min-height: 36px;
+  padding: 0 8px;
+  border: 1px solid var(--e-feld);
+  border-radius: 6px;
+  background: var(--e-flaeche);
+  color: var(--e-text);
+  font: inherit;
+  font-size: 16px;
 }
 
-.folie h3 {
-  max-width: 14em;
-  color: var(--akzent);
-  font-size: max(30px, 5cqw);
-  line-height: 1.12;
-  letter-spacing: -0.02em;
-}
-
-.folie p {
-  max-width: 30em;
-  font-size: max(17px, 2.1cqw);
-  line-height: 1.45;
-}
-
-.folie pre {
-  overflow: hidden;
-  font: max(13px, 1.5cqw) / 1.6 var(--code);
+.inspektor textarea {
+  display: block;
+  padding: 8px;
+  font: 14px/1.5 var(--code);
   font-variant-ligatures: none;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
+  resize: vertical;
 }
 
-.deck:fullscreen .folie {
-  aspect-ratio: auto;
+.farben {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.farben button {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--e-feld);
+  border-radius: 50%;
+}
+
+.farben [aria-pressed="true"] {
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 2px var(--e-akzent);
+}
+
+.editor > .stand {
+  grid-column: 1 / -1;
+  padding: 5px 14px;
+  border-top: 1px solid var(--e-linie);
+  background: var(--e-seite);
+  color: var(--e-leise);
+  font-size: 13px;
+}
+
+.abspielen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: #000;
+  color: #f4f4f5;
+}
+
+.abspielen[hidden] {
+  display: none;
+}
+
+.schirm {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  min-height: 0;
+  overflow: hidden;
+  cursor: pointer;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+/* Während der Wiedergabe liegt der Fokus immer hier, ein Rahmen läge nur auf der Folie. */
+.schirm:focus-visible {
+  outline: none;
 }
 
 .steuerung {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-top: 12px;
+  padding: 8px 12px;
+  border-top: 1px solid #27272a;
+}
+
+.steuerung button {
+  border-color: #3f3f46;
+  background: #1c1c1f;
+}
+
+.steuerung button:disabled {
+  opacity: 0.4;
 }
 
 .steuerung output {
-  min-width: 4em;
+  min-width: 3.5em;
   text-align: center;
   font-variant-numeric: tabular-nums;
 }
 
-.steuerung #folie-voll {
+#folie-ende {
   margin-left: auto;
+}
+
+@media (prefers-color-scheme: dark) {
+  .editor {
+    --e-flaeche: #1f1f23;
+    --e-seite: #1c1c1f;
+    --e-grund: #111113;
+    --e-taste: #27272a;
+    --e-linie: #2e2e33;
+    --e-feld: #3f3f46;
+    --e-text: #f4f4f5;
+    --e-leise: #a1a1aa;
+    --e-akzent: #60a5fa;
+  }
+}
+
+@media (max-width: 1000px) {
+  .editor {
+    grid-template: auto / minmax(0, 1fr);
+  }
+
+  .folienliste {
+    padding-bottom: 6px;
+    border: 0;
+  }
+
+  #folien-klein {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  #folien-klein li {
+    gap: 5px;
+    margin: 0 0 6px;
+  }
+
+  .flaeche {
+    padding: 20px 14px;
+  }
+
+  /* Die Tasten stehen direkt unter der Folie, nicht am Ende des hohen Editors. */
+  .abspielen:not(:fullscreen) .schirm {
+    flex: none;
+    aspect-ratio: 4 / 3;
+  }
+
+  .inspektor {
+    border: 0;
+  }
 }
 
 /* Kontakt und Fuß */
@@ -1344,7 +2302,6 @@ button.knoten:hover {
 
 @media (max-width: 760px) {
   .arbeitsplatz,
-  .vault,
   .karten {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1391,14 +2348,98 @@ button.knoten:hover {
     font-size: 16px;
   }
 
-  .notiz {
-    min-height: 0;
-    padding: 20px;
+  .vault {
+    display: block;
+  }
+
+  .seite {
+    padding-bottom: 12px;
+    overflow: visible;
+  }
+
+  .suchzeile input,
+  .suchzeile button {
+    height: 44px;
+  }
+
+  .seite summary {
+    margin-top: 8px;
+    padding-block: 12px;
+  }
+
+  /* Auf dem Handy ist der Dateibaum zugeklappt, der Pfeil zeigt es. */
+  .seite summary::after {
+    content: "";
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin: 0 0 2px 10px;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    transform: rotate(-45deg);
+  }
+
+  .seite [open] > summary::after {
+    margin-bottom: 4px;
+    transform: rotate(45deg);
+  }
+
+  .ordner,
+  .datei,
+  .eintrag,
+  .eintrag button,
+  .suchzeile button {
+    min-height: 44px;
+  }
+
+  .ordner::before {
+    top: 17px;
+  }
+
+  #notiz-text,
+  #notiz-feld {
+    padding: 8px 18px 28px;
+  }
+
+  #notiz-feld {
+    flex: none;
+    height: 420px;
+  }
+
+  #myc-gliederung {
+    display: none;
+  }
+
+  .leiste {
+    flex-wrap: wrap;
+  }
+
+  .leiste p {
+    flex-basis: 100%;
+  }
+
+  .leiste button {
+    flex: 1;
   }
 
   .umfeld {
-    border-top: 1px solid var(--linie);
+    border-top: 1px solid var(--m-linie);
     border-left: 0;
+  }
+
+  .umfeld-inhalt {
+    padding-inline: 16px;
+  }
+
+  .masse :is(input),
+  .inspektor select,
+  .leiste button {
+    min-height: 44px;
+  }
+
+  .farben button {
+    width: 40px;
+    height: 40px;
   }
 
   /* Die Spur bleibt wie in der App waagerecht und lässt sich seitlich schieben. */
@@ -1423,9 +2464,5 @@ button.knoten:hover {
 
   .blatt .inhalt {
     padding: 16px;
-  }
-
-  .folie {
-    aspect-ratio: 1;
   }
 }

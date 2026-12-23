@@ -89,20 +89,33 @@
       </div>
 
       <div class="befund" aria-live="polite">
-        <h4 id="befund">Noch kein Log</h4>
-        <dl>
-          <div data-teil hidden><dt>Sicherheit</dt><dd id="sicherheit"></dd></div>
-          <div data-teil hidden><dt>Ursache</dt><dd id="ursache"></dd></div>
-          <div data-teil hidden><dt>Lösung</dt><dd id="loesung"></dd></div>
-          <div data-teil hidden><dt>Fundstelle im Log</dt><dd id="beleg"></dd></div>
-        </dl>
-        <p id="melden" class="links" hidden><a href="https://github.com/BitShiftDev/maven-detective/issues/new?template=misdiagnosis.yml">Fall melden, bitte vorher anonymisieren</a></p>
+        <p id="befund-leer">Noch keine Diagnose.</p>
+        <article id="befund-karte" hidden>
+          <header>
+            <h4 id="befund"></h4>
+            <p><span id="sicherheit" class="etikett"></span> <span id="befund-zeit"></span></p>
+          </header>
+          <p id="ursache"></p>
+          <div data-teil>
+            <h5>Von Hand</h5>
+            <ul><li id="loesung"></li></ul>
+          </div>
+          <details id="belege" data-teil>
+            <summary></summary>
+            <div></div>
+          </details>
+          <p id="befund-fuss">
+            <button type="button" id="kopieren">Bericht kopieren</button>
+            <span aria-hidden="true">·</span>
+            <a href="https://github.com/BitShiftDev/maven-detective/issues/new?template=misdiagnosis.yml">Falsch erkannt?</a>
+          </p>
+        </article>
       </div>
     </div>
 
     <div class="kleingedruckt">
-      <p>Das ist der Regelkatalog des Plugins. Er läuft komplett in deinem Browser. Dein Log bleibt bei dir.</p>
-      <p>Das Plugin geht weiter: Es sieht in settings.xml, JDK und lokalem Repository nach, ob der Verdacht stimmt. Viele Fehler behebt es auf Klick.</p>
+      <p>Das ist die Diagnose-Karte aus dem Plugin mit demselben Regelkatalog. Alles läuft in deinem Browser, dein Log bleibt bei dir. Meldest du eine falsche Diagnose, anonymisiere das Log bitte vorher.</p>
+      <p>Das Plugin geht weiter: Es sieht in settings.xml, JDK und lokalem Repository nach, ob der Verdacht stimmt, und zeigt, was sich seit dem letzten grünen Build geändert hat. Viele Fehler behebt es auf Klick.</p>
     </div>
     <div class="links">
       <a href="https://plugins.jetbrains.com/plugin/36131">Plugin installieren</a>
@@ -123,26 +136,45 @@
     <div class="probe">
     <h3>Meine Notizen über mich. Du kannst sie bearbeiten.</h3>
     <div class="vault">
+      <nav class="seite" aria-label="Notizen">
+        <p class="vaultname">Über mich</p>
+        <div class="suchzeile">
+          <input type="search" id="myc-suche" aria-label="Notizen durchsuchen" placeholder="Suchen …" autocomplete="off">
+          <button type="button" id="myc-neu">Neu</button>
+        </div>
+        <details id="myc-dateien" open>
+          <summary>Dateien</summary>
+          <div id="myc-baum"></div>
+        </details>
+      </nav>
       <article class="notiz">
+        <p class="reiter"><span id="notiz-tab">Timo</span></p>
         <header>
-          <h4 id="notiz-titel">Timo</h4>
-          <button type="button" class="taste" id="bearbeiten">Bearbeiten</button>
+          <p id="notiz-pfad"><b>Timo</b></p>
+          <button type="button" id="bearbeiten">Bearbeiten</button>
         </header>
-        <div id="notiz-text">
-          <p>Ich bin Timo Mielek, Softwareentwickler im dualen Studium der Wirtschaftsinformatik. Ich will wissen, wie etwas ganz unten funktioniert, bevor ich obendrauf baue.</p>
+        <div id="notiz-text" tabindex="0" role="region" aria-label="Notiz">
+          <p>Ich bin Softwareentwickler im dualen Studium der Wirtschaftsinformatik. Ich will wissen, wie etwas ganz unten funktioniert, bevor ich obendrauf baue.</p>
         </div>
         <textarea id="notiz-feld" aria-label="Notiz bearbeiten" hidden></textarea>
       </article>
-      <div class="umfeld">
-        <div id="karte" class="karte" role="group" aria-label="Verbundene Notizen"></div>
-        <div class="mykos-ecke">
-          <img id="myko" src="bilder/myko-winkt.svg" alt="" width="88" height="92">
-          <p id="myko-hinweis" aria-live="polite">Tipp auf einen Namen.</p>
+      <aside class="umfeld" aria-label="Umfeld der Notiz">
+        <p class="reiter"><span>Umfeld</span></p>
+        <div class="umfeld-inhalt" tabindex="0" role="region" aria-label="Umfeld">
+          <section id="myc-verbunden">
+            <h4>Verbunden mit <span class="menge" id="myc-anzahl"></span></h4>
+            <div id="karte"></div>
+            <p id="myc-rest"></p>
+          </section>
+          <section id="myc-gliederung"><h4>In dieser Notiz</h4><div></div></section>
+          <section id="myc-erwaehnt"><h4>Erwähnt in <span class="menge"></span></h4><div></div></section>
+          <section id="myc-links"><h4>Links <span class="menge"></span></h4><div></div></section>
         </div>
-      </div>
+      </aside>
+      <p class="stand" id="myc-stand"></p>
     </div>
     <div class="unter-vault">
-      <p>Notizen sind Textdateien, und Links halten sie zusammen. Was du hier änderst, ist beim Neuladen wieder weg. In Mycel liegt es als Datei auf deinem Rechner.</p>
+      <p>Das ist Mycel im Kleinen. Heute, Kalender, Eingang, die große Karte und Plugins gibt es nur im Programm selbst, und dort schreibst du direkt in der formatierten Notiz. Was du hier änderst, ist beim Neuladen wieder weg. In Mycel liegt es als Textdatei auf deinem Rechner.</p>
       <button type="button" class="taste" id="notizen-neu">Zurücksetzen</button>
     </div>
     <div class="links">
@@ -190,31 +222,56 @@
       </div>
     </header>
     <div class="probe">
-    <div class="buehne">
-      <div id="deck" class="deck" tabindex="0" role="group" aria-label="Präsentation über SlideHTML">
-        <section class="folie">
-          <h3>Dieser Abschnitt ist eine Präsentation.</h3>
-          <p>Wisch weiter oder nimm die Pfeiltasten.</p>
-        </section>
-        <section class="folie">
-          <h3>Eine Datei genügt.</h3>
-          <p>SlideHTML speichert Folien, Bilder und Abspieler in einer einzigen HTML-Datei. Wer sie öffnet, braucht nur einen Browser.</p>
-        </section>
-        <section class="folie">
-          <h3>So sieht Folie 2 im Quelltext aus.</h3>
-          <pre id="quelltext"></pre>
-        </section>
-        <section class="folie">
-          <h3>SlideHTML ist noch in Arbeit.</h3>
-          <p>Der Editor ist noch nicht öffentlich. Bis dahin zeigen diese vier Folien, wie das Ergebnis aussieht.</p>
-        </section>
+    <h3>Tipp einen Text an, ändere ihn und spiel die Folien ab.</h3>
+    <div class="editor" id="editor">
+      <div class="leiste">
+        <p>Vorstellung.slides.html</p>
+        <button type="button" id="vorschau">Vorschau</button>
+        <button type="button" id="praesentieren" class="blau" hidden>Präsentieren</button>
       </div>
-      <div class="steuerung">
-        <button type="button" class="taste" id="folie-zurueck" aria-label="Vorige Folie">&larr;</button>
-        <output id="folie-stand">1 / 4</output>
-        <button type="button" class="taste" id="folie-weiter" aria-label="Nächste Folie">&rarr;</button>
-        <button type="button" class="taste" id="folie-voll" hidden>Vollbild</button>
+      <div class="folienliste">
+        <h4>Folien</h4>
+        <ol id="folien-klein"></ol>
       </div>
+      <div class="flaeche">
+        <div class="blatt-rahmen">
+          <div class="folien" id="folien">
+            <section class="slide" data-layout="title">
+              <div class="el" data-id="e1" data-placeholder="title" style="left:80px; top:150px; width:800px; height:130px"><h1>SlideHTML</h1></div>
+              <div class="el" data-id="e2" data-placeholder="subtitle" style="left:80px; top:300px; width:800px; height:110px"><p>Präsentationen, die nur eine HTML-Datei sind.</p></div>
+            </section>
+            <section class="slide" data-layout="title-content" data-transition="fade">
+              <div class="el" data-id="e3" data-placeholder="title" style="left:60px; top:50px; width:840px; height:90px"><h2>Eine Datei genügt</h2></div>
+              <div class="el" data-id="e4" data-placeholder="body" data-anim="fade-in" style="left:60px; top:190px; width:840px; height:60px"><ul><li>Folien, Bilder und Abspieler in einem</li></ul></div>
+              <div class="el" data-id="e5" data-anim="fade-in" style="left:60px; top:275px; width:840px; height:60px"><ul><li>Zum Ansehen reicht ein Browser</li></ul></div>
+              <div class="el" data-id="e6" data-anim="fly-in" style="left:60px; top:360px; width:840px; height:60px"><ul><li>Der Editor öffnet sie wieder</li></ul></div>
+            </section>
+            <section class="slide" data-layout="title-content" data-transition="slide">
+              <div class="el" data-id="e7" data-placeholder="title" style="left:60px; top:50px; width:840px; height:90px"><h2>Ändere etwas</h2></div>
+              <div class="el" data-id="e8" data-placeholder="body" style="left:60px; top:190px; width:840px; height:180px"><p>Tipp diesen Text an. Du kannst ihn verschieben, umfärben und umschreiben.</p></div>
+            </section>
+            <section class="slide" data-layout="section" data-transition="zoom">
+              <div class="el" data-id="e9" data-placeholder="title" style="left:80px; top:170px; width:800px; height:90px"><h2>Noch in Arbeit</h2></div>
+              <div class="el" data-id="e10" data-anim="zoom-in" style="left:80px; top:290px; width:800px; height:110px"><p>Der Editor ist noch nicht öffentlich.</p></div>
+            </section>
+          </div>
+        </div>
+      </div>
+      <div class="inspektor" id="inspektor" aria-live="off"></div>
+      <p class="stand" id="folien-stand"></p>
+      <div class="abspielen" id="abspielen" hidden>
+        <div class="schirm" id="schirm" tabindex="0" role="group" aria-label="Präsentation"></div>
+        <div class="steuerung">
+          <button type="button" id="folie-zurueck" aria-label="Zurück">&larr;</button>
+          <output id="folie-stand"></output>
+          <button type="button" id="folie-weiter" aria-label="Weiter">&rarr;</button>
+          <button type="button" id="folie-ende">Beenden</button>
+        </div>
+      </div>
+    </div>
+    <div class="kleingedruckt">
+      <p>Das ist der Editor im Kleinen, mit dem Standard-Theme und den Animationen aus SlideHTML. Neue Folien, Formen, Bilder, Layouts und Sprechernotizen gibt es nur im Programm selbst.</p>
+      <p>Speichern heißt dort: eine einzige HTML-Datei, in der Folien, Bilder und Abspieler stecken. Wer sie öffnet, braucht nur einen Browser.</p>
     </div>
     </div>
   </section>

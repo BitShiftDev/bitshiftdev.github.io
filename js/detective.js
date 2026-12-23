@@ -10,6 +10,7 @@ const OHNE_WERT =
 const LAUFZEITFEHLER =
   /java\.lang\.(?:OutOfMemoryError|NoSuchMethodError|NoClassDefFoundError|UnsupportedClassVersionError)|There is insufficient memory for the Java Runtime/;
 const MAX_ZEILE = 5000;
+const MAX_BELEGE = 3;
 
 const regeln = REGELN.map((r) => ({
   ...r,
@@ -17,8 +18,6 @@ const regeln = REGELN.map((r) => ({
   extract: (r.extract ?? []).map((p) => new RegExp(p)),
   unless: (r.unless ?? []).map((p) => new RegExp(p)),
 }));
-
-export const ANZAHL_REGELN = regeln.length;
 
 /** Fehlerzeilen aus dem Log: { text, test, schwach }. */
 function lesen(log) {
@@ -95,15 +94,17 @@ function anwenden(regel, fehler, java) {
   if (regel.unless.some((u) => zeilen.some((z) => u.test(z)))) return null;
 
   let muster = null;
-  let beleg = null;
+  const belege = new Set();
   const werte = {};
   for (const p of regel.patterns) {
-    beleg = zeilen.find((z) => p.regex.test(z));
-    if (beleg !== undefined) {
+    const zeile = zeilen.find((z) => p.regex.test(z));
+    if (zeile === undefined) continue;
+    if (!muster) {
       muster = p;
-      uebernehmen(werte, p.regex.exec(beleg));
-      break;
+      uebernehmen(werte, p.regex.exec(zeile));
     }
+    // reine Klassennamen aus der Exception-Kette sind als Beleg wertlos
+    if (!belege.size || !/^[\w.$]+$/.test(zeile)) belege.add(zeile);
   }
   if (!muster) return null;
 
@@ -123,11 +124,12 @@ function anwenden(regel, fehler, java) {
   if (!fix && regel.id === "jdk-mismatch" && werte.required) fix = "Maven mit JDK {required} starten (JAVA_HOME oder Runner-JDK)";
   return {
     id: regel.id,
-    kategorie: regel.category,
+    kategorie: `#${regel.number} ${regel.category}`,
     sicher: (muster.confidence ?? regel.confidence) === "certain",
     ursache: einsetzen(muster.cause ?? regel.cause ?? `${regel.category}.`, werte),
     loesung: fix ? einsetzen(fix, werte) : null,
-    beleg,
+    belege: [...belege].slice(0, MAX_BELEGE),
+    java,
   };
 }
 
@@ -142,5 +144,13 @@ export function diagnose(log) {
       if (d) return d;
     }
   }
-  return { id: null, beleg: fehler[0].text };
+  return {
+    id: null,
+    kategorie: "Unbekannter Fehler",
+    sicher: false,
+    ursache: `Kein Eintrag im Fehlerkatalog passt. Erste Fehlermeldung: ${fehler[0].text}`,
+    loesung: "Als Testfall melden („Falsch erkannt“), damit der Katalog wächst",
+    belege: fehler.slice(0, MAX_BELEGE).map((f) => f.text),
+    java,
+  };
 }

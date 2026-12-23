@@ -1,4 +1,4 @@
-import { diagnose, ANZAHL_REGELN } from "./detective.js";
+import { diagnose } from "./detective.js";
 
 const BEISPIELE = {
   jdk: `Apache Maven 3.9.9
@@ -24,30 +24,70 @@ Java version: 17.0.13, vendor: Eclipse Adoptium
 const feld = document.getElementById("log");
 const $ = (id) => document.getElementById(id);
 
+const uhr = new Intl.DateTimeFormat("de", { hour: "2-digit", minute: "2-digit" });
+let bericht = "";
+
+/** Der Bericht, den das Plugin in die Zwischenablage legt, mit dem, was aus dem Log bekannt ist. */
+function alsBericht(d) {
+  return [
+    `### Maven-Build fehlgeschlagen: ${d.kategorie.replace(/^#\d+ /, "")}`,
+    `**Ursache** (${d.sicher ? "sicher" : "wahrscheinlich"}): ${d.ursache}`,
+    `**Belege**\n\n${d.belege.map((b) => `- \`${b.replaceAll("`", "'").slice(0, 300)}\``).join("\n")}`,
+    d.loesung && `**Vorgeschlagene Behebung:** ${d.loesung}`,
+    d.java && `**Umgebung**\n\n- JDK: ${d.java}`,
+    "_Erstellt mit Maven Detective_\n",
+  ].filter(Boolean).join("\n\n");
+}
+
+function karte({ art, titel, etikett, text, loesung, belege = [] }) {
+  $("befund-leer").hidden = true;
+  $("befund-karte").hidden = false;
+  $("befund-karte").dataset.art = art;
+  $("befund").textContent = titel;
+  $("sicherheit").textContent = etikett;
+  $("sicherheit").dataset.art = etikett;
+  $("befund-zeit").textContent = `Zwischenablage · ${uhr.format(new Date())}`;
+  $("ursache").textContent = text;
+  $("loesung").textContent = loesung ?? "";
+  $("loesung").closest("[data-teil]").hidden = !loesung;
+  $("belege").hidden = !belege.length;
+  $("belege").firstElementChild.textContent = `Belege (${belege.length})`;
+  $("belege").lastElementChild.replaceChildren(...belege.map((b) => {
+    const zeile = document.createElement("pre");
+    zeile.textContent = b;
+    return zeile;
+  }));
+  $("befund-fuss").hidden = art !== "rot";
+  $("kopieren").textContent = "Bericht kopieren";
+}
+
 function zeigen() {
   const log = feld.value;
   const d = log.trim() ? diagnose(log) : null;
-  const zeile = (id, text) => {
-    $(id).textContent = text ?? "";
-    $(id).closest("[data-teil]").hidden = !text;
-  };
-  if (!d) {
-    $("befund").textContent = log.trim() ? "Kein Fehler gefunden" : "Noch kein Log";
-    zeile("sicherheit", null);
-    zeile("ursache", log.trim()
-      ? "Ich finde keine Zeile mit [ERROR]. Kopier das Log am besten ganz, mit den letzten Zeilen."
-      : "Füg eins ein oder nimm ein Beispiel.");
-    zeile("loesung", null);
-    zeile("beleg", null);
-    $("melden").hidden = true;
-    return;
+  if (d) {
+    bericht = alsBericht(d);
+    karte({
+      art: "rot",
+      titel: d.kategorie,
+      etikett: d.sicher ? "sicher" : "wahrscheinlich",
+      text: d.ursache,
+      loesung: d.loesung,
+      belege: d.belege,
+    });
+  } else if (log.includes("BUILD SUCCESS")) {
+    karte({
+      art: "gruen",
+      titel: "Build grün",
+      etikett: "Referenz",
+      text: "Der Maven-Lauf war erfolgreich. Scheitert ein späterer Lauf, zeigt die Karte im Plugin, was sich seitdem geändert hat.",
+    });
+  } else {
+    $("befund-karte").hidden = true;
+    $("befund-leer").hidden = false;
+    $("befund-leer").textContent = log.trim()
+      ? "Das ist kein Maven-Log mit Fehlerzeilen ([ERROR]). Kopier das Log am besten ganz, mit den letzten Zeilen."
+      : "Noch keine Diagnose. Füg ein Log ein oder nimm ein Beispiel.";
   }
-  $("befund").textContent = d.id ? d.kategorie : "Unbekannter Fehler";
-  zeile("sicherheit", d.id && (d.sicher ? "sicher" : "wahrscheinlich"));
-  zeile("ursache", d.ursache ?? `Keine der ${ANZAHL_REGELN} Regeln passt auf dieses Log.`);
-  zeile("loesung", d.loesung);
-  zeile("beleg", d.beleg);
-  $("melden").hidden = Boolean(d.id);
 }
 
 function beispiel(name) {
@@ -68,6 +108,14 @@ $("leeren").addEventListener("click", () => {
   feld.value = "";
   feld.dispatchEvent(new Event("input"));
   feld.focus();
+});
+$("kopieren").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(bericht);
+    $("kopieren").textContent = "Bericht liegt in der Zwischenablage.";
+  } catch {
+    $("kopieren").textContent = "Kopieren hat der Browser nicht erlaubt.";
+  }
 });
 if (feld.value.trim()) zeigen();
 else beispiel("jdk");

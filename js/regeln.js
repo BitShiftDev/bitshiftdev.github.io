@@ -3,6 +3,7 @@
 export const REGELN = [
  {
   "id": "http-repository-blocked",
+  "number": 3,
   "category": "HTTP-Repository blockiert",
   "priority": 95,
   "confidence": "certain",
@@ -23,6 +24,7 @@ export const REGELN = [
  },
  {
   "id": "repository-access-denied",
+  "number": 2,
   "category": "Zugriff verweigert",
   "priority": 92,
   "outsideTests": true,
@@ -55,6 +57,7 @@ export const REGELN = [
  },
  {
   "id": "corrupt-jar",
+  "number": 4,
   "category": "Kaputtes JAR im lokalen Repo",
   "priority": 90,
   "outsideTests": true,
@@ -94,6 +97,7 @@ export const REGELN = [
  },
  {
   "id": "reactor-problem",
+  "number": 8,
   "category": "Reactor-Problem",
   "priority": 88,
   "confidence": "certain",
@@ -127,6 +131,7 @@ export const REGELN = [
  },
  {
   "id": "invalid-pom",
+  "number": 7,
   "category": "Ungültige POM",
   "priority": 85,
   "patterns": [
@@ -172,6 +177,7 @@ export const REGELN = [
  },
  {
   "id": "javaee-packaging",
+  "number": 14,
   "category": "EAR/WAR/EJB-Packaging",
   "priority": 82,
   "confidence": "certain",
@@ -210,6 +216,7 @@ export const REGELN = [
  },
  {
   "id": "jdk-mismatch",
+  "number": 5,
   "category": "JDK passt nicht",
   "priority": 80,
   "cause": "Das Projekt verlangt Java {required|eine neuere Version}, Maven läuft aber mit JDK {runner|einer älteren Version}.",
@@ -253,6 +260,7 @@ export const REGELN = [
  },
  {
   "id": "plugin-missing",
+  "number": 6,
   "category": "Plugin fehlt oder ohne Version",
   "priority": 75,
   "confidence": "certain",
@@ -285,6 +293,7 @@ export const REGELN = [
  },
  {
   "id": "file-locked",
+  "number": 15,
   "category": "Datei gesperrt",
   "priority": 75,
   "outsideTests": true,
@@ -319,6 +328,7 @@ export const REGELN = [
  },
  {
   "id": "enforcer-rule-failed",
+  "number": 11,
   "category": "Enforcer-Regel verletzt",
   "priority": 70,
   "confidence": "certain",
@@ -360,6 +370,7 @@ export const REGELN = [
  },
  {
   "id": "out-of-memory",
+  "number": 12,
   "category": "Speicher",
   "priority": 65,
   "cause": "Der {memoryTarget|JVM} geht der Speicher aus.",
@@ -385,6 +396,7 @@ export const REGELN = [
  },
  {
   "id": "runtime-class-conflict",
+  "number": 10,
   "category": "Laufzeitkonflikt in Tests",
   "priority": 60,
   "cause": "Zur Laufzeit passt {class,member|eine Klasse} nicht zu der Version, gegen die kompiliert wurde – typischerweise ein Versionskonflikt im Classpath.",
@@ -412,6 +424,7 @@ export const REGELN = [
  },
  {
   "id": "compile-missing-dependency",
+  "number": 9,
   "category": "Compiler-Fehler durch Dependency",
   "priority": 55,
   "patterns": [
@@ -450,6 +463,7 @@ export const REGELN = [
  },
  {
   "id": "artifact-not-resolvable",
+  "number": 1,
   "category": "Artifact nicht auflösbar",
   "priority": 50,
   "cause": "Maven konnte {artifact|ein Artifact} nicht aus {repoId|einem Repository} laden.",
@@ -494,6 +508,7 @@ export const REGELN = [
  },
  {
   "id": "test-failures",
+  "number": 13,
   "category": "Tests fehlgeschlagen",
   "priority": 10,
   "confidence": "certain",
