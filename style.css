@@ -12,100 +12,78 @@
   font-display: swap;
 }
 
-@font-face {
-  font-family: "Caprasimo";
-  src: url("schriften/caprasimo.woff2") format("woff2");
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Anton";
-  src: url("schriften/anton.woff2") format("woff2");
-  font-display: swap;
-}
-
 :root {
   color-scheme: light dark;
 
-  /* Neutral ist nur der Rahmen. Farbe gehört den Projekten. */
   --grund: #fff;
-  --tinte: #17171a;
-  --rand: max(20px, 5vw);
+  --blatt: #fff;
+  --tinte: #1d1e22;
+  --leise: #5b5d66;
+  --linie: rgb(29 30 34 / 0.18);
+  --akzent: #1d1e22;
+  --auf-akzent: #fff;
+  --rand: max(20px, (100vw - 1080px) / 2);
+  --code: "JetBrains Mono", ui-monospace, monospace;
 }
 
-/* Je Projekt: Farbe in der Übersicht, Fläche des Abschnitts, Schrift des Namens */
+/* Je Projekt ein heller Grundton und eine kräftige Farbe für Name, Links und Auswahl */
 .maven {
-  --farbe: #ffd21f;
-  --farbe-text: #17150a;
-  --grund: #ffd21f;
-  --tinte: #17150a;
-  --blatt: #fff;
-  --rot: #8a120c;
-  --name: 800 1em/0.95 "JetBrains Mono", ui-monospace, monospace;
-  --name-abstand: -0.06em;
+  --grund: #fcf5dc;
+  --akzent: #755700;
 }
 
 .mycel {
-  --farbe: #1f5a3f;
-  --farbe-text: #f1f7ee;
-  --grund: #1f5a3f;
-  --tinte: #f1f7ee;
-  --linie: #7fb396;
-  --name: 400 1em/0.95 "Caprasimo", Georgia, serif;
+  --grund: #e8f2eb;
+  --akzent: #1f5a3f;
 }
 
 .daylane {
-  --farbe: linear-gradient(to right, #fde4da, #f9f4ec 20%, #bfdff9 50%, #ddd2f2 78%, #d0abdd);
-  --farbe-text: #2c1f54;
-  --grund: #f9f4ec;
-  --tinte: #2c1f54;
-  --termin: #35265f;
-  --termin-text: #fff;
-  --post: #ff5c45;
-  --tagesverlauf: #fde4da, #f9f4ec 20%, #bfdff9 50%, #ddd2f2 78%, #d0abdd;
-  --name: 900 1em/0.95 "Schibsted Grotesk", system-ui, sans-serif;
-  --name-abstand: -0.045em;
+  --grund: #f3eef8;
+  --akzent: #533a8c;
+  --termin: #e6dcf5;
+  --verlauf: #fcf0ea, #e8f3fb 50%, #efe6f6;
 }
 
 .slidehtml {
-  --farbe: #2f6fde;
-  --farbe-text: #fff;
-  --grund: #2f6fde;
-  --tinte: #fff;
-  --name: 400 1em/1.05 "Anton", Impact, sans-serif;
+  --grund: #e6eefb;
+  --akzent: #1f55b5;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --grund: #141416;
-    --tinte: #f0f0f2;
+    --grund: #151618;
+    --blatt: #1b1c1f;
+    --tinte: #e9e9ec;
+    --leise: #a5a7b0;
+    --linie: rgb(233 233 236 / 0.2);
+    --akzent: #e9e9ec;
+    --auf-akzent: #151618;
   }
 
   .maven {
-    --grund: #211b05;
-    --tinte: #f6ebc0;
-    --akzent: #ffd21f;
-    --blatt: #0e0c04;
-    --rot: #ff9b88;
+    --grund: #211e14;
+    --blatt: #18160e;
+    --akzent: #e8c65a;
   }
 
   .mycel {
-    --grund: #113022;
-    --akzent: #8fdcb0;
+    --grund: #15231c;
+    --blatt: #101a15;
+    --akzent: #8bcba7;
   }
 
   .daylane {
-    --grund: #2f2a45;
-    --tinte: #ece5fb;
-    --akzent: #cbb8ff;
-    --termin: #cbb8ff;
-    --termin-text: #1d1438;
-    --tagesverlauf: #3a2a30, #35303a 20%, #2c3a55 50%, #3b3553 78%, #43304f;
+    --grund: #211f2c;
+    --blatt: #1a1823;
+    --akzent: #c0aef0;
+    --termin: #3d3558;
+    --verlauf: #272022, #1c2530 50%, #262033;
   }
 
   .slidehtml {
-    --grund: #12234c;
-    --akzent: #82adff;
+    --grund: #172136;
+    --blatt: #111929;
+    --akzent: #92b5f7;
   }
 }
 
@@ -134,7 +112,7 @@ body {
   overflow-x: clip;
   background: var(--grund);
   color: var(--tinte);
-  font: 18px/1.5 "Schibsted Grotesk", system-ui, sans-serif;
+  font: 17px/1.55 "Schibsted Grotesk", system-ui, sans-serif;
 }
 
 main {
@@ -146,9 +124,10 @@ h2,
 h3,
 h4,
 p,
+dl,
+dd,
 ul,
 ol,
-figure,
 pre {
   margin: 0;
 }
@@ -159,36 +138,36 @@ ol {
   list-style: none;
 }
 
-h1 {
-  max-width: 22em;
-  font-size: clamp(26px, 16px + 3.1vw, 60px);
-  font-weight: 800;
-  line-height: 1.08;
-  letter-spacing: -0.025em;
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 700;
+  line-height: 1.2;
   text-wrap: balance;
 }
 
-h1 span {
-  white-space: nowrap;
+h1 {
+  font-size: clamp(30px, 22px + 2vw, 46px);
+  letter-spacing: -0.02em;
 }
 
 h3 {
-  max-width: 24em;
-  font-size: clamp(26px, 3vw, 40px);
-  font-weight: 800;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  text-wrap: balance;
+  font-size: 22px;
+}
+
+h4 {
+  font-size: 20px;
 }
 
 a {
   color: inherit;
-  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
 }
 
 button,
 textarea {
-  border-radius: 0;
   color: inherit;
   font: inherit;
 }
@@ -198,8 +177,8 @@ button:not(:disabled) {
 }
 
 :focus-visible {
-  outline: 3px solid currentColor;
-  outline-offset: 3px;
+  outline: 2px solid var(--akzent);
+  outline-offset: 2px;
 }
 
 [hidden] {
@@ -207,6 +186,7 @@ button:not(:disabled) {
 }
 
 .kopf,
+.vorstellung,
 .schild,
 .probe,
 .kontakt,
@@ -214,123 +194,42 @@ button:not(:disabled) {
   padding-inline: var(--rand);
 }
 
-/* Jede Fläche beginnt schon über der vorigen und blendet sich dort weich ein. */
-
-.projekt,
-.kontakt {
-  --fluss: clamp(100px, 17vh, 190px);
-  --flaeche: var(--grund);
-
-  position: relative;
-  padding-block: var(--fluss);
-  color: var(--tinte);
-}
-
-.projekt::before,
-.kontakt::before {
-  content: "";
-  position: absolute;
-  inset: calc(-1 * var(--fluss)) 0;
-  z-index: -1;
-  background: var(--flaeche);
-  mask-image: linear-gradient(
-    transparent,
-    rgb(0 0 0 / 0.1) calc(var(--fluss) * 0.4),
-    rgb(0 0 0 / 0.5) var(--fluss),
-    rgb(0 0 0 / 0.9) calc(var(--fluss) * 1.6),
-    #000 calc(var(--fluss) * 2)
-  );
-  pointer-events: none;
-}
-
-.daylane {
-  --flaeche: linear-gradient(to right, var(--tagesverlauf));
-}
-
-/* Name und Logo eines Projekts, in der Übersicht und über jedem Abschnitt */
-
-.name {
-  font: var(--name);
-  font-variant-ligatures: none;
-  letter-spacing: var(--name-abstand, 0);
-}
-
-.schild {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
-  gap: 24px clamp(20px, 2.5vw, 40px);
-  padding-bottom: clamp(32px, 4vw, 56px);
-}
-
-.schild img {
-  width: clamp(76px, 10vw, 150px);
-  height: auto;
-}
-
-.schild h2 {
-  color: var(--akzent, inherit);
-  font-size: var(--gross);
-}
-
-.schild div {
-  grid-column: 1 / -1;
-}
-
-.schild .was {
-  font-size: clamp(22px, 2.3vw, 32px);
-  font-weight: 700;
-  line-height: 1.25;
-}
-
-.maven {
-  --gross: clamp(50px, 7.5vw, 140px);
-}
-
-.mycel {
-  --gross: clamp(84px, 13vw, 230px);
-}
-
-.daylane {
-  --gross: clamp(70px, 12vw, 215px);
-}
-
-.slidehtml {
-  --gross: clamp(68px, 13vw, 230px);
-}
-
-.probe {
-  padding-top: clamp(20px, 3vw, 40px);
-}
-
 .taste {
   min-height: 44px;
-  padding: 6px 14px;
-  border: 3px solid currentColor;
-  background: none;
+  padding: 8px 14px;
+  border: 1px solid var(--linie);
+  border-radius: 6px;
+  background: var(--blatt);
+  font-size: 16px;
+}
+
+.taste:not(:disabled):hover {
+  border-color: var(--akzent);
 }
 
 .taste[aria-pressed="true"] {
-  background: var(--tinte);
-  color: var(--grund);
+  border-color: var(--akzent);
+  background: var(--akzent);
+  color: var(--auf-akzent);
 }
 
 .taste:disabled {
-  opacity: 0.4;
+  opacity: 0.45;
 }
 
 .links {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 28px;
-  margin-top: 20px;
+  gap: 0 28px;
+  margin-top: 16px;
 }
 
 .links a {
   display: flex;
   align-items: center;
   min-height: 44px;
-  font-weight: 700;
+  color: var(--akzent);
+  font-weight: 600;
 }
 
 .sprunglink {
@@ -369,113 +268,140 @@ button:not(:disabled) {
   min-height: 44px;
 }
 
-.start {
-  display: flex;
-  flex-direction: column;
-  min-height: calc(100svh - 56px);
-  padding-bottom: 170px;
+.vorstellung {
+  padding-block: clamp(40px, 8vh, 88px) clamp(28px, 5vh, 56px);
 }
 
-.start h1 {
-  margin: clamp(16px, 5vh, 64px) var(--rand) clamp(8px, 2vh, 24px);
+.vorstellung h1 {
+  max-width: 17em;
+}
+
+.vorstellung p {
+  max-width: 34em;
+  margin-top: 16px;
+  color: var(--leise);
+  font-size: 19px;
 }
 
 .karten {
-  --kante: 3.2vw;
-  --oben: clamp(60px, 11vh, 120px);
-  --unten: 110px;
-
-  position: relative;
   display: grid;
-  flex: 1;
   grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  padding-inline: var(--rand);
 }
 
 .karten li {
-  position: relative;
   display: grid;
-}
-
-.karten li::before {
-  content: "";
-  position: absolute;
-  inset: 0 calc(-1 * var(--kante)) calc(-1 * var(--unten));
-  z-index: -1;
-  background: var(--farbe);
-  mask-image: linear-gradient(to right, transparent, #000 calc(2 * var(--kante)));
-}
-
-.karten li:first-child::before {
-  left: 0;
-  mask-image: none;
-}
-
-.karten li:last-child::before {
-  right: 0;
-}
-
-/* Oben und unten laufen alle vier Farben in den Seitengrund aus. */
-.karten::after {
-  content: "";
-  position: absolute;
-  inset: 0 0 calc(-1 * var(--unten));
-  z-index: -1;
-  background:
-    linear-gradient(var(--grund), transparent var(--oben)),
-    linear-gradient(to top, var(--grund), transparent calc(var(--unten) + 16px));
 }
 
 .karten a {
   display: flex;
   flex-direction: column;
-  padding: calc(var(--oben) + 8px) var(--kante) 32px;
-  color: var(--farbe-text);
+  padding: 24px 22px 26px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: var(--grund);
   text-decoration: none;
 }
 
+.karten a:hover {
+  border-color: var(--akzent);
+}
+
 .karten img {
-  width: clamp(72px, 9vw, 136px);
-  height: auto;
-  margin-bottom: auto;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 28px;
+}
+
+.was {
+  text-wrap: balance;
+}
+
+.name {
+  color: var(--akzent);
+  letter-spacing: -0.015em;
 }
 
 .karten .name {
-  margin-top: 40px;
-  font-size: var(--klein);
+  font-size: 22px;
+  line-height: 1.25;
 }
 
 .karten .was {
-  min-height: 4.2em;
-  margin-top: 12px;
-  font-size: 19px;
-  line-height: 1.35;
+  margin-top: 6px;
+  font-size: 16px;
+  line-height: 1.45;
 }
 
-.karten a:hover .name,
-.karten a:focus-visible .name {
-  text-decoration: underline;
-  text-decoration-thickness: 0.07em;
-  text-underline-offset: 0.12em;
+/* Abschnitte: Jede Fläche beginnt schon über der vorigen und blendet sich weich ein. */
+
+.start {
+  padding-bottom: 150px;
 }
 
-.karten a:focus-visible {
-  outline-offset: -8px;
+.projekt,
+.kontakt {
+  --fluss: clamp(80px, 13vh, 130px);
+
+  position: relative;
+  padding-block: var(--fluss);
 }
 
-.karten .maven {
-  --klein: clamp(21px, 3.2vw, 60px);
+.projekt::before,
+.kontakt::before {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--fluss)) 0;
+  z-index: -1;
+  background: var(--grund);
+  mask-image: linear-gradient(
+    transparent,
+    rgb(0 0 0 / 0.1) calc(var(--fluss) * 0.4),
+    rgb(0 0 0 / 0.5) var(--fluss),
+    rgb(0 0 0 / 0.9) calc(var(--fluss) * 1.6),
+    #000 calc(var(--fluss) * 2)
+  );
+  pointer-events: none;
 }
 
-.karten .mycel {
-  --klein: clamp(38px, 5.4vw, 100px);
+.daylane::before {
+  background: linear-gradient(to right, var(--verlauf));
 }
 
-.karten .daylane {
-  --klein: clamp(31px, 4.5vw, 84px);
+.schild {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 20px;
 }
 
-.karten .slidehtml {
-  --klein: clamp(31px, 4.5vw, 84px);
+.schild img {
+  width: 72px;
+  height: 72px;
+}
+
+.schild h2 {
+  font-size: clamp(32px, 26px + 1.6vw, 46px);
+  line-height: 1.1;
+}
+
+.schild div {
+  grid-column: 1 / -1;
+  margin-top: 20px;
+}
+
+.schild .was {
+  font-size: 20px;
+  line-height: 1.4;
+}
+
+.schild .was + p {
+  color: var(--leise);
+}
+
+.probe {
+  padding-top: 44px;
 }
 
 /* Maven Detective */
@@ -483,18 +409,20 @@ button:not(:disabled) {
 .arbeitsplatz {
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: 28px clamp(28px, 5vw, 80px);
-  margin-top: 24px;
+  gap: 28px 48px;
+  margin-top: 16px;
 }
 
 .log textarea {
   display: block;
   width: 100%;
-  height: clamp(280px, 30vw, 400px);
-  padding: 20px;
-  border: 4px solid var(--tinte);
+  height: 340px;
+  padding: 18px;
+  border: 1px solid var(--linie);
+  border-radius: 8px;
   background: var(--blatt);
-  font: 16px/1.6 "JetBrains Mono", ui-monospace, monospace;
+  font: 16px/1.6 var(--code);
+  font-size: 15px;
   font-variant-ligatures: none;
   overflow-wrap: anywhere;
   resize: vertical;
@@ -507,35 +435,21 @@ button:not(:disabled) {
   margin-top: 12px;
 }
 
-.befund h4 {
-  font: 800 clamp(28px, 3vw, 42px) / 1.1 "JetBrains Mono", ui-monospace, monospace;
-  letter-spacing: -0.05em;
-}
-
-.befund dl {
-  margin: 18px 0 0;
-}
-
 .befund dt {
   margin-top: 16px;
-  font-weight: 700;
+  color: var(--leise);
+  font-size: 15px;
 }
 
 .befund dd {
-  margin: 0;
   overflow-wrap: anywhere;
-}
-
-.befund #ursache {
-  font-size: 21px;
-  line-height: 1.4;
 }
 
 .befund #beleg {
   display: -webkit-box;
   overflow: hidden;
-  color: var(--rot);
-  font: 14px/1.6 "JetBrains Mono", ui-monospace, monospace;
+  margin-top: 2px;
+  font: 14px/1.6 var(--code);
   font-variant-ligatures: none;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 5;
@@ -544,8 +458,8 @@ button:not(:disabled) {
 .kleingedruckt {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
-  gap: 16px clamp(28px, 5vw, 80px);
-  margin-top: 48px;
+  gap: 12px 48px;
+  margin-top: 40px;
 }
 
 /* Mycel */
@@ -553,42 +467,43 @@ button:not(:disabled) {
 .vault {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  margin-top: 24px;
-  border: 4px solid var(--tinte);
+  margin-top: 16px;
+  overflow: hidden;
+  border: 1px solid var(--linie);
+  border-radius: 8px;
 }
 
 .notiz {
   display: flex;
   flex-direction: column;
-  min-height: 440px;
-  padding: clamp(18px, 2.6vw, 36px);
-  background: #f1f7ee;
-  color: #1d3a2c;
+  min-height: 420px;
+  padding: 24px 28px;
+  background: var(--blatt);
 }
 
 .notiz header {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: 16px;
 }
 
 .notiz h4 {
-  font: 400 clamp(36px, 3.6vw, 52px) / 1 "Caprasimo", Georgia, serif;
+  font-size: 24px;
   overflow-wrap: anywhere;
 }
 
 #notiz-text > * {
-  margin-top: 16px;
+  margin-top: 14px;
 }
 
 #notiz-text ul {
-  padding-left: 1.1em;
-  list-style: square;
+  padding-left: 1.2em;
+  list-style: disc;
 }
 
 #notiz-text code {
-  font: 0.9em "JetBrains Mono", ui-monospace, monospace;
+  font: 0.92em var(--code);
   font-variant-ligatures: none;
 }
 
@@ -596,41 +511,49 @@ button:not(:disabled) {
   display: inline;
   padding: 2px 0;
   border: 0;
-  background: linear-gradient(#e8a93d, #e8a93d) 0 88% / 100% 3px no-repeat;
-  font-weight: 700;
+  background: none;
+  color: var(--akzent);
+  font-weight: 600;
   text-align: left;
+  text-decoration: underline 1px;
+  text-underline-offset: 0.22em;
 }
 
 .verweis:hover {
-  background-size: 100% 100%;
+  text-decoration-thickness: 2px;
 }
 
 .verweis.fehlt {
-  opacity: 0.65;
+  text-decoration-style: dashed;
 }
 
 #notiz-feld {
   flex: 1;
   width: 100%;
   min-height: 300px;
-  margin-top: 16px;
+  margin-top: 14px;
   padding: 0;
   border: 0;
   background: none;
-  font: 16px/1.6 "JetBrains Mono", ui-monospace, monospace;
+  font: 16px/1.6 var(--code);
   font-variant-ligatures: none;
   resize: none;
+}
+
+#notiz-feld:focus-visible {
+  outline-offset: 6px;
 }
 
 .umfeld {
   display: flex;
   flex-direction: column;
+  border-left: 1px solid var(--linie);
 }
 
 .karte {
   position: relative;
   flex: 1;
-  min-height: 340px;
+  min-height: 330px;
 }
 
 .karte svg {
@@ -641,8 +564,8 @@ button:not(:disabled) {
 }
 
 .karte line {
-  stroke: var(--linie);
-  stroke-width: 3;
+  stroke: var(--akzent);
+  stroke-opacity: 0.4;
   vector-effect: non-scaling-stroke;
 }
 
@@ -651,25 +574,25 @@ button:not(:disabled) {
   top: 50%;
   left: 50%;
   min-height: 44px;
-  padding: 7px 10px;
-  border: 3px solid var(--linie);
-  background: var(--grund);
-  color: var(--tinte);
-  font-size: 16px;
-  line-height: 1.5;
+  padding: 9px 12px;
+  border: 1px solid var(--linie);
+  border-radius: 6px;
+  background: var(--blatt);
+  font-size: 15px;
+  line-height: 24px;
   white-space: nowrap;
   transform: translate(-50%, -50%);
 }
 
 button.knoten:hover {
-  background: #2f7352;
+  border-color: var(--akzent);
 }
 
 .knoten.mitte {
-  border-color: #e8a93d;
-  background: #e8a93d;
-  color: #1b1405;
-  font-weight: 700;
+  border-color: var(--akzent);
+  background: var(--akzent);
+  color: var(--auf-akzent);
+  font-weight: 600;
 }
 
 .knoten.fehlt {
@@ -678,16 +601,17 @@ button.knoten:hover {
 
 .mykos-ecke {
   display: flex;
-  align-items: flex-end;
-  gap: 18px;
-  min-height: 116px;
-  padding: 0 20px 16px;
+  align-items: center;
+  gap: 14px;
+  min-height: 76px;
+  padding: 0 20px 14px;
+  color: var(--leise);
+  font-size: 16px;
 }
 
 .mykos-ecke img {
-  width: 88px;
-  height: 92px;
-  image-rendering: pixelated;
+  width: 44px;
+  height: 46px;
 }
 
 .unter-vault {
@@ -695,42 +619,42 @@ button.knoten:hover {
   flex-wrap: wrap;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 20px 48px;
-  margin-top: 24px;
+  gap: 16px 48px;
+  margin-top: 20px;
 }
 
 .unter-vault p {
-  max-width: 36em;
+  max-width: 38em;
 }
 
 /* Daylane */
-
-.tag {
-  padding-inline: 0;
-}
-
-.tag > :not(.spur) {
-  margin-inline: var(--rand);
-}
 
 .spur {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   margin-top: 40px;
+  border: 1px solid var(--linie);
+  border-radius: 8px;
+  background: var(--blatt);
 }
 
 .stunde {
   position: relative;
   display: flex;
   flex-direction: column;
-  height: 250px;
+  height: 180px;
+  padding: 0 3px 3px;
+}
+
+.stunde + .stunde {
+  border-left: 1px solid var(--linie);
 }
 
 .zahl {
-  padding: 0 0 4px 8px;
-  font-size: 30px;
-  font-weight: 800;
-  line-height: 1.2;
+  padding: 8px 5px;
+  color: var(--leise);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
 }
 
 .termin,
@@ -739,29 +663,31 @@ button.knoten:hover {
   flex: 1;
   flex-direction: column;
   width: 100%;
-  padding: 10px 6px;
-  border: 0;
+  padding: 8px 6px;
+  border: 1px solid transparent;
+  border-radius: 5px;
   background: var(--termin);
-  color: var(--termin-text);
-  font-size: 14px;
-  line-height: 1.25;
+  font-size: 13px;
+  line-height: 1.3;
   text-align: left;
   hyphens: auto;
   overflow-wrap: anywhere;
 }
 
 .termin span:last-child {
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .termin.mail {
-  background: var(--post);
-  color: #1d0f0c;
+  background: var(--akzent);
+  color: var(--auf-akzent);
 }
 
 .luecke {
+  align-items: center;
+  justify-content: center;
   background: none;
-  color: inherit;
+  color: var(--leise);
 }
 
 .luecke:disabled {
@@ -769,16 +695,11 @@ button.knoten:hover {
 }
 
 .luecke:not(:disabled) {
-  outline: 3px dashed var(--tinte);
-  outline-offset: -7px;
-  align-items: center;
-  justify-content: center;
+  border: 1px dashed var(--akzent);
 }
 
-.luecke:not(:disabled):hover,
-.luecke:not(:disabled):focus-visible {
-  background: var(--post);
-  color: #1d0f0c;
+.luecke:not(:disabled):hover {
+  background: var(--grund);
 }
 
 .jetzt::after {
@@ -787,7 +708,7 @@ button.knoten:hover {
   top: 0;
   bottom: 0;
   left: var(--minute);
-  border-left: 4px solid var(--post);
+  border-left: 2px solid #d9482f;
   pointer-events: none;
 }
 
@@ -796,28 +717,23 @@ button.knoten:hover {
   position: absolute;
   bottom: 100%;
   left: var(--minute);
-  padding: 1px 7px;
-  background: var(--post);
-  color: #1d0f0c;
-  font-size: 15px;
-  font-weight: 700;
+  color: var(--tinte);
+  font-size: 14px;
+  font-weight: 600;
+  transform: translateX(-50%);
 }
 
 .post {
   display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-  gap: 32px clamp(28px, 5vw, 80px);
-  margin-top: 32px;
-}
-
-#tag-stand {
-  font-weight: 700;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 28px 48px;
+  margin-top: 28px;
 }
 
 #mails {
   display: grid;
   gap: 8px;
-  margin-top: 12px;
+  margin-top: 10px;
 }
 
 .brief {
@@ -825,31 +741,44 @@ button.knoten:hover {
   flex-direction: column;
   width: 100%;
   min-height: 60px;
-  padding: 10px 14px;
-  border: 3px solid var(--tinte);
-  background: none;
-  line-height: 1.35;
+  padding: 10px 16px;
+  border: 1px solid var(--linie);
+  border-radius: 6px;
+  background: var(--blatt);
+  line-height: 1.4;
   text-align: left;
 }
 
+.brief:hover {
+  border-color: var(--akzent);
+}
+
+.brief span:first-child {
+  font-size: 15px;
+}
+
 .brief span:last-child {
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .brief[aria-pressed="true"] {
-  background: var(--post);
-  color: #1d0f0c;
+  border-color: var(--akzent);
+  background: var(--akzent);
+  color: var(--auf-akzent);
 }
 
 /* SlideHTML */
 
+.buehne {
+  container-type: inline-size;
+}
+
 .deck {
   display: flex;
-  width: 100%;
-  max-width: 1200px;
-  margin-inline: auto;
   overflow-x: auto;
-  background: #f2a541;
+  border: 1px solid var(--linie);
+  border-radius: 8px;
+  background: var(--blatt);
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
 }
@@ -863,66 +792,35 @@ button.knoten:hover {
   flex: none;
   flex-direction: column;
   justify-content: center;
-  gap: 4cqw;
+  gap: 24px;
   width: 100%;
   min-width: 0;
-  aspect-ratio: 16 / 9;
-  padding: 6cqw;
+  aspect-ratio: 2 / 1;
+  padding: 8cqw;
+  background: var(--blatt);
   scroll-snap-align: start;
 }
 
-.buehne {
-  container-type: inline-size;
-  max-width: 1200px;
-  margin-inline: auto;
-}
-
-.folie {
-  background: #f2a541;
-  color: #1d1405;
-}
-
 .folie h3 {
-  max-width: none;
-  font: 400 10.5cqw/1.08 "Anton", Impact, sans-serif;
-  letter-spacing: 0;
+  max-width: 14em;
+  color: var(--akzent);
+  font-size: max(30px, 5cqw);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
 }
 
 .folie p {
-  max-width: 26em;
-  font-size: max(17px, 2.7cqw);
-  line-height: 1.35;
-}
-
-.folie:nth-child(2) {
-  background: #fff;
-  color: #1d2433;
-}
-
-.folie:nth-child(3) {
-  background: #1d2433;
-  color: #fff;
-}
-
-.folie:nth-child(4) {
-  background: #ffd9a3;
-  color: #1d1405;
+  max-width: 30em;
+  font-size: max(17px, 2.1cqw);
+  line-height: 1.45;
 }
 
 .folie pre {
   overflow: hidden;
-  font: max(13px, 1.7cqw) / 1.55 "JetBrains Mono", ui-monospace, monospace;
+  font: max(13px, 1.5cqw) / 1.6 var(--code);
   font-variant-ligatures: none;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-}
-
-.folie:nth-child(3) h3 {
-  font-size: 8cqw;
-}
-
-.deck:fullscreen {
-  max-width: none;
 }
 
 .deck:fullscreen .folie {
@@ -932,8 +830,8 @@ button.knoten:hover {
 .steuerung {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-top: 14px;
+  gap: 8px;
+  margin-top: 12px;
 }
 
 .steuerung output {
@@ -948,30 +846,35 @@ button.knoten:hover {
 
 /* Kontakt und Fuß */
 
+.kontakt {
+  padding-bottom: 64px;
+}
+
 .kontakt::before {
   bottom: 0;
 }
 
 .kontakt .gross {
   display: inline-block;
-  font-size: clamp(27px, 7.7vw, 130px);
-  font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -0.035em;
-  text-decoration-thickness: 0.06em;
-  text-underline-offset: 0.1em;
+  margin-top: 12px;
+  font-size: clamp(22px, 16px + 1.8vw, 34px);
+  font-weight: 600;
+  letter-spacing: -0.015em;
 }
 
 .kontakt p {
-  max-width: 34em;
-  margin-top: 24px;
+  max-width: 36em;
+  margin-top: 16px;
+  color: var(--leise);
 }
 
 .fuss {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 28px;
-  padding-block: 20px;
+  gap: 0 28px;
+  padding-block: 16px;
+  color: var(--leise);
+  font-size: 16px;
 }
 
 .fuss a {
@@ -984,92 +887,96 @@ button.knoten:hover {
 
 .rechtliches {
   width: 100%;
-  max-width: 800px;
-  padding: clamp(36px, 5vw, 72px) var(--rand) 80px;
+  padding: clamp(36px, 6vh, 72px) var(--rand) 64px;
+}
+
+.rechtliches > * {
+  max-width: 42em;
 }
 
 .rechtliches h2 {
-  margin-top: 40px;
-  font: 700 22px/1.3 "Schibsted Grotesk", sans-serif;
+  margin-top: 36px;
+  font-size: 20px;
 }
 
 .rechtliches p {
-  margin-top: 10px;
+  margin-top: 8px;
+}
+
+@media (max-width: 960px) {
+  .karten {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 760px) {
   .arbeitsplatz,
   .vault,
-  .post {
+  .post,
+  .karten {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .karten {
+    gap: 8px;
+  }
+
+  .karten a {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr);
+    align-items: center;
+    column-gap: 16px;
+    padding: 16px;
+  }
+
+  .karten img {
+    grid-row: 1 / 3;
+    margin: 0;
+  }
+
+  .karten .name {
+    align-self: end;
+    font-size: 20px;
+  }
+
+  .karten .was {
+    align-self: start;
+    margin-top: 2px;
+  }
+
+  .schild {
+    column-gap: 16px;
+  }
+
+  .schild img {
+    width: 60px;
+    height: 60px;
+  }
+
   .log textarea {
+    height: 280px;
+    padding: 14px;
     font-size: 16px;
   }
 
   .notiz {
     min-height: 0;
+    padding: 20px;
   }
 
-  .karte {
-    min-height: 360px;
-  }
-
-  /* Die Spur läuft auf dem Handy von oben nach unten */
-  .daylane {
-    --flaeche: linear-gradient(var(--tagesverlauf));
-  }
-
-  .spur {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .stunde {
-    flex-direction: row;
-    height: 56px;
-  }
-
-  .zahl {
-    flex: none;
-    width: 72px;
-    padding: 6px 0 0 20px;
-  }
-
-  .termin,
-  .luecke {
-    flex-direction: row;
-    gap: 10px;
-    align-items: center;
-    padding: 6px 12px;
-  }
-
-  .jetzt::after {
-    top: var(--minute);
-    right: 0;
-    bottom: auto;
-    left: 72px;
-    border-top: 4px solid var(--post);
+  .umfeld {
+    border-top: 1px solid var(--linie);
     border-left: 0;
   }
 
-  .jetzt::before {
-    top: calc(var(--minute) - 11px);
-    right: 0;
-    bottom: auto;
-    left: auto;
-    z-index: 1;
+  /* Die Mails stehen auf dem Handy über der Spur, und die Spur läuft von oben nach unten. */
+  .daylane::before {
+    background: linear-gradient(var(--verlauf));
   }
 
-  /* Mails zuerst, dann die Spur */
   .tag {
     display: flex;
     flex-direction: column;
-  }
-
-  .spur {
-    order: 2;
-    margin-top: 28px;
   }
 
   .post {
@@ -1077,104 +984,68 @@ button.knoten:hover {
   }
 
   .offene {
-    margin: 28px var(--rand) 0;
+    margin-top: 16px;
+  }
+
+  .spur {
+    order: 2;
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 20px;
   }
 
   .echt {
     order: 3;
-    margin: 32px var(--rand) 0;
+    margin-top: 24px;
+  }
+
+  .stunde {
+    flex-direction: row;
+    height: 50px;
+    padding: 3px 3px 3px 0;
+  }
+
+  .stunde + .stunde {
+    border-top: 1px solid var(--linie);
+    border-left: 0;
+  }
+
+  .zahl {
+    flex: none;
+    align-self: center;
+    width: 48px;
+    padding: 0 0 0 16px;
+  }
+
+  .termin,
+  .luecke {
+    flex-direction: row;
+    gap: 10px;
+    align-items: center;
+    padding: 4px 12px;
+    font-size: 15px;
+  }
+
+  .jetzt::after {
+    top: var(--minute);
+    right: 0;
+    bottom: auto;
+    left: 48px;
+    border-top: 2px solid #d9482f;
+    border-left: 0;
+  }
+
+  .jetzt::before {
+    top: calc(var(--minute) - 11px);
+    right: 8px;
+    bottom: auto;
+    left: auto;
+    z-index: 1;
+    padding: 0 6px;
+    background: var(--blatt);
+    transform: none;
   }
 
   .folie {
-    aspect-ratio: 4 / 5;
-    gap: 7cqw;
-  }
-
-  .folie h3,
-  .folie:nth-child(3) h3 {
-    font-size: 16cqw;
-  }
-
-  .slidehtml .probe {
-    padding-inline: 0;
-  }
-
-  .steuerung {
-    padding-inline: var(--rand);
-  }
-
-  .schild {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 20px;
-  }
-
-  .start {
-    min-height: 0;
-    padding-bottom: 150px;
-  }
-
-  .karten {
-    --kante: 30px;
-
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .karten a {
-    display: grid;
-    grid-template-columns: 76px minmax(0, 1fr);
-    align-content: center;
-    align-items: center;
-    column-gap: 18px;
-    min-height: 152px;
-    padding: 24px 20px;
-  }
-
-  .karten li::before,
-  .karten li:first-child::before {
-    inset: calc(-1 * var(--kante)) 0;
-    mask-image: linear-gradient(transparent, #000 calc(2 * var(--kante)));
-  }
-
-  .karten li:last-child::before {
-    bottom: -90px;
-    mask-image: linear-gradient(transparent, #000 calc(2 * var(--kante)), #000 calc(100% - 110px), transparent);
-  }
-
-  .karten::after {
-    display: none;
-  }
-
-  .karten img {
-    grid-row: 1 / 3;
-    width: 76px;
-    margin: 0;
-  }
-
-  .karten .name {
-    align-self: end;
-    margin: 0;
-  }
-
-  .karten .was {
-    align-self: start;
-    min-height: 0;
-    margin-top: 6px;
-    font-size: 17px;
-  }
-
-  .karten .maven {
-    --klein: clamp(21px, 6.8vw, 48px);
-  }
-
-  .karten .mycel {
-    --klein: 46px;
-  }
-
-  .karten .daylane {
-    --klein: 44px;
-  }
-
-  .karten .slidehtml {
-    --klein: 44px;
+    aspect-ratio: 1;
   }
 }

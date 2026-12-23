@@ -32,7 +32,7 @@ function zeigen() {
     $(id).closest("[data-teil]").hidden = !text;
   };
   if (!d) {
-    $("befund").textContent = log.trim() ? "Hier ist nichts rot." : "Noch kein Log.";
+    $("befund").textContent = log.trim() ? "Kein Fehler gefunden" : "Noch kein Log";
     zeile("sicherheit", null);
     zeile("ursache", log.trim()
       ? "Ich finde keine Zeile mit [ERROR]. Kopier das Log am besten ganz, mit den letzten Zeilen."
@@ -42,7 +42,7 @@ function zeigen() {
     $("melden").hidden = true;
     return;
   }
-  $("befund").textContent = d.id ? d.kategorie : "Kenne ich nicht.";
+  $("befund").textContent = d.id ? d.kategorie : "Unbekannter Fehler";
   zeile("sicherheit", d.id && (d.sicher ? "sicher" : "wahrscheinlich"));
   zeile("ursache", d.ursache ?? `Keine der ${ANZAHL_REGELN} Regeln passt auf dieses Log.`);
   zeile("loesung", d.loesung);

@@ -2,7 +2,7 @@
 
 Quelltext meiner Website: HTML, CSS und ein paar JavaScript-Module, ohne Build und ohne Abhängigkeiten.
 
-Oben stehen alle vier Programme, darunter hat jedes einen Abschnitt mit eigener Farbe und Schrift. Der Abschnitt enthält eine kleine Version zum Benutzen.
+Oben stehen alle vier Programme, darunter hat jedes einen Abschnitt mit eigener Farbe. Der Abschnitt enthält eine kleine Version zum Benutzen.
 
 | Datei | Inhalt |
 | --- | --- |
@@ -14,7 +14,7 @@ Oben stehen alle vier Programme, darunter hat jedes einen Abschnitt mit eigener 
 | `js/tag.js` | Daylane: Mails in den Tag legen |
 | `js/folien.js` | SlideHTML: Präsentation |
 | `bilder/` | Logos der Programme, Myko und Vorschaubild für geteilte Links |
-| `schriften/` | Schibsted Grotesk, JetBrains Mono, Caprasimo und Anton (SIL Open Font License) |
+| `schriften/` | Schibsted Grotesk und JetBrains Mono (SIL Open Font License) |
 
 Lokal ansehen (Module laden nicht über `file://`):
 

@@ -1,5 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="167 203 700 700">
-  <!-- Zeichen aus dem App-Icon von Mycel, ohne Kachel -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="64 64 896 896">
+  <!-- App-Icon von Mycel -->
+  <defs>
+    <linearGradient id="grund" x1="0.15" y1="0" x2="0.85" y2="1">
+      <stop offset="0" stop-color="#2a4a3a"/>
+      <stop offset="1" stop-color="#14261e"/>
+    </linearGradient>
+    <radialGradient id="schein" cx="0.5" cy="0.54" r="0.5">
+      <stop offset="0" stop-color="#e8b25a" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#e8b25a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect x="64" y="64" width="896" height="896" rx="208" fill="url(#grund)"/>
+  <rect x="64" y="64" width="896" height="896" rx="208" fill="url(#schein)"/>
 
   <g fill="none" stroke="#f1e9d2" stroke-linecap="round" stroke-linejoin="round">
     <!-- Hauptäste vom Zentrum zu den fünf äußeren Knoten -->

@@ -1,5 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="44 55 168 168">
-  <!-- Zeichen aus dem App-Icon von SlideHTML, ohne Kachel -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="16 16 224 224">
+  <!-- App-Icon von SlideHTML -->
+  <rect fill="#2f6fde" x="16" y="16" width="224" height="224" rx="52"/>
   <path fill="#f2f5fb" d="M118 160h20l11 34h-42z"/>
   <rect fill="#fff" x="50" y="75" width="156" height="90" rx="8"/>
   <rect fill="#f2a541" x="90" y="192.500" width="76" height="10.500" rx="5.250"/>
