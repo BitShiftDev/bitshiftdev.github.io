@@ -1,16 +1,22 @@
 # bitshiftdev.de
 
-Quelltext meiner Website: reines HTML und CSS, ohne Build und ohne JavaScript.
+Quelltext meiner Website: HTML, CSS und ein paar JavaScript-Module, ohne Build und ohne Abhängigkeiten.
+
+Jeder Abschnitt der Startseite ist eine kleine, benutzbare Version des Programms, das er vorstellt.
 
 | Datei | Inhalt |
 | --- | --- |
-| `index.html` | Startseite mit Projekten, Über mich und Kontakt |
+| `index.html` | Startseite |
 | `impressum.html`, `datenschutz.html` | Rechtliches |
 | `style.css` | Gestaltung, hell und dunkel nach Systemeinstellung |
-| `bilder/` | Screenshots und Symbole der Projekte |
-| `schriften/` | Schibsted Grotesk und JetBrains Mono (SIL Open Font License) |
+| `js/regeln.js`, `js/detective.js`, `js/log.js` | Maven Detective: Regelkatalog, Diagnose, Oberfläche |
+| `js/vault.js` | Mycel: Notizen, Links und Karte |
+| `js/tag.js` | Daylane: Mails in den Tag legen |
+| `js/folien.js` | SlideHTML: Präsentation |
+| `bilder/` | Pixelbilder und Vorschaubild für geteilte Links |
+| `schriften/` | Jersey 10, Schibsted Grotesk und JetBrains Mono (SIL Open Font License) |
 
-Lokal ansehen:
+Lokal ansehen (Module laden nicht über `file://`):
 
 ```bash
 python3 -m http.server

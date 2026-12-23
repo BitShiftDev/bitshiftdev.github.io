@@ -1,0 +1,146 @@
+// Build Doctor aus Maven Detective in klein: ordnet ein Maven-Log einer Regel zu.
+// Die Prüfungen an echten Dateien (settings.xml, JDK, lokales Repository) kann nur das Plugin.
+import { REGELN } from "./regeln.js";
+
+const ANSI = /\u001b\[[0-9;]*[A-Za-z]/g;
+const STUFE = /^(.{0,100}?)\[(TRACE|DEBUG|INFO|WARNING|WARN|ERROR|FATAL)\]\s?(.*)$/;
+const TEST_BEGINN = /<<< (?:FAILURE|ERROR)!|^(?:Failures|Errors|Flakes):\s*$/;
+const OHNE_WERT =
+  /^(?:To see the full stack trace of the errors|Re-run Maven using the -X switch|For more information about the errors and possible solutions|After correcting the problems, you can resume the build|-> \[Help 1\]|\[Help \d+\] https?:\/\/\S+$)/;
+const LAUFZEITFEHLER =
+  /java\.lang\.(?:OutOfMemoryError|NoSuchMethodError|NoClassDefFoundError|UnsupportedClassVersionError)|There is insufficient memory for the Java Runtime/;
+const MAX_ZEILE = 5000;
+
+const regeln = REGELN.map((r) => ({
+  ...r,
+  patterns: r.patterns.map((p) => ({ ...p, regex: new RegExp(p.regex) })),
+  extract: (r.extract ?? []).map((p) => new RegExp(p)),
+  unless: (r.unless ?? []).map((p) => new RegExp(p)),
+}));
+
+export const ANZAHL_REGELN = regeln.length;
+
+/** Fehlerzeilen aus dem Log: { text, test, schwach }. */
+function lesen(log) {
+  const fehler = [];
+  const lose = [];
+  let java = null;
+  let vorherFehler = false;
+  let imTest = false;
+  let erfolg = false;
+  let gescheitert = false;
+
+  const merken = (roh, test, schwach = false) => {
+    const text = roh
+      .trim()
+      .replace(/^(?:\[(?:ERROR|FATAL|WARNING)\]\s*)+/, "")
+      .replace(/\s*-> \[Help \d+\]$/, "")
+      .trim();
+    if (text && text !== "@" && !OHNE_WERT.test(text)) {
+      fehler.push({ text: text.slice(0, MAX_ZEILE), test, schwach });
+    }
+  };
+
+  for (const roh of log.split(/\r?\n/)) {
+    const zeile = roh.replace(ANSI, "").slice(0, MAX_ZEILE);
+    const treffer = STUFE.exec(zeile);
+    const stufe = treffer?.[2];
+    const text = treffer ? treffer[3] : zeile;
+    java ??= /^Java version: ([^,\s]+)/.exec(text)?.[1] ?? null;
+    gescheitert ||= text.includes("BUILD FAILURE");
+    erfolg ||= text.includes("BUILD SUCCESS");
+
+    if (stufe) {
+      vorherFehler = stufe === "ERROR" || stufe === "FATAL";
+      if (!vorherFehler) {
+        imTest = false;
+        continue;
+      }
+      const t = text.trim();
+      if (TEST_BEGINN.test(t)) imTest = true;
+      else if (/^(?:Tests run:|Failed to execute goal)/.test(t)) imTest = false;
+      merken(text, imTest);
+    } else if (vorherFehler && text.trim()) {
+      merken(text, imTest);
+    } else {
+      vorherFehler = false;
+      if (LAUFZEITFEHLER.test(text) && lose.length < 50) lose.push(text);
+    }
+  }
+  if (gescheitert || !erfolg) lose.forEach((t) => merken(t, false, true));
+  return { fehler, java };
+}
+
+function einsetzen(vorlage, werte) {
+  return vorlage
+    .replace(/\{([A-Za-z][A-Za-z0-9]*(?:,[A-Za-z][A-Za-z0-9]*)*)(?:\|([^{}]*))?\}/g, (_, namen, ersatz) => {
+      const name = namen.split(",").find((n) => werte[n]);
+      return name ? werte[name] : (ersatz ?? "");
+    })
+    .replace(/ {2,}/g, " ")
+    .trim();
+}
+
+function uebernehmen(werte, treffer) {
+  for (const [name, wert] of Object.entries(treffer.groups ?? {})) {
+    if (wert && !werte[name]) werte[name] = wert;
+  }
+}
+
+/** Java-Hauptversion: „1.8.0_392“ wird 8, „17.0.13“ wird 17. */
+const hauptversion = (v) => /^(?:1\.)?(\d+)/.exec(v)?.[1];
+
+function anwenden(regel, fehler, java) {
+  const zeilen = [...new Set(fehler.filter((f) => !(regel.outsideTests && f.test)).map((f) => f.text))];
+  if (regel.unless.some((u) => zeilen.some((z) => u.test(z)))) return null;
+
+  let muster = null;
+  let beleg = null;
+  const werte = {};
+  for (const p of regel.patterns) {
+    beleg = zeilen.find((z) => p.regex.test(z));
+    if (beleg !== undefined) {
+      muster = p;
+      uebernehmen(werte, p.regex.exec(beleg));
+      break;
+    }
+  }
+  if (!muster) return null;
+
+  for (const regex of [...regel.patterns.map((p) => p.regex), ...regel.extract]) {
+    for (const z of zeilen) {
+      const m = regex.exec(z);
+      if (m) uebernehmen(werte, m);
+    }
+  }
+  // Klassendatei-Version 65 gehört zu Java 21, 61 zu Java 17
+  if (werte.classVersion) werte.required ??= String(werte.classVersion - 44);
+  if (werte.runtimeClassVersion) werte.runner ??= String(werte.runtimeClassVersion - 44);
+  if (java) werte.runner ??= hauptversion(java);
+
+  let fix = muster.fix ?? regel.fix;
+  // im Plugin liefert diesen Vorschlag die JDK-Prüfung
+  if (!fix && regel.id === "jdk-mismatch" && werte.required) fix = "Maven mit JDK {required} starten (JAVA_HOME oder Runner-JDK)";
+  return {
+    id: regel.id,
+    kategorie: regel.category,
+    sicher: (muster.confidence ?? regel.confidence) === "certain",
+    ursache: einsetzen(muster.cause ?? regel.cause ?? `${regel.category}.`, werte),
+    loesung: fix ? einsetzen(fix, werte) : null,
+    beleg,
+  };
+}
+
+/** Beste Diagnose, oder null ohne Fehlerzeilen. Passt keine Regel, ist id null. */
+export function diagnose(log) {
+  const { fehler, java } = lesen(log);
+  if (!fehler.length) return null;
+  const stark = fehler.filter((f) => !f.schwach);
+  for (const auswahl of [stark, fehler]) {
+    for (const regel of regeln) {
+      const d = anwenden(regel, auswahl, java);
+      if (d) return d;
+    }
+  }
+  return { id: null, beleg: fehler[0].text };
+}
