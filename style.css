@@ -33,10 +33,10 @@
   --rand: max(20px, 5vw);
 }
 
-/* Je Projekt: Schildfarbe (immer gleich), Fläche darunter und Schrift */
+/* Je Projekt: Farbe in der Übersicht, Fläche des Abschnitts, Schrift des Namens */
 .maven {
-  --schild: #ffd21f;
-  --schild-text: #17150a;
+  --farbe: #ffd21f;
+  --farbe-text: #17150a;
   --grund: #ffd21f;
   --tinte: #17150a;
   --blatt: #fff;
@@ -46,8 +46,8 @@
 }
 
 .mycel {
-  --schild: #1f5a3f;
-  --schild-text: #f1f7ee;
+  --farbe: #1f5a3f;
+  --farbe-text: #f1f7ee;
   --grund: #1f5a3f;
   --tinte: #f1f7ee;
   --linie: #7fb396;
@@ -55,45 +55,21 @@
 }
 
 .daylane {
-  --schild: linear-gradient(
-    to right,
-    #fde4da 0 8.333%,
-    #fdeee0 0 16.667%,
-    #f9f4ec 0 25%,
-    #dcecf5 0 33.333%,
-    #cde6f8 0 41.667%,
-    #bfdff9 0 58.333%,
-    #c9def8 0 66.667%,
-    #d3dbf6 0 75%,
-    #ddd2f2 0 83.333%,
-    #e6c4e4 0 91.667%,
-    #d0abdd 0
-  );
-  --schild-text: #2c1f54;
+  --farbe: linear-gradient(to right, #fde4da, #f9f4ec 20%, #bfdff9 50%, #ddd2f2 78%, #d0abdd);
+  --farbe-text: #2c1f54;
   --grund: #f9f4ec;
   --tinte: #2c1f54;
   --termin: #35265f;
   --termin-text: #fff;
   --post: #ff5c45;
-  --h7: #fde4da;
-  --h8: #fdeee0;
-  --h9: #f9f4ec;
-  --h10: #dcecf5;
-  --h11: #cde6f8;
-  --h12: #bfdff9;
-  --h13: #bfdff9;
-  --h14: #c9def8;
-  --h15: #d3dbf6;
-  --h16: #ddd2f2;
-  --h17: #e6c4e4;
-  --h18: #d0abdd;
+  --tagesverlauf: #fde4da, #f9f4ec 20%, #bfdff9 50%, #ddd2f2 78%, #d0abdd;
   --name: 900 1em/0.95 "Schibsted Grotesk", system-ui, sans-serif;
   --name-abstand: -0.045em;
 }
 
 .slidehtml {
-  --schild: #2f6fde;
-  --schild-text: #fff;
+  --farbe: #2f6fde;
+  --farbe-text: #fff;
   --grund: #2f6fde;
   --tinte: #fff;
   --name: 400 1em/1.05 "Anton", Impact, sans-serif;
@@ -106,37 +82,30 @@
   }
 
   .maven {
-    --grund: #1b1809;
+    --grund: #211b05;
     --tinte: #f6ebc0;
+    --akzent: #ffd21f;
     --blatt: #0e0c04;
     --rot: #ff9b88;
   }
 
   .mycel {
-    --grund: #10241a;
+    --grund: #113022;
+    --akzent: #8fdcb0;
   }
 
   .daylane {
-    --grund: #211c33;
+    --grund: #2f2a45;
     --tinte: #ece5fb;
+    --akzent: #cbb8ff;
     --termin: #cbb8ff;
     --termin-text: #1d1438;
-    --h7: #33272d;
-    --h8: #32292f;
-    --h9: #2f2a35;
-    --h10: #3a3a47;
-    --h11: #383a4b;
-    --h12: #353a50;
-    --h13: #353a50;
-    --h14: #373950;
-    --h15: #3a384f;
-    --h16: #3e374d;
-    --h17: #42344a;
-    --h18: #3d2f49;
+    --tagesverlauf: #3a2a30, #35303a 20%, #2c3a55 50%, #3b3553 78%, #43304f;
   }
 
   .slidehtml {
-    --grund: #101a30;
+    --grund: #12234c;
+    --akzent: #82adff;
   }
 }
 
@@ -148,7 +117,15 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 body {
+  position: relative;
+  z-index: 0;
   display: flex;
   flex-direction: column;
   min-height: 100vh;
@@ -237,18 +214,40 @@ button:not(:disabled) {
   padding-inline: var(--rand);
 }
 
-.projekt {
-  background: var(--grund);
+/* Jede Fläche beginnt schon über der vorigen und blendet sich dort weich ein. */
+
+.projekt,
+.kontakt {
+  --fluss: clamp(100px, 17vh, 190px);
+  --flaeche: var(--grund);
+
+  position: relative;
+  padding-block: var(--fluss);
   color: var(--tinte);
 }
 
-/* Name und Logo eines Projekts, in der Übersicht und über jedem Abschnitt */
-
-.schild,
-.karten a {
-  background: var(--schild);
-  color: var(--schild-text);
+.projekt::before,
+.kontakt::before {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--fluss)) 0;
+  z-index: -1;
+  background: var(--flaeche);
+  mask-image: linear-gradient(
+    transparent,
+    rgb(0 0 0 / 0.1) calc(var(--fluss) * 0.4),
+    rgb(0 0 0 / 0.5) var(--fluss),
+    rgb(0 0 0 / 0.9) calc(var(--fluss) * 1.6),
+    #000 calc(var(--fluss) * 2)
+  );
+  pointer-events: none;
 }
+
+.daylane {
+  --flaeche: linear-gradient(to right, var(--tagesverlauf));
+}
+
+/* Name und Logo eines Projekts, in der Übersicht und über jedem Abschnitt */
 
 .name {
   font: var(--name);
@@ -261,7 +260,7 @@ button:not(:disabled) {
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
   gap: 24px clamp(20px, 2.5vw, 40px);
-  padding-block: clamp(48px, 7vw, 104px) clamp(32px, 4vw, 56px);
+  padding-bottom: clamp(32px, 4vw, 56px);
 }
 
 .schild img {
@@ -270,6 +269,7 @@ button:not(:disabled) {
 }
 
 .schild h2 {
+  color: var(--akzent, inherit);
   font-size: var(--gross);
 }
 
@@ -300,7 +300,7 @@ button:not(:disabled) {
 }
 
 .probe {
-  padding-block: clamp(20px, 3vw, 40px) clamp(56px, 7vw, 112px);
+  padding-top: clamp(20px, 3vw, 40px);
 }
 
 .taste {
@@ -373,26 +373,63 @@ button:not(:disabled) {
   display: flex;
   flex-direction: column;
   min-height: calc(100svh - 56px);
+  padding-bottom: 170px;
 }
 
 .start h1 {
-  margin: clamp(16px, 5vh, 64px) var(--rand) clamp(24px, 6vh, 72px);
+  margin: clamp(16px, 5vh, 64px) var(--rand) clamp(8px, 2vh, 24px);
 }
 
 .karten {
+  --kante: 3.2vw;
+  --oben: clamp(60px, 11vh, 120px);
+  --unten: 110px;
+
+  position: relative;
   display: grid;
   flex: 1;
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
 .karten li {
+  position: relative;
   display: grid;
+}
+
+.karten li::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(-1 * var(--kante)) calc(-1 * var(--unten));
+  z-index: -1;
+  background: var(--farbe);
+  mask-image: linear-gradient(to right, transparent, #000 calc(2 * var(--kante)));
+}
+
+.karten li:first-child::before {
+  left: 0;
+  mask-image: none;
+}
+
+.karten li:last-child::before {
+  right: 0;
+}
+
+/* Oben und unten laufen alle vier Farben in den Seitengrund aus. */
+.karten::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 calc(-1 * var(--unten));
+  z-index: -1;
+  background:
+    linear-gradient(var(--grund), transparent var(--oben)),
+    linear-gradient(to top, var(--grund), transparent calc(var(--unten) + 16px));
 }
 
 .karten a {
   display: flex;
   flex-direction: column;
-  padding: clamp(20px, 2.2vw, 36px);
+  padding: calc(var(--oben) + 8px) var(--kante) 32px;
+  color: var(--farbe-text);
   text-decoration: none;
 }
 
@@ -426,19 +463,19 @@ button:not(:disabled) {
 }
 
 .karten .maven {
-  --klein: clamp(23px, 3.4vw, 62px);
+  --klein: clamp(21px, 3.2vw, 60px);
 }
 
 .karten .mycel {
-  --klein: clamp(42px, 5.8vw, 104px);
+  --klein: clamp(38px, 5.4vw, 100px);
 }
 
 .karten .daylane {
-  --klein: clamp(34px, 4.7vw, 88px);
+  --klein: clamp(31px, 4.5vw, 84px);
 }
 
 .karten .slidehtml {
-  --klein: clamp(34px, 4.7vw, 88px);
+  --klein: clamp(31px, 4.5vw, 84px);
 }
 
 /* Maven Detective */
@@ -670,21 +707,6 @@ button.knoten:hover {
 
 .tag {
   padding-inline: 0;
-  background: linear-gradient(
-    to right,
-    var(--h7) 0 8.333%,
-    var(--h8) 0 16.667%,
-    var(--h9) 0 25%,
-    var(--h10) 0 33.333%,
-    var(--h11) 0 41.667%,
-    var(--h12) 0 50%,
-    var(--h13) 0 58.333%,
-    var(--h14) 0 66.667%,
-    var(--h15) 0 75%,
-    var(--h16) 0 83.333%,
-    var(--h17) 0 91.667%,
-    var(--h18) 0
-  );
 }
 
 .tag > :not(.spur) {
@@ -926,8 +948,8 @@ button.knoten:hover {
 
 /* Kontakt und Fuß */
 
-.kontakt {
-  padding-block: clamp(56px, 8vw, 120px);
+.kontakt::before {
+  bottom: 0;
 }
 
 .kontakt .gross {
@@ -950,8 +972,6 @@ button.knoten:hover {
   flex-wrap: wrap;
   gap: 4px 28px;
   padding-block: 20px;
-  background: var(--tinte);
-  color: var(--grund);
 }
 
 .fuss a {
@@ -997,8 +1017,8 @@ button.knoten:hover {
   }
 
   /* Die Spur läuft auf dem Handy von oben nach unten */
-  .tag {
-    background: var(--grund);
+  .daylane {
+    --flaeche: linear-gradient(var(--tagesverlauf));
   }
 
   .spur {
@@ -1009,19 +1029,6 @@ button.knoten:hover {
     flex-direction: row;
     height: 56px;
   }
-
-  .stunde:nth-child(1) { background: var(--h7); }
-  .stunde:nth-child(2) { background: var(--h8); }
-  .stunde:nth-child(3) { background: var(--h9); }
-  .stunde:nth-child(4) { background: var(--h10); }
-  .stunde:nth-child(5) { background: var(--h11); }
-  .stunde:nth-child(6) { background: var(--h12); }
-  .stunde:nth-child(7) { background: var(--h13); }
-  .stunde:nth-child(8) { background: var(--h14); }
-  .stunde:nth-child(9) { background: var(--h15); }
-  .stunde:nth-child(10) { background: var(--h16); }
-  .stunde:nth-child(11) { background: var(--h17); }
-  .stunde:nth-child(12) { background: var(--h18); }
 
   .zahl {
     flex: none;
@@ -1103,9 +1110,12 @@ button.knoten:hover {
 
   .start {
     min-height: 0;
+    padding-bottom: 150px;
   }
 
   .karten {
+    --kante: 30px;
+
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -1115,8 +1125,23 @@ button.knoten:hover {
     align-content: center;
     align-items: center;
     column-gap: 18px;
-    min-height: 138px;
-    padding: 16px 20px;
+    min-height: 152px;
+    padding: 24px 20px;
+  }
+
+  .karten li::before,
+  .karten li:first-child::before {
+    inset: calc(-1 * var(--kante)) 0;
+    mask-image: linear-gradient(transparent, #000 calc(2 * var(--kante)));
+  }
+
+  .karten li:last-child::before {
+    bottom: -90px;
+    mask-image: linear-gradient(transparent, #000 calc(2 * var(--kante)), #000 calc(100% - 110px), transparent);
+  }
+
+  .karten::after {
+    display: none;
   }
 
   .karten img {
