@@ -184,7 +184,7 @@ ol {
 
 h1 {
   max-width: 22em;
-  font-size: clamp(26px, calc(20px + 3.1vw), 60px);
+  font-size: clamp(26px, 16px + 3.1vw, 60px);
   font-weight: 800;
   line-height: 1.08;
   letter-spacing: -0.025em;
