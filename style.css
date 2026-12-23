@@ -674,6 +674,10 @@ button.knoten:hover {
   overflow-wrap: anywhere;
 }
 
+.termin span:first-child {
+  flex: none;
+}
+
 .termin span:last-child {
   font-weight: 600;
 }
@@ -1043,6 +1047,23 @@ button.knoten:hover {
     padding: 0 6px;
     background: var(--blatt);
     transform: none;
+  }
+
+  /* Liegt gerade ein Termin an, bleibt nur ein kurzer Strich am Rand. */
+  .jetzt:has(.termin)::after {
+    right: auto;
+    left: 0;
+    width: 12px;
+  }
+
+  .jetzt:has(.termin)::before {
+    display: none;
+  }
+
+  .termin span:last-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .folie {
