@@ -2568,6 +2568,84 @@ figure {
   border-color: var(--akzent);
 }
 
+/* Mycel: Myko läuft über die Seite, siehe js/myko.js. Die Abstände lassen ihm Platz. */
+
+body.mycel {
+  position: relative;
+}
+
+.myko-weg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.myko-weg svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.myko-weg path {
+  fill: none;
+  stroke: #a8946a;
+  stroke-width: 1.5;
+}
+
+.myko-weg circle {
+  fill: #f1e9d2;
+  stroke: #a8946a;
+  stroke-width: 1.5;
+}
+
+.myko {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.myko div {
+  background: url("bilder/myko-laeuft.png") 0 0 no-repeat;
+  image-rendering: pixelated;
+}
+
+.myko-knopf {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--leise);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+@media (min-width: 1100px) {
+  .mycel .held {
+    margin-top: 80px;
+  }
+
+  .mycel .reihe {
+    column-gap: 96px;
+    margin-top: 88px;
+  }
+
+  .mycel .teil > .reihe + .mehr {
+    margin-top: 96px;
+  }
+
+  .mycel .weitere {
+    padding-bottom: 88px;
+  }
+}
+
 @media (max-width: 960px) {
   .karten {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2758,5 +2836,18 @@ figure {
 
   .blatt .inhalt {
     padding: 16px;
+  }
+
+  .mycel .held {
+    margin-top: 60px;
+  }
+
+  .mycel .reihe {
+    row-gap: 56px;
+    margin-top: 72px;
+  }
+
+  .mycel .teil > h3 {
+    margin-top: 60px;
   }
 }
