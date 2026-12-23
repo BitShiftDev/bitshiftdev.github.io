@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BitShiftDev: Kipp dein Maven-Log hier rein</title>
+<title>BitShiftDev: Vier Programme zum Ausprobieren</title>
 <meta name="description" content="Timo Mielek schreibt Desktop-Programme. Hier kannst du kleine Versionen davon benutzen: Maven Detective, Mycel, Daylane und SlideHTML.">
 <link rel="canonical" href="https://bitshiftdev.de/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_DE">
 <meta property="og:url" content="https://bitshiftdev.de/">
-<meta property="og:title" content="BitShiftDev: Kipp dein Maven-Log hier rein">
+<meta property="og:title" content="BitShiftDev: Vier Programme zum Ausprobieren">
 <meta property="og:description" content="Timo Mielek schreibt Desktop-Programme. Hier kannst du kleine Versionen davon benutzen.">
 <meta property="og:image" content="https://bitshiftdev.de/bilder/vorschau.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f0b44c" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#211a0f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="bilder/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="schriften/jersey-10.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="schriften/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script type="module" src="js/log.js"></script>
 <script type="module" src="js/vault.js"></script>
@@ -27,7 +27,7 @@
 <a class="sprunglink" href="#inhalt">Zum Inhalt springen</a>
 
 <header class="kopf">
-  <p><strong>Ich bin Timo Mielek</strong>, studiere dual Wirtschaftsinformatik und schreibe als BitShiftDev Desktop-Programme. Statt Screenshots stehen hier kleine Versionen zum Benutzen.</p>
+  <p><strong>BitShiftDev</strong></p>
   <nav aria-label="Kontakt">
     <a href="https://github.com/BitShiftDev">GitHub</a>
     <a href="mailto:timo@bitshiftdev.de">Mail</a>
@@ -35,8 +35,43 @@
 </header>
 
 <main id="inhalt">
-  <section class="detective">
-    <h1>Maven-Build rot? Kipp das Log hier <span>rein.<img src="bilder/hut.svg" alt="" width="190" height="190"></span></h1>
+  <div class="start">
+    <h1>Ich bin Timo und schreibe <span>Desktop-Programme.</span> Diese vier kannst du gleich hier ausprobieren.</h1>
+    <ul class="karten">
+      <li><a class="maven" href="#maven">
+        <img src="bilder/maven-detective.svg" alt="" width="136" height="136">
+        <strong class="name">Maven Detective</strong>
+        <span class="was">Sagt dir, warum dein Maven-Build rot ist.</span>
+      </a></li>
+      <li><a class="mycel" href="#mycel">
+        <img src="bilder/mycel.svg" alt="" width="136" height="136">
+        <strong class="name">Mycel</strong>
+        <span class="was">Notizen-App, die deinen Obsidian-Vault öffnet.</span>
+      </a></li>
+      <li><a class="daylane" href="#daylane">
+        <img src="bilder/daylane.svg" alt="" width="136" height="136">
+        <strong class="name">Daylane</strong>
+        <span class="was">Mails und Termine in einer gemeinsamen Spur.</span>
+      </a></li>
+      <li><a class="slidehtml" href="#slidehtml">
+        <img src="bilder/slidehtml.png" alt="" width="136" height="136">
+        <strong class="name">SlideHTML</strong>
+        <span class="was">Präsentationen, die nur eine HTML-Datei sind.</span>
+      </a></li>
+    </ul>
+  </div>
+
+  <section class="projekt maven" id="maven">
+    <header class="schild">
+      <img src="bilder/maven-detective.svg" alt="" width="150" height="150">
+      <h2 class="name">Maven Detective</h2>
+      <div>
+        <p class="was">Sagt dir, warum dein Maven-Build rot ist.</p>
+        <p>Plugin für IntelliJ IDEA, dazu fürs Terminal und die CI</p>
+      </div>
+    </header>
+    <div class="probe">
+    <h3>Build rot? Kipp das Log hier rein.</h3>
 
     <div class="arbeitsplatz">
       <div class="log">
@@ -51,7 +86,7 @@
       </div>
 
       <div class="befund" aria-live="polite">
-        <h2 id="befund">Noch kein Log.</h2>
+        <h4 id="befund">Noch kein Log.</h4>
         <dl>
           <div data-teil hidden><dt>Wie sicher?</dt><dd id="sicherheit"></dd></div>
           <div data-teil hidden><dt>Was ist los?</dt><dd id="ursache"></dd></div>
@@ -63,21 +98,31 @@
     </div>
 
     <div class="kleingedruckt">
-      <p>Das ist der Regelkatalog aus <strong>Maven Detective</strong>, meinem Plugin für IntelliJ IDEA. Er läuft komplett in deinem Browser. Dein Log bleibt bei dir.</p>
-      <p>Das Plugin geht weiter: Es sieht in settings.xml, JDK und lokalem Repository nach, ob der Verdacht stimmt. Viele Fehler behebt es auf Klick. Es gibt es auch fürs Terminal und die CI.</p>
+      <p>Das ist der Regelkatalog des Plugins. Er läuft komplett in deinem Browser. Dein Log bleibt bei dir.</p>
+      <p>Das Plugin geht weiter: Es sieht in settings.xml, JDK und lokalem Repository nach, ob der Verdacht stimmt. Viele Fehler behebt es auf Klick.</p>
     </div>
     <div class="links">
       <a href="https://plugins.jetbrains.com/plugin/36131">Plugin installieren</a>
       <a href="https://github.com/BitShiftDev/maven-detective">Quellcode</a>
     </div>
+    </div>
   </section>
 
-  <section class="mycel">
-    <h2>Meine Notizen über mich. Schreib ruhig rein.</h2>
+  <section class="projekt mycel" id="mycel">
+    <header class="schild">
+      <img src="bilder/mycel.svg" alt="" width="150" height="150">
+      <h2 class="name">Mycel</h2>
+      <div>
+        <p class="was">Notizen-App, die deinen Obsidian-Vault öffnet.</p>
+        <p>Beta für Windows, macOS und Linux</p>
+      </div>
+    </header>
+    <div class="probe">
+    <h3>Meine Notizen über mich. Schreib ruhig rein.</h3>
     <div class="vault">
       <article class="notiz">
         <header>
-          <h3 id="notiz-titel">Timo</h3>
+          <h4 id="notiz-titel">Timo</h4>
           <button type="button" class="taste" id="bearbeiten">Bearbeiten</button>
         </header>
         <div id="notiz-text">
@@ -94,17 +139,27 @@
       </div>
     </div>
     <div class="unter-vault">
-      <p>So funktioniert <strong>Mycel</strong>: Notizen sind Textdateien, und Links halten sie zusammen. Was du hier änderst, ist beim Neuladen wieder weg. Im echten Programm liegt es als Datei auf deinem Rechner, unter Windows, macOS oder Linux.</p>
+      <p>Notizen sind Textdateien, und Links halten sie zusammen. Was du hier änderst, ist beim Neuladen wieder weg. In Mycel liegt es als Datei auf deinem Rechner.</p>
       <button type="button" class="taste" id="notizen-neu">Zurücksetzen</button>
     </div>
     <div class="links">
       <a href="https://github.com/BitShiftDev/mycel/releases">Beta herunterladen</a>
       <a href="https://github.com/BitShiftDev/mycel">Quellcode</a>
     </div>
+    </div>
   </section>
 
-  <section class="daylane">
-    <h2>Drei Mails. Wann kümmerst du dich drum?</h2>
+  <section class="projekt daylane" id="daylane">
+    <header class="schild">
+      <img src="bilder/daylane.svg" alt="" width="150" height="150">
+      <h2 class="name">Daylane</h2>
+      <div>
+        <p class="was">Mails und Termine in einer gemeinsamen Spur.</p>
+        <p>App für Linux, braucht ein Konto bei Microsoft 365</p>
+      </div>
+    </header>
+    <div class="probe tag">
+    <h3>Drei Mails. Wann kümmerst du dich drum?</h3>
     <ol id="spur" class="spur" aria-label="Tag von 7 bis 19 Uhr"></ol>
     <div class="post">
       <div class="offene">
@@ -112,33 +167,42 @@
         <ul id="mails"></ul>
       </div>
       <div class="echt">
-        <p><strong>Daylane</strong> zeigt Mails und Kalender in einer Spur, damit aus „mache ich später“ eine Uhrzeit wird. Die Mails hier sind erfunden, der rote Strich ist deine echte Zeit.</p>
-        <p class="links">Läuft nur unter Linux und braucht ein Konto bei Microsoft 365.</p>
+        <p>Du legst Mails in eine freie Stunde, damit aus „mache ich später“ eine Uhrzeit wird. Die Mails hier sind erfunden, der rote Strich ist deine echte Zeit.</p>
         <div class="links">
           <a href="https://github.com/BitShiftDev/daylane/releases">Für Linux herunterladen</a>
           <a href="https://github.com/BitShiftDev/daylane">Quellcode</a>
         </div>
       </div>
     </div>
+    </div>
   </section>
 
-  <section class="slidehtml">
+  <section class="projekt slidehtml" id="slidehtml">
+    <header class="schild">
+      <img src="bilder/slidehtml.png" alt="" width="150" height="150">
+      <h2 class="name">SlideHTML</h2>
+      <div>
+        <p class="was">Präsentationen, die nur eine HTML-Datei sind.</p>
+        <p>In Arbeit und noch nicht öffentlich</p>
+      </div>
+    </header>
+    <div class="probe">
     <div class="buehne">
       <div id="deck" class="deck" tabindex="0" role="group" aria-label="Präsentation über SlideHTML">
         <section class="folie">
-          <h2>Dieser Abschnitt ist eine Präsentation.</h2>
+          <h3>Dieser Abschnitt ist eine Präsentation.</h3>
           <p>Wisch weiter oder nimm die Pfeiltasten.</p>
         </section>
         <section class="folie">
-          <h2>Eine Datei. Mehr nicht.</h2>
+          <h3>Eine Datei. Mehr nicht.</h3>
           <p>SlideHTML speichert Folien, Bilder und Abspieler in einer einzigen HTML-Datei. Wer sie öffnet, braucht nur einen Browser.</p>
         </section>
         <section class="folie">
-          <h2>Das war Folie 2:</h2>
+          <h3>Das war Folie 2:</h3>
           <pre id="quelltext"></pre>
         </section>
         <section class="folie">
-          <h2>Und jetzt das Aber.</h2>
+          <h3>Und jetzt das Aber.</h3>
           <p>Der Editor ist noch in Arbeit und nicht öffentlich. Es gibt also nichts zum Herunterladen, nur diese vier Folien.</p>
         </section>
       </div>
@@ -149,11 +213,12 @@
         <button type="button" class="taste" id="folie-voll" hidden>Vollbild</button>
       </div>
     </div>
+    </div>
   </section>
 
   <section class="kontakt">
     <a class="gross" href="mailto:timo@bitshiftdev.de">timo@bitshiftdev.de</a>
-    <p>Schreib mir, wenn oben „Kenne ich nicht“ stand. Aus so einem Log kann eine neue Regel werden.</p>
+    <p>Schreib mir, wenn bei Maven Detective „Kenne ich nicht“ stand. Aus so einem Log kann eine neue Regel werden.</p>
   </section>
 </main>
 

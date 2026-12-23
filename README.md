@@ -2,7 +2,7 @@
 
 Quelltext meiner Website: HTML, CSS und ein paar JavaScript-Module, ohne Build und ohne Abhängigkeiten.
 
-Jeder Abschnitt der Startseite ist eine kleine, benutzbare Version des Programms, das er vorstellt.
+Oben stehen alle vier Programme, darunter hat jedes einen Abschnitt mit eigener Farbe und Schrift. Der Abschnitt enthält eine kleine Version zum Benutzen.
 
 | Datei | Inhalt |
 | --- | --- |
@@ -13,8 +13,8 @@ Jeder Abschnitt der Startseite ist eine kleine, benutzbare Version des Programms
 | `js/vault.js` | Mycel: Notizen, Links und Karte |
 | `js/tag.js` | Daylane: Mails in den Tag legen |
 | `js/folien.js` | SlideHTML: Präsentation |
-| `bilder/` | Pixelbilder und Vorschaubild für geteilte Links |
-| `schriften/` | Jersey 10, Schibsted Grotesk und JetBrains Mono (SIL Open Font License) |
+| `bilder/` | Logos der Programme, Myko und Vorschaubild für geteilte Links |
+| `schriften/` | Schibsted Grotesk, JetBrains Mono, Caprasimo und Anton (SIL Open Font License) |
 
 Lokal ansehen (Module laden nicht über `file://`):
 

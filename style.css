@@ -1,10 +1,4 @@
 @font-face {
-  font-family: "Jersey 10";
-  src: url("schriften/jersey-10.woff2") format("woff2");
-  font-display: swap;
-}
-
-@font-face {
   font-family: "Schibsted Grotesk";
   src: url("schriften/schibsted-grotesk.woff2") format("woff2");
   font-weight: 400 900;
@@ -14,24 +8,70 @@
 @font-face {
   font-family: "JetBrains Mono";
   src: url("schriften/jetbrains-mono.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Caprasimo";
+  src: url("schriften/caprasimo.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Anton";
+  src: url("schriften/anton.woff2") format("woff2");
   font-display: swap;
 }
 
 :root {
   color-scheme: light dark;
 
-  /* Mykos Farben: Bernstein, Kontur, Papier */
-  --grund: #f0b44c;
-  --tinte: #2b2418;
+  /* Neutral ist nur der Rahmen. Farbe gehört den Projekten. */
+  --grund: #fff;
+  --tinte: #17171a;
+  --rand: max(20px, 5vw);
+}
+
+/* Je Projekt: Schildfarbe (immer gleich), Fläche darunter und Schrift */
+.maven {
+  --schild: #ffd21f;
+  --schild-text: #17150a;
+  --grund: #ffd21f;
+  --tinte: #17150a;
   --blatt: #fff;
-  --blatt-text: #2b2418;
-  --rot: #85120d;
+  --rot: #8a120c;
+  --name: 800 1em/0.95 "JetBrains Mono", ui-monospace, monospace;
+  --name-abstand: -0.06em;
+}
 
-  --wald: #1d3a2c;
-  --wald-hell: #2f5a45;
-  --wald-text: #f0f6ef;
+.mycel {
+  --schild: #1f5a3f;
+  --schild-text: #f1f7ee;
+  --grund: #1f5a3f;
+  --tinte: #f1f7ee;
+  --linie: #7fb396;
+  --name: 400 1em/0.95 "Caprasimo", Georgia, serif;
+}
 
-  --pflaume: #2c1f54;
+.daylane {
+  --schild: linear-gradient(
+    to right,
+    #fde4da 0 8.333%,
+    #fdeee0 0 16.667%,
+    #f9f4ec 0 25%,
+    #dcecf5 0 33.333%,
+    #cde6f8 0 41.667%,
+    #bfdff9 0 58.333%,
+    #c9def8 0 66.667%,
+    #d3dbf6 0 75%,
+    #ddd2f2 0 83.333%,
+    #e6c4e4 0 91.667%,
+    #d0abdd 0
+  );
+  --schild-text: #2c1f54;
+  --grund: #f9f4ec;
+  --tinte: #2c1f54;
   --termin: #35265f;
   --termin-text: #fff;
   --post: #ff5c45;
@@ -47,22 +87,38 @@
   --h16: #ddd2f2;
   --h17: #e6c4e4;
   --h18: #d0abdd;
+  --name: 900 1em/0.95 "Schibsted Grotesk", system-ui, sans-serif;
+  --name-abstand: -0.045em;
+}
 
-  --rand: max(20px, 5vw);
+.slidehtml {
+  --schild: #2f6fde;
+  --schild-text: #fff;
+  --grund: #2f6fde;
+  --tinte: #fff;
+  --name: 400 1em/1.05 "Anton", Impact, sans-serif;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --grund: #211a0f;
-    --tinte: #f3c265;
-    --blatt: #120e07;
-    --blatt-text: #f5ead6;
+    --grund: #141416;
+    --tinte: #f0f0f2;
+  }
+
+  .maven {
+    --grund: #1b1809;
+    --tinte: #f6ebc0;
+    --blatt: #0e0c04;
     --rot: #ff9b88;
+  }
 
-    --wald: #14291f;
-    --wald-hell: #2b5140;
+  .mycel {
+    --grund: #10241a;
+  }
 
-    --pflaume: #ece5fb;
+  .daylane {
+    --grund: #211c33;
+    --tinte: #ece5fb;
     --termin: #cbb8ff;
     --termin-text: #1d1438;
     --h7: #33272d;
@@ -77,6 +133,10 @@
     --h16: #3e374d;
     --h17: #42344a;
     --h18: #3d2f49;
+  }
+
+  .slidehtml {
+    --grund: #101a30;
   }
 }
 
@@ -122,33 +182,26 @@ ol {
   list-style: none;
 }
 
-h1,
-h2,
-.gross {
-  font-family: "Jersey 10", "Schibsted Grotesk", sans-serif;
-  font-weight: 400;
-  line-height: 0.84;
-  text-wrap: balance;
-}
-
 h1 {
-  font-size: clamp(62px, 11vw, 168px);
+  max-width: 22em;
+  font-size: clamp(26px, calc(20px + 3.1vw), 60px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
 }
 
 h1 span {
   white-space: nowrap;
 }
 
-h1 img {
-  width: 0.72em;
-  height: 0.72em;
-  margin: 0 0 -0.1em 0.12em;
-  vertical-align: baseline;
-  image-rendering: pixelated;
-}
-
-h2 {
-  font-size: clamp(54px, 8vw, 116px);
+h3 {
+  max-width: 24em;
+  font-size: clamp(26px, 3vw, 40px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
 a {
@@ -176,14 +229,78 @@ button:not(:disabled) {
   display: none !important;
 }
 
-section,
 .kopf,
+.schild,
+.probe,
+.kontakt,
 .fuss {
   padding-inline: var(--rand);
 }
 
-section {
-  padding-block: clamp(56px, 8vw, 120px);
+.projekt {
+  background: var(--grund);
+  color: var(--tinte);
+}
+
+/* Name und Logo eines Projekts, in der Übersicht und über jedem Abschnitt */
+
+.schild,
+.karten a {
+  background: var(--schild);
+  color: var(--schild-text);
+}
+
+.name {
+  font: var(--name);
+  font-variant-ligatures: none;
+  letter-spacing: var(--name-abstand, 0);
+}
+
+.schild {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 24px clamp(20px, 2.5vw, 40px);
+  padding-block: clamp(48px, 7vw, 104px) clamp(32px, 4vw, 56px);
+}
+
+.schild img {
+  width: clamp(76px, 10vw, 150px);
+  height: auto;
+}
+
+.schild h2 {
+  font-size: var(--gross);
+}
+
+.schild div {
+  grid-column: 1 / -1;
+}
+
+.schild .was {
+  font-size: clamp(22px, 2.3vw, 32px);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.maven {
+  --gross: clamp(50px, 7.5vw, 140px);
+}
+
+.mycel {
+  --gross: clamp(84px, 13vw, 230px);
+}
+
+.daylane {
+  --gross: clamp(70px, 12vw, 215px);
+}
+
+.slidehtml {
+  --gross: clamp(68px, 13vw, 230px);
+}
+
+.probe {
+  padding-block: clamp(20px, 3vw, 40px) clamp(56px, 7vw, 112px);
 }
 
 .taste {
@@ -230,19 +347,15 @@ section {
   top: 12px;
 }
 
-/* Kopf */
+/* Kopf und Übersicht */
 
 .kopf {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
-  gap: 8px 48px;
-  padding-top: 20px;
-}
-
-.kopf p {
-  max-width: 37em;
+  gap: 0 32px;
+  padding-top: 12px;
 }
 
 .kopf nav {
@@ -250,24 +363,91 @@ section {
   gap: 24px;
 }
 
-.kopf nav a {
+.kopf a {
   display: flex;
   align-items: center;
   min-height: 44px;
-  margin-top: -9px;
+}
+
+.start {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100svh - 56px);
+}
+
+.start h1 {
+  margin: clamp(16px, 5vh, 64px) var(--rand) clamp(24px, 6vh, 72px);
+}
+
+.karten {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.karten li {
+  display: grid;
+}
+
+.karten a {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(20px, 2.2vw, 36px);
+  text-decoration: none;
+}
+
+.karten img {
+  width: clamp(72px, 9vw, 136px);
+  height: auto;
+  margin-bottom: auto;
+}
+
+.karten .name {
+  margin-top: 40px;
+  font-size: var(--klein);
+}
+
+.karten .was {
+  min-height: 4.2em;
+  margin-top: 12px;
+  font-size: 19px;
+  line-height: 1.35;
+}
+
+.karten a:hover .name,
+.karten a:focus-visible .name {
+  text-decoration: underline;
+  text-decoration-thickness: 0.07em;
+  text-underline-offset: 0.12em;
+}
+
+.karten a:focus-visible {
+  outline-offset: -8px;
+}
+
+.karten .maven {
+  --klein: clamp(23px, 3.4vw, 62px);
+}
+
+.karten .mycel {
+  --klein: clamp(42px, 5.8vw, 104px);
+}
+
+.karten .daylane {
+  --klein: clamp(34px, 4.7vw, 88px);
+}
+
+.karten .slidehtml {
+  --klein: clamp(34px, 4.7vw, 88px);
 }
 
 /* Maven Detective */
-
-.detective {
-  padding-top: clamp(36px, 5vw, 72px);
-}
 
 .arbeitsplatz {
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   gap: 28px clamp(28px, 5vw, 80px);
-  margin-top: clamp(40px, 6vw, 84px);
+  margin-top: 24px;
 }
 
 .log textarea {
@@ -277,7 +457,6 @@ section {
   padding: 20px;
   border: 4px solid var(--tinte);
   background: var(--blatt);
-  color: var(--blatt-text);
   font: 16px/1.6 "JetBrains Mono", ui-monospace, monospace;
   font-variant-ligatures: none;
   overflow-wrap: anywhere;
@@ -291,8 +470,9 @@ section {
   margin-top: 12px;
 }
 
-.befund h2 {
-  font-size: clamp(46px, 5.4vw, 80px);
+.befund h4 {
+  font: 800 clamp(28px, 3vw, 42px) / 1.1 "JetBrains Mono", ui-monospace, monospace;
+  letter-spacing: -0.05em;
 }
 
 .befund dl {
@@ -333,16 +513,11 @@ section {
 
 /* Mycel */
 
-.mycel {
-  background: var(--wald);
-  color: var(--wald-text);
-}
-
 .vault {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  margin-top: 44px;
-  border: 4px solid var(--wald-text);
+  margin-top: 24px;
+  border: 4px solid var(--tinte);
 }
 
 .notiz {
@@ -350,7 +525,7 @@ section {
   flex-direction: column;
   min-height: 440px;
   padding: clamp(18px, 2.6vw, 36px);
-  background: var(--wald-text);
+  background: #f1f7ee;
   color: #1d3a2c;
 }
 
@@ -361,8 +536,8 @@ section {
   gap: 16px;
 }
 
-.notiz h3 {
-  font: 400 clamp(42px, 4.4vw, 64px) / 0.84 "Jersey 10", sans-serif;
+.notiz h4 {
+  font: 400 clamp(36px, 3.6vw, 52px) / 1 "Caprasimo", Georgia, serif;
   overflow-wrap: anywhere;
 }
 
@@ -429,7 +604,7 @@ section {
 }
 
 .karte line {
-  stroke: #6d9a82;
+  stroke: var(--linie);
   stroke-width: 3;
   vector-effect: non-scaling-stroke;
 }
@@ -440,9 +615,9 @@ section {
   left: 50%;
   min-height: 44px;
   padding: 7px 10px;
-  border: 3px solid #6d9a82;
-  background: var(--wald);
-  color: var(--wald-text);
+  border: 3px solid var(--linie);
+  background: var(--grund);
+  color: var(--tinte);
   font-size: 16px;
   line-height: 1.5;
   white-space: nowrap;
@@ -450,7 +625,7 @@ section {
 }
 
 button.knoten:hover {
-  background: var(--wald-hell);
+  background: #2f7352;
 }
 
 .knoten.mitte {
@@ -493,7 +668,7 @@ button.knoten:hover {
 
 /* Daylane */
 
-.daylane {
+.tag {
   padding-inline: 0;
   background: linear-gradient(
     to right,
@@ -510,10 +685,9 @@ button.knoten:hover {
     var(--h17) 0 91.667%,
     var(--h18) 0
   );
-  color: var(--pflaume);
 }
 
-.daylane > :not(.spur) {
+.tag > :not(.spur) {
   margin-inline: var(--rand);
 }
 
@@ -532,7 +706,9 @@ button.knoten:hover {
 
 .zahl {
   padding: 0 0 4px 8px;
-  font: 400 44px/1 "Jersey 10", sans-serif;
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.2;
 }
 
 .termin,
@@ -571,7 +747,7 @@ button.knoten:hover {
 }
 
 .luecke:not(:disabled) {
-  outline: 3px dashed var(--pflaume);
+  outline: 3px dashed var(--tinte);
   outline-offset: -7px;
   align-items: center;
   justify-content: center;
@@ -628,7 +804,7 @@ button.knoten:hover {
   width: 100%;
   min-height: 60px;
   padding: 10px 14px;
-  border: 3px solid var(--pflaume);
+  border: 3px solid var(--tinte);
   background: none;
   line-height: 1.35;
   text-align: left;
@@ -645,18 +821,13 @@ button.knoten:hover {
 
 /* SlideHTML */
 
-.slidehtml {
-  background: #0d1220;
-  color: #fff;
-}
-
 .deck {
   display: flex;
   width: 100%;
   max-width: 1200px;
   margin-inline: auto;
   overflow-x: auto;
-  background: #2f6fde;
+  background: #f2a541;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
 }
@@ -675,7 +846,6 @@ button.knoten:hover {
   min-width: 0;
   aspect-ratio: 16 / 9;
   padding: 6cqw;
-  container-type: normal;
   scroll-snap-align: start;
 }
 
@@ -685,8 +855,15 @@ button.knoten:hover {
   margin-inline: auto;
 }
 
-.folie h2 {
-  font-size: 11.5cqw;
+.folie {
+  background: #f2a541;
+  color: #1d1405;
+}
+
+.folie h3 {
+  max-width: none;
+  font: 400 10.5cqw/1.08 "Anton", Impact, sans-serif;
+  letter-spacing: 0;
 }
 
 .folie p {
@@ -696,17 +873,18 @@ button.knoten:hover {
 }
 
 .folie:nth-child(2) {
-  background: #f2a541;
-  color: #1d1405;
-}
-
-.folie:nth-child(3) {
   background: #fff;
   color: #1d2433;
 }
 
-.folie:nth-child(4) {
+.folie:nth-child(3) {
   background: #1d2433;
+  color: #fff;
+}
+
+.folie:nth-child(4) {
+  background: #ffd9a3;
+  color: #1d1405;
 }
 
 .folie pre {
@@ -717,7 +895,7 @@ button.knoten:hover {
   overflow-wrap: anywhere;
 }
 
-.folie:nth-child(3) h2 {
+.folie:nth-child(3) h3 {
   font-size: 8cqw;
 }
 
@@ -748,9 +926,16 @@ button.knoten:hover {
 
 /* Kontakt und Fuß */
 
+.kontakt {
+  padding-block: clamp(56px, 8vw, 120px);
+}
+
 .kontakt .gross {
   display: inline-block;
-  font-size: clamp(38px, 12.4vw, 168px);
+  font-size: clamp(27px, 7.7vw, 130px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
   text-decoration-thickness: 0.06em;
   text-underline-offset: 0.1em;
 }
@@ -783,10 +968,6 @@ button.knoten:hover {
   padding: clamp(36px, 5vw, 72px) var(--rand) 80px;
 }
 
-.rechtliches h1 {
-  font-size: clamp(56px, 8vw, 104px);
-}
-
 .rechtliches h2 {
   margin-top: 40px;
   font: 700 22px/1.3 "Schibsted Grotesk", sans-serif;
@@ -816,8 +997,8 @@ button.knoten:hover {
   }
 
   /* Die Spur läuft auf dem Handy von oben nach unten */
-  .daylane {
-    background: var(--h9);
+  .tag {
+    background: var(--grund);
   }
 
   .spur {
@@ -874,7 +1055,7 @@ button.knoten:hover {
   }
 
   /* Mails zuerst, dann die Spur */
-  .daylane {
+  .tag {
     display: flex;
     flex-direction: column;
   }
@@ -902,16 +1083,73 @@ button.knoten:hover {
     gap: 7cqw;
   }
 
-  .folie h2,
-  .folie:nth-child(3) h2 {
-    font-size: 17cqw;
+  .folie h3,
+  .folie:nth-child(3) h3 {
+    font-size: 16cqw;
   }
 
-  .slidehtml {
+  .slidehtml .probe {
     padding-inline: 0;
   }
 
   .steuerung {
     padding-inline: var(--rand);
+  }
+
+  .schild {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .start {
+    min-height: 0;
+  }
+
+  .karten {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .karten a {
+    display: grid;
+    grid-template-columns: 76px minmax(0, 1fr);
+    align-content: center;
+    align-items: center;
+    column-gap: 18px;
+    min-height: 138px;
+    padding: 16px 20px;
+  }
+
+  .karten img {
+    grid-row: 1 / 3;
+    width: 76px;
+    margin: 0;
+  }
+
+  .karten .name {
+    align-self: end;
+    margin: 0;
+  }
+
+  .karten .was {
+    align-self: start;
+    min-height: 0;
+    margin-top: 6px;
+    font-size: 17px;
+  }
+
+  .karten .maven {
+    --klein: clamp(21px, 6.8vw, 48px);
+  }
+
+  .karten .mycel {
+    --klein: 46px;
+  }
+
+  .karten .daylane {
+    --klein: 44px;
+  }
+
+  .karten .slidehtml {
+    --klein: 44px;
   }
 }
