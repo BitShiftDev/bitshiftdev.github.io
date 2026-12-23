@@ -1,0 +1,484 @@
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("schriften/schibsted-grotesk.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("schriften/jetbrains-mono.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+  --tinte: #15131c;
+  --grund: #fff;
+  --text: var(--tinte);
+  --stand: #a8321f;
+  --nacht: #10151f;
+  --wald: #1d3a2c;
+  --flieder: #ddd1f1;
+  --flieder-text: #2c1f54;
+  --flieder-knopf: #35265f;
+  --flieder-knopf-text: #fff;
+  --koralle: #ff6a52;
+  --fuss: var(--tinte);
+  --rand: transparent;
+  --abstand: clamp(56px, 8vw, 112px);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --grund: #1b1824;
+    --text: #f3f0fa;
+    --stand: #ff9b88;
+    --nacht: #0c1018;
+    --wald: #14291f;
+    --flieder: #30235a;
+    --flieder-text: #ece5fb;
+    --flieder-knopf: #cbb8ff;
+    --flieder-knopf-text: #1d1438;
+    --koralle: #f0614a;
+    --fuss: #0d0b12;
+    --rand: rgb(255 255 255 / 0.18);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0;
+  overflow-x: clip;
+  background: var(--grund);
+  color: var(--text);
+  font: 17px/1.55 "Schibsted Grotesk", system-ui, sans-serif;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(40px, 6vw, 76px);
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+h2 {
+  font-size: clamp(32px, 4vw, 48px);
+  line-height: 1.05;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+
+/* Aufbau */
+
+main {
+  flex: 1;
+  width: 100%;
+}
+
+.breite {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+.band {
+  padding-block: var(--abstand);
+}
+
+.zweispaltig {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: 40px 64px;
+  align-items: center;
+}
+
+.zweispaltig > * {
+  min-width: 0;
+}
+
+.sprunglink {
+  position: absolute;
+  left: 20px;
+  top: -80px;
+  z-index: 1;
+  padding: 12px 20px;
+  background: var(--tinte);
+  color: #fff;
+}
+
+.sprunglink:focus {
+  top: 12px;
+}
+
+/* Kopfzeile */
+
+.kopf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 24px;
+  padding-block: 14px;
+}
+
+.kopf a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.kopf a:hover {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+.kopf .marke {
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.kopf nav {
+  display: flex;
+  gap: 22px;
+}
+
+/* Knöpfe */
+
+.knoepfe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.knopf {
+  padding: 10px 20px;
+  border: 2px solid currentColor;
+  border-radius: 10px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.knopf:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.knopf.voll {
+  border-color: var(--knopf, var(--text));
+  background: var(--knopf, var(--text));
+  color: var(--knopf-text, var(--grund));
+}
+
+/* Einstieg */
+
+.einstieg {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+  gap: 20px 56px;
+  align-items: end;
+  padding-top: clamp(28px, 5vw, 64px);
+}
+
+.einstieg p {
+  max-width: 34em;
+  font-size: 19px;
+}
+
+.einstieg .knoepfe {
+  margin-top: 20px;
+}
+
+.fenster {
+  margin-top: clamp(32px, 5vw, 64px);
+  background: linear-gradient(var(--grund) 55%, var(--nacht) 55%);
+}
+
+.fenster .breite {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: start;
+}
+
+.fenster picture {
+  grid-row: 1;
+}
+
+.fenster img {
+  width: 100%;
+  outline: 1px solid var(--rand);
+  border-radius: 12px;
+  box-shadow: 0 24px 60px rgb(16 21 31 / 0.36);
+}
+
+.fenster picture:first-child {
+  grid-column: 1 / 9;
+}
+
+.fenster picture:last-child {
+  grid-column: 6 / 13;
+  margin-top: 22%;
+}
+
+/* Projekte */
+
+.projektname {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.projektname img {
+  width: 54px;
+  height: 54px;
+}
+
+.kernsatz {
+  margin-top: 20px;
+  font-size: 21px;
+  line-height: 1.45;
+}
+
+.kernsatz + p {
+  margin-top: 14px;
+}
+
+.bildschirm {
+  width: 100%;
+  outline: 1px solid var(--rand);
+  border-radius: 12px;
+  box-shadow: 0 24px 50px rgb(0 0 0 / 0.32);
+}
+
+.detective {
+  --knopf: #8fc0ff;
+  --knopf-text: var(--nacht);
+  background: var(--nacht);
+  color: #fff;
+}
+
+.mycel {
+  --knopf: #e8a93d;
+  --knopf-text: #1b1405;
+  background: var(--wald);
+  color: #fff;
+}
+
+.daylane {
+  --knopf: var(--flieder-knopf);
+  --knopf-text: var(--flieder-knopf-text);
+  background: var(--flieder);
+  color: var(--flieder-text);
+}
+
+/* Maven-Log und Diagnose */
+
+.diagnose {
+  margin: 0;
+}
+
+.log {
+  margin: 0 0 26px;
+  padding-left: 4px;
+  color: #8c97b0;
+  font: 13px/1.75 "JetBrains Mono", ui-monospace, monospace;
+  font-variant-ligatures: none;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.log strong {
+  color: #ff8d80;
+  font-weight: 400;
+}
+
+.karte {
+  padding: 24px;
+  border-radius: 14px;
+  background: #fff;
+  color: var(--tinte);
+  box-shadow: 0 24px 50px rgb(0 0 0 / 0.45);
+}
+
+.karte h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 21px;
+  letter-spacing: 0;
+}
+
+.karte h3 span {
+  padding: 3px 12px;
+  border-radius: 99px;
+  background: #cdf0d4;
+  color: #0f4a1f;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.karte p {
+  margin-top: 10px;
+}
+
+.mit-myko {
+  position: relative;
+}
+
+.mit-myko > img {
+  position: absolute;
+  right: -8px;
+  bottom: -44px;
+  width: clamp(96px, 12vw, 148px);
+}
+
+/* Über mich */
+
+.ueber {
+  align-items: start;
+}
+
+.ueber p {
+  max-width: 32em;
+  margin-top: 18px;
+  font-size: 19px;
+}
+
+.in-arbeit {
+  padding: 28px;
+  border: 2px solid var(--text);
+  border-radius: 14px;
+}
+
+.in-arbeit h3 {
+  font-size: 28px;
+  line-height: 1.1;
+}
+
+.in-arbeit p {
+  margin-top: 12px;
+  font-size: 17px;
+}
+
+.in-arbeit .stand {
+  margin: 0 0 6px;
+  color: var(--stand);
+  font-weight: 700;
+}
+
+/* Kontakt */
+
+.kontakt {
+  background: var(--koralle);
+  color: var(--tinte);
+}
+
+.kontakt h2 {
+  font-size: 21px;
+  letter-spacing: 0;
+}
+
+.kontakt .adresse {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: clamp(27px, 9vw, 76px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.12em;
+}
+
+.kontakt p {
+  max-width: 34em;
+  margin-top: 22px;
+  font-size: 19px;
+}
+
+/* Fußzeile */
+
+.fuss {
+  background: var(--fuss);
+  color: #fff;
+}
+
+.fuss .breite {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+  padding-block: 28px;
+}
+
+.fuss a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  text-underline-offset: 4px;
+}
+
+/* Impressum und Datenschutz */
+
+.rechtliches {
+  max-width: 760px;
+  margin-inline: auto;
+  padding: clamp(28px, 5vw, 64px) 20px var(--abstand);
+}
+
+.rechtliches h1 {
+  font-size: clamp(34px, 5vw, 52px);
+}
+
+.rechtliches h2 {
+  margin-top: 40px;
+  font-size: 24px;
+  letter-spacing: -0.01em;
+}
+
+.rechtliches p {
+  margin-top: 12px;
+}
