@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SlideHTML: Präsentationen, die nur eine HTML-Datei sind</title>
+<meta name="description" content="SlideHTML ist ein Editor für Präsentationen, die aus einer einzigen HTML-Datei bestehen und in jedem Browser laufen.">
+<link rel="canonical" href="https://bitshiftdev.de/slidehtml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:url" content="https://bitshiftdev.de/slidehtml">
+<meta property="og:title" content="SlideHTML von BitShiftDev">
+<meta property="og:description" content="SlideHTML ist ein Editor für Präsentationen, die aus einer einzigen HTML-Datei bestehen und in jedem Browser laufen.">
+<meta property="og:image" content="https://bitshiftdev.de/bilder/vorschau.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#e6eefb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#172136" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="bilder/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="bilder/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="schriften/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="js/bilder.js"></script>
+</head>
+<body class="slidehtml">
+<a class="sprunglink" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="kopf">
+  <p><a href="index.html"><strong>BitShiftDev</strong></a></p>
+  <nav aria-label="Kontakt">
+    <a href="https://github.com/BitShiftDev">GitHub</a>
+    <a href="mailto:timomielek@bitshiftdev.de">Mail</a>
+  </nav>
+</header>
+
+<main id="inhalt" class="detail">
+  <header class="auftakt">
+    <a class="zurueck" href="index.html#slidehtml">SlideHTML auf der Startseite ausprobieren</a>
+    <div class="schild-klein">
+      <img src="bilder/slidehtml.svg" alt="" width="72" height="72">
+      <h1 class="name">SlideHTML</h1>
+    </div>
+    <p class="satz">Präsentationen, die nur eine HTML-Datei sind.</p>
+    <p class="lang">SlideHTML ist ein Editor für Präsentationen. Gespeichert wird eine einzige HTML-Datei: Ein Doppelklick öffnet sie im Browser als Vortrag, und der Editor liest dieselbe Datei wieder ein.</p>
+    <dl class="fakten">
+      <div><dt>Stand</dt><dd>In Arbeit, noch nicht öffentlich</dd></div>
+      <div><dt>Geplant für</dt><dd>Windows, macOS und Linux</dd></div>
+      <div><dt>Zum Ansehen reicht</dt><dd>ein aktueller Browser</dd></div>
+    </dl>
+  </header>
+
+  <figure class="held"><picture><source media="(max-width: 760px) and (prefers-color-scheme: dark)" srcset="bilder/seiten/slidehtml-form-dunkel.webp" width="1111" height="900"><source media="(max-width: 760px)" srcset="bilder/seiten/slidehtml-form-hell.webp" width="1111" height="900"><source media="(prefers-color-scheme: dark)" srcset="bilder/seiten/ganz-slide-auf2-dunkel.webp"><img src="bilder/seiten/ganz-slide-auf2-hell.webp" alt="Der Editor von SlideHTML: links die Folien, in der Mitte die Arbeitsfläche mit einer ausgewählten Form, rechts ihre Eigenschaften." width="1600" height="1000"></picture></figure>
+
+  <nav class="inhaltsliste" aria-label="Auf dieser Seite">
+    <a href="#im-editor">Bearbeiten</a>
+    <a href="#vorfuehren">Vorführen</a>
+    <a href="#datei">Die Datei</a>
+  </nav>
+
+  <section class="teil" id="im-editor">
+    <h2>Bearbeiten</h2>
+    <dl class="mehr">
+      <div><dt>Auf der Folie</dt><dd>Texte, Formen und Bilder einfügen, verschieben, skalieren und drehen, auch mehrere zugleich. Bilder werden beim Einfügen verkleinert.</dd></div>
+      <div><dt>Folien ordnen</dt><dd>Kleine Vorschauen zeigen jede Folie, wie sie ist. Du ziehst sie in die richtige Reihenfolge und wählst Layout und Übergang.</dd></div>
+      <div><dt>Automatisch gesichert</dt><dd>Der Editor sichert deine Arbeit automatisch und stellt sie nach einem Absturz wieder her. Jeden Schritt kannst du rückgängig machen.</dd></div>
+    </dl>
+  </section>
+
+  <section class="teil" id="vorfuehren">
+    <h2>Vorführen</h2>
+    <div class="reihe">
+      <div>
+        <h3>Mit Notizen und Uhr</h3>
+        <p>Die Taste S öffnet die Referentenansicht: aktuelle und nächste Folie, deine Notizen, Laufzeit und Uhrzeit. Das Publikum sieht nur die Folie.</p>
+      </div>
+      <figure><a href="bilder/seiten/slidehtml-referent.webp" title="Ganzes Fenster ansehen"><picture><img src="bilder/seiten/slidehtml-referent.webp" alt="Referentenansicht mit der aktuellen Folie „Bedienung“, der nächsten Folie, einer Notiz, Laufzeit und Uhrzeit." width="1600" height="1000" loading="lazy"></picture></a></figure>
+    </div>
+    <dl class="mehr">
+      <div><dt>Steuern</dt><dd>Tastatur, Klick, Wischen oder Fernbedienung. B macht den Bildschirm schwarz, F schaltet auf Vollbild.</dd></div>
+      <div><dt>Bewegung</dt><dd>Elemente blenden nacheinander ein, und Folien wechseln mit einem Übergang.</dd></div>
+      <div><dt>Drucken</dt><dd>Über den Druckdialog wird daraus ein PDF mit einer Folie je Seite.</dd></div>
+    </dl>
+  </section>
+
+  <section class="teil" id="datei">
+    <h2>Die Datei</h2>
+    <p class="einleitung">Es gibt kein verstecktes Format. Jede Folie ist ein Abschnitt in normalem HTML, hier etwas vereinfacht:</p>
+    <pre class="code" tabindex="0" role="region" aria-label="Vereinfachter Aufbau einer Präsentation"><code>&lt;main class="deck"&gt;
+  &lt;section class="slide" data-layout="title"&gt;
+    &lt;h1&gt;Willkommen bei SlideHTML&lt;/h1&gt;
+  &lt;/section&gt;
+&lt;/main&gt;</code></pre>
+    <ul class="punkte">
+      <li>Bilder und der Abspieler stecken in der Datei. Zum Vorführen braucht sie kein Internet.</li>
+      <li>Der Abspieler ist rund 20 KB groß.</li>
+      <li>Was der Editor nicht kennt, lässt er beim Speichern stehen.</li>
+      <li>Weil alles Text ist, zeigt Git, was sich zwischen zwei Fassungen geändert hat.</li>
+    </ul>
+  </section>
+
+  <nav class="weitere" aria-label="Weitere Programme">
+    <h2>Weitere Programme</h2>
+    <ul class="karten">
+      <li class="maven"><a href="maven-detective.html">
+        <img src="bilder/maven-detective.svg" alt="" width="136" height="136">
+        <strong class="name">Maven Detective</strong>
+        <span class="was">Sagt dir, warum dein Maven-Build rot ist.</span>
+      </a></li>
+      <li class="mycel"><a href="mycel.html">
+        <img src="bilder/mycel.svg" alt="" width="136" height="136">
+        <strong class="name">Mycel</strong>
+        <span class="was">Notizen-App, die deinen Obsidian-Vault öffnet.</span>
+      </a></li>
+      <li class="daylane"><a href="daylane.html">
+        <img src="bilder/daylane.svg" alt="" width="136" height="136">
+        <strong class="name">Daylane</strong>
+        <span class="was">Mails und Termine in einer gemeinsamen Spur.</span>
+      </a></li>
+    </ul>
+  </nav>
+</main>
+
+<footer class="fuss">
+  <a href="impressum.html">Impressum</a>
+  <a href="datenschutz.html">Datenschutz</a>
+  <a href="https://github.com/BitShiftDev/bitshiftdev.github.io">Quelltext dieser Seite</a>
+</footer>
+</body>
+</html>

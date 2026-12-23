@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maven Detective: Sagt dir, warum dein Maven-Build rot ist</title>
+<meta name="description" content="Maven Detective erklärt gescheiterte Maven-Builds in IntelliJ IDEA, im Terminal und in der CI: Ursache, Belege und Behebung.">
+<link rel="canonical" href="https://bitshiftdev.de/maven-detective">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:url" content="https://bitshiftdev.de/maven-detective">
+<meta property="og:title" content="Maven Detective von BitShiftDev">
+<meta property="og:description" content="Maven Detective erklärt gescheiterte Maven-Builds in IntelliJ IDEA, im Terminal und in der CI: Ursache, Belege und Behebung.">
+<meta property="og:image" content="https://bitshiftdev.de/bilder/vorschau.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fcf5dc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#211e14" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="bilder/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="bilder/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="schriften/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="js/bilder.js"></script>
+</head>
+<body class="maven">
+<a class="sprunglink" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="kopf">
+  <p><a href="index.html"><strong>BitShiftDev</strong></a></p>
+  <nav aria-label="Kontakt">
+    <a href="https://github.com/BitShiftDev">GitHub</a>
+    <a href="mailto:timomielek@bitshiftdev.de">Mail</a>
+  </nav>
+</header>
+
+<main id="inhalt" class="detail">
+  <header class="auftakt">
+    <a class="zurueck" href="index.html#maven">Maven Detective auf der Startseite ausprobieren</a>
+    <div class="schild-klein">
+      <img src="bilder/maven-detective.svg" alt="" width="72" height="72">
+      <h1 class="name">Maven Detective</h1>
+    </div>
+    <p class="satz">Sagt dir, warum dein Maven-Build rot ist.</p>
+    <p class="lang">Nach BUILD FAILURE folgen oft Hunderte Zeilen Log. Maven Detective nennt die Ursache in einem Satz, zeigt die Belege dafür und bietet für viele Fehler die Behebung auf Klick an.</p>
+    <div class="links">
+      <a href="https://plugins.jetbrains.com/plugin/36131">Plugin installieren</a>
+      <a href="https://github.com/BitShiftDev/maven-detective">Quellcode</a>
+    </div>
+    <dl class="fakten">
+      <div><dt>Version</dt><dd>0.1.5</dd></div>
+      <div><dt>Läuft in</dt><dd>IntelliJ IDEA ab 2025.3, Terminal und CI</dd></div>
+      <div><dt>Maven</dt><dd>ab 3.8</dd></div>
+      <div><dt>Sprachen</dt><dd>Deutsch und Englisch</dd></div>
+      <div><dt>Lizenz</dt><dd>Apache 2.0, quelloffen</dd></div>
+    </dl>
+  </header>
+
+  <figure class="held"><picture><source media="(max-width: 760px)" srcset="bilder/seiten/maven-karte.webp" width="800" height="296"><img src="bilder/seiten/ganz-maven-karte.webp" alt="Diagnose-Karte in IntelliJ IDEA: Laufzeitkonflikt in Tests, sicher. Genannt sind das geladene JAR, die verdrängte Version und die nächsten Schritte." width="1516" height="296"></picture></figure>
+
+  <nav class="inhaltsliste" aria-label="Auf dieser Seite">
+    <a href="#diagnose">Die Diagnose</a>
+    <a href="#gruen">Vergleich</a>
+    <a href="#dependencies">Dependencies</a>
+    <a href="#einrichten">Einrichten</a>
+    <a href="#grenzen">Gut zu wissen</a>
+  </nav>
+
+  <section class="teil" id="diagnose">
+    <h2>Die Diagnose</h2>
+    <p class="einleitung">Maven Detective liest das Log, sucht nach bekannten Mustern und prüft den Verdacht dann an deinen Dateien: lokales Repository, settings.xml, JDK und POMs. „Sicher“ steht nur da, wenn das Muster eindeutig ist oder eine Prüfung die Ursache bestätigt hat.</p>
+    <h3>So sieht sie im Terminal aus, leicht gekürzt</h3>
+    <pre class="code" tabindex="0" role="region" aria-label="Diagnose im Terminal"><code>+-- Maven Detective · Build Doctor -----------------------------
+| #5 JDK passt nicht · sicher
+| Ursache: Das Projekt verlangt Java 17, Maven läuft aber mit JDK 11.
+|   - JDK des Maven-Laufs: 11
+|   - Java-Version im Projekt:
+|     &lt;maven.compiler.release&gt;17&lt;/maven.compiler.release&gt; -&gt; pom.xml:7
+| Behebung: Runner-JDK auf Java 17 umstellen
++---------------------------------------------------------------</code></pre>
+    <h3>Diese 15 Fehlerarten erkennt es</h3>
+    <ol class="fehler">
+      <li><strong>Artifact nicht auflösbar</strong> <span>Gescheiterte Downloads im Cache, Offline-Modus, unbekannte Hosts, nicht gebaute Module.</span></li>
+      <li><strong>Zugriff verweigert</strong> <span>Fehlt der passende <code>&lt;server&gt;</code>-Eintrag oder die settings.xml?</span></li>
+      <li><strong>HTTP-Repository blockiert</strong> <span>Mirrors und Repositories mit <code>http://</code>, die Maven seit 3.8.1 sperrt.</span></li>
+      <li><strong>Kaputtes JAR im lokalen Repo</strong> <span>Öffnet das JAR und prüft, ob es heil ist.</span></li>
+      <li><strong>JDK passt nicht</strong> <span>Verlangte Java-Version gegen das JDK, mit dem Maven wirklich läuft.</span></li>
+      <li><strong>Plugin fehlt oder ohne Version</strong> <span>Unbekannte Präfixe, fehlende Versionen und Einträge.</span></li>
+      <li><strong>Ungültige POM</strong> <span>XML-Fehler mit Zeilennummer, Ort des Parent, <code>relativePath</code>.</span></li>
+      <li><strong>Reactor-Problem</strong> <span>Fehlende Untermodule und Kreise zwischen Modulen.</span></li>
+      <li><strong>Compiler-Fehler durch Dependency</strong> <span>Welches JAR das Paket enthält, falscher Scope, <code>javax</code> statt <code>jakarta</code>.</span></li>
+      <li><strong>Laufzeitkonflikt</strong> <span>Welches JAR die JVM lädt und ob es die Methode hat.</span></li>
+      <li><strong>Enforcer-Regel verletzt</strong> <span>Welche Regel gescheitert ist und warum.</span></li>
+      <li><strong>Speicher</strong> <span>Fehlt er Maven selbst oder der JVM der Tests?</span></li>
+      <li><strong>Tests fehlgeschlagen</strong> <span>Unterscheidet echte Testfehler von Problemen im Build.</span></li>
+      <li><strong>EAR/WAR/EJB-Packaging</strong> <span>Fehlende Module im EAR, WAR ohne <code>&lt;type&gt;war&lt;/type&gt;</code>, fehlende Deskriptoren.</span></li>
+      <li><strong>Datei gesperrt</strong> <span>Eine Datei in <code>target/</code>, die ein anderes Programm oder ein anderer Benutzer festhält.</span></li>
+    </ol>
+    <p class="einleitung">Der Katalog ist eine YAML-Datei. Eigene Regeln kannst du ohne Java ergänzen, solange sie vorhandene Prüfungen nutzen.</p>
+  </section>
+
+  <section class="teil" id="gruen">
+    <h2>Seit dem letzten grünen Build</h2>
+    <p class="einleitung">Jeder grüne Build wird zur Referenz. Scheitert ein späterer, siehst du, was sich seitdem geändert hat: JDK, Maven, Profile, Parent, Plugins und Dependencies.</p>
+    <pre class="code" tabindex="0" role="region" aria-label="Beispiel für den Vergleich"><code>Seit dem letzten grünen Build (2026-11-12 07:45):
+  - JDK 21.0.4 → 17.0.12
+  - Parent spring-boot-starter-parent 3.4.1 → 3.5.0 (2 Module)
+  - Dependency jackson-databind 2.18.2 → 2.19.0 (2 Module)</code></pre>
+    <p class="einleitung">Die Stände liegen in deinem Benutzerordner unter <code>~/.maven-detective/</code>, nie im Projekt.</p>
+  </section>
+
+  <section class="teil" id="dependencies">
+    <h2>Dependencies durchleuchten</h2>
+    <p class="einleitung">Die Bilder zeigen das Plugin auf Englisch, auf Deutsch gibt es alles genauso. Jede Änderung an einer pom.xml siehst du vorher als Diff und nimmst sie mit einem Schritt zurück.</p>
+    <div class="reihe">
+      <div>
+        <h3>Warum genau diese Version?</h3>
+        <p>Alt+Enter auf einer Dependency zeigt den ganzen Weg der Entscheidung. Jeder Schritt führt zu der Zeile in der POM, die ihn auslöst.</p>
+        <p>Setzt du eine Property, die gar nichts bewirkt, sagt Maven Detective auch das.</p>
+      </div>
+      <figure><a href="bilder/seiten/ganz-maven-warum.webp" title="Ganzes Fenster ansehen"><picture><img src="bilder/seiten/maven-warum.webp" alt="Warum jackson-databind 2.18.2? Die Version kommt aus einer importierten BOM, jeder Schritt nennt seine Zeile in der POM." width="977" height="245" loading="lazy"></picture></a></figure>
+    </div>
+    <div class="reihe">
+      <div>
+        <h3>Konflikte zwischen Modulen</h3>
+        <p>Eine Tabelle zeigt für jedes Artifact, welches Modul welche Version nutzt. Mit einem Klick legst du die Version im gemeinsamen Parent fest.</p>
+      </div>
+      <figure><a href="bilder/seiten/ganz-maven-konflikte.webp" title="Ganzes Fenster ansehen"><picture><img src="bilder/seiten/maven-konflikte.webp" alt="Konflikt-Matrix: Artifacts in den Zeilen, Module in den Spalten, abweichende Versionen farbig, darunter der Knopf zum Festlegen im Parent." width="1142" height="466" loading="lazy"></picture></a></figure>
+    </div>
+    <div class="reihe">
+      <div>
+        <h3>Ein Upgrade erst einmal durchspielen</h3>
+        <p>Der Simulator zeigt vorher, was in jedem Modul steigt, fällt, dazukommt oder verschwindet. Die POMs bleiben unverändert, bis du die Änderung übernimmst.</p>
+      </div>
+      <figure><a href="bilder/seiten/ganz-maven-upgrade.webp" title="Ganzes Fenster ansehen"><picture><img src="bilder/seiten/maven-upgrade.webp" alt="Simulation: Guava steigt im Modul billing von 32.1.3 auf 33.3.1, vier weitere Artifacts steigen mit." width="740" height="166" loading="lazy"></picture></a></figure>
+    </div>
+    <div class="reihe">
+      <div>
+        <h3>Prüfen, bevor du wartest</h3>
+        <p>Preflight ist eine Ampel vor dem Build. Sie prüft settings.xml, JDK, Maven, Projekt und lokales Repository, auf Wunsch auch die Repositories im Netz.</p>
+      </div>
+      <figure><a href="bilder/seiten/ganz-maven-preflight.webp" title="Ganzes Fenster ansehen"><picture><img src="bilder/seiten/maven-preflight.webp" alt="Preflight zeigt Rot, weil ein Repository http:// nutzt, und bietet an, die Adresse auf https umzustellen." width="1070" height="385" loading="lazy"></picture></a></figure>
+    </div>
+    <dl class="mehr">
+      <div><dt>Doppelte Klassen</dt><dd>Findet Klassen, die in mehreren JARs stecken, zeigt, welche gewinnt, und fügt die passende Exclusion ein.</dd></div>
+      <div><dt>Nutzung</dt><dd>Zeigt Dependencies, die niemand nutzt, und solche, die du nutzt, aber nicht angegeben hast.</dd></div>
+      <div><dt>Exclusions</dt><dd>Graut Exclusions aus, die nach einem Upgrade nichts mehr ausschließen.</dd></div>
+    </dl>
+  </section>
+
+  <section class="teil" id="einrichten">
+    <h2>Einrichten</h2>
+    <h3>In IntelliJ IDEA</h3>
+    <p class="einleitung">Unter Settings, Plugins, Marketplace nach „Maven Detective“ suchen oder die <a href="https://plugins.jetbrains.com/plugin/36131">Seite im Marketplace</a> öffnen.</p>
+    <h3>Bei jedem Maven-Lauf und in der CI</h3>
+    <p class="einleitung">Diese Extension in <code>.mvn/extensions.xml</code> gibt dem ganzen Team die Diagnose ins Log. In GitHub Actions steht sie auch in der Zusammenfassung des Laufs. Am Ergebnis des Builds ändert sie nichts.</p>
+    <pre class="code" tabindex="0" role="region" aria-label="Eintrag für .mvn/extensions.xml"><code>&lt;extensions&gt;
+  &lt;extension&gt;
+    &lt;groupId&gt;io.github.bitshiftdev.mavendetective&lt;/groupId&gt;
+    &lt;artifactId&gt;maven-detective-extension&lt;/artifactId&gt;
+    &lt;version&gt;0.1.5&lt;/version&gt;
+  &lt;/extension&gt;
+&lt;/extensions&gt;</code></pre>
+    <h3>Für ein einzelnes Log</h3>
+    <p class="einleitung">Das Kommandozeilenprogramm liegt bei den <a href="https://github.com/BitShiftDev/maven-detective/releases">Downloads auf GitHub</a> und braucht Java 8 oder neuer.</p>
+    <pre class="code" tabindex="0" role="region" aria-label="Aufruf im Terminal"><code>java -jar maven-detective-cli-0.1.5.jar diagnose build.log --project .</code></pre>
+  </section>
+
+  <section class="teil" id="grenzen">
+    <h2>Gut zu wissen</h2>
+    <ul class="punkte">
+      <li>Die Prüfungen lesen nur lokale Dateien. Ins Netz geht Maven Detective nur, wenn du es ausdrücklich verlangst.</li>
+      <li>Maven 4 wird mit den Vorabversionen getestet, aber noch nicht offiziell unterstützt.</li>
+      <li>Nicht jeder Fehler ist im Katalog. Eine falsche oder fehlende Diagnose meldest du am besten <a href="https://github.com/BitShiftDev/maven-detective/issues/new?template=misdiagnosis.yml">als Issue</a>, mit anonymisiertem Log.</li>
+    </ul>
+  </section>
+
+  <nav class="weitere" aria-label="Weitere Programme">
+    <h2>Weitere Programme</h2>
+    <ul class="karten">
+      <li class="mycel"><a href="mycel.html">
+        <img src="bilder/mycel.svg" alt="" width="136" height="136">
+        <strong class="name">Mycel</strong>
+        <span class="was">Notizen-App, die deinen Obsidian-Vault öffnet.</span>
+      </a></li>
+      <li class="daylane"><a href="daylane.html">
+        <img src="bilder/daylane.svg" alt="" width="136" height="136">
+        <strong class="name">Daylane</strong>
+        <span class="was">Mails und Termine in einer gemeinsamen Spur.</span>
+      </a></li>
+      <li class="slidehtml"><a href="slidehtml.html">
+        <img src="bilder/slidehtml.svg" alt="" width="136" height="136">
+        <strong class="name">SlideHTML</strong>
+        <span class="was">Präsentationen, die nur eine HTML-Datei sind.</span>
+      </a></li>
+    </ul>
+  </nav>
+</main>
+
+<footer class="fuss">
+  <a href="impressum.html">Impressum</a>
+  <a href="datenschutz.html">Datenschutz</a>
+  <a href="https://github.com/BitShiftDev/bitshiftdev.github.io">Quelltext dieser Seite</a>
+</footer>
+</body>
+</html>
