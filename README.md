@@ -13,7 +13,8 @@ Oben stehen alle vier Programme, darunter hat jedes einen Abschnitt mit eigener 
 | `js/vault.js` | Mycel: Dateibaum, Notizen, Suche und Umfeld mit kleiner Karte |
 | `js/tag.js` | Daylane: Zeitspur, „Angekommen“ und freie Lücken |
 | `js/folien.js` | SlideHTML: Editor und Wiedergabe |
-| `bilder/` | Logos der Programme, Myko und Vorschaubild für geteilte Links |
+| `bilder/` | Logos der Programme, Myko, Icons der Website und Vorschaubild für geteilte Links |
+| `favicon.ico`, `site.webmanifest` | Icon für ältere Browser und für den Startbildschirm |
 | `schriften/` | Schibsted Grotesk und JetBrains Mono (SIL Open Font License) |
 
 Lokal ansehen (Module laden nicht über `file://`):

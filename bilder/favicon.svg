@@ -1,1 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#17171a" d="M0 0h16v16H0z"/><path fill="#ffffff" d="M6 3h2v2H6zM4 5h2v2H4zM2 7h2v2H2zM4 9h2v2H4zM6 11h2v2H6zM12 3h2v2h-2zM10 5h2v2h-2zM8 7h2v2H8zM10 9h2v2h-2zM12 11h2v2h-2z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="88.2 85.3 290 290">
+<defs><linearGradient id="k" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#58a6ff"/><stop offset="1" stop-color="#a371f7"/></linearGradient><linearGradient id="p" gradientUnits="userSpaceOnUse" x1="243" y1="0" x2="362" y2="0"><stop stop-color="#58a6ff"/><stop offset="1" stop-color="#a371f7"/></linearGradient></defs>
+<rect x="88.2" y="85.3" width="290" height="290" rx="58" fill="#0d1117"/>
+<rect x="104.5" y="172" width="117" height="117" rx="21" fill="url(#k)"/>
+<path fill="#0d1117" d="M145 200.3 159 197h12.2v54H186v11.3h-42V251h14.5v-42L145 211.6z"/>
+<path fill="none" stroke="url(#p)" stroke-width="21.4" stroke-linecap="round" stroke-linejoin="round" d="m302.2 176.5-48 53.8 48 53.8m49.2-107.6-48 53.8 48 53.8"/>
+</svg>
