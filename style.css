@@ -228,6 +228,11 @@ button:not(:disabled) {
   font-weight: 600;
 }
 
+.links span {
+  align-self: center;
+  color: var(--leise);
+}
+
 .sprunglink {
   position: absolute;
   top: -80px;
@@ -599,6 +604,31 @@ button:not(:disabled) {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
   gap: 12px 48px;
   margin-top: 40px;
+}
+
+.mehr-titel {
+  margin-top: 56px;
+}
+
+.mehr {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px 48px;
+  margin-top: 16px;
+}
+
+.mehr > div {
+  padding-top: 12px;
+  border-top: 1px solid var(--linie);
+}
+
+.mehr dt {
+  color: var(--akzent);
+  font-weight: 700;
+}
+
+.mehr dd {
+  margin-top: 4px;
 }
 
 /* Mycel: Farben und Maße wie in der App (waldboden.css, design.css, mini-map.css) */
@@ -2245,6 +2275,14 @@ button.knoten:hover span {
   bottom: 0;
 }
 
+.ueber {
+  margin-bottom: 72px;
+}
+
+.ueber .mehr {
+  margin-top: 28px;
+}
+
 .kontakt .gross {
   display: inline-block;
   margin-top: 12px;
@@ -2301,6 +2339,11 @@ button.knoten:hover span {
 }
 
 @media (max-width: 760px) {
+  .mehr {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
   .arbeitsplatz,
   .karten {
     grid-template-columns: minmax(0, 1fr);
