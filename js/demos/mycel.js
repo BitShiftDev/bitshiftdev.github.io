@@ -1,5 +1,6 @@
 // Mycel im Kleinen: ein Vault mit zehn Notizen. Aufbau, Farben, Karte und Texte folgen der App
 // (github.com/BitShiftDev/mycel); hier läuft nur, was ohne Dateien auf der Festplatte geht.
+const VERSION = document.querySelector(".vault").dataset.version; // aus _data/programme.yml
 const VORLAGE = {
   "Programme/Daylane": `---
 lizenz: GPL-3.0
@@ -22,7 +23,7 @@ Liest fehlgeschlagene Maven-Builds. Du hast es oben schon benutzt.
 
 Geschrieben in [[Java]], zu haben im JetBrains Marketplace.`,
   "Programme/Mycel": `---
-version: 0.1.0-beta.2
+version: ${VERSION}
 lizenz: MPL-2.0
 technik: ["[[Angular]]"]
 tags: [programm]
@@ -37,7 +38,7 @@ Deine Plugins laufen weiter: **84 der 100** meistgeladenen bestehen den Test sog
 
 ## Vorsicht
 
-Es ist eine Beta. Mach vorher ein Backup.
+Mycel schreibt in deine Dateien. Mach vorher ein Backup.
 
 Maskottchen: [[Myko]]`,
   "Programme/SlideHTML": `---

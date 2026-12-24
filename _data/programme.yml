@@ -2,12 +2,22 @@
 # Sitemap lesen hier. `id` ist zugleich CSS-Klasse und Sprungmarke, `datei` steht in der Adresse und
 # im Namen des Logos, `figur` ist das Skript in js/maskottchen/. `hell` und `dunkel` färben die
 # Browserleiste, passend zu --grund in css/basis.css.
+#
+# `version` ist das neueste Release und steht nur hier. .github/workflows/versionen.yml vergleicht sie
+# täglich mit GitHub und legt ein Issue an, wenn sie veraltet ist. Ohne `laden` gibt es noch nichts
+# herunterzuladen, der Hauptknopf führt dann zur kleinen Version auf der Startseite.
 - id: maven
   datei: maven-detective
   name: Maven Detective
   satz: Sagt dir, warum dein Maven-Build rot ist
   art: Plugin für IntelliJ IDEA ab 2025.3, dazu fürs Terminal und die CI
   figur: pom
+  system: IntelliJ, Terminal, CI
+  version: "0.1.5"
+  laden:
+    text: Plugin installieren
+    ziel: https://plugins.jetbrains.com/plugin/36131
+  quelle: https://github.com/BitShiftDev/maven-detective
   hell: "#fcf5dc"
   dunkel: "#211e14"
 
@@ -15,8 +25,14 @@
   datei: mycel
   name: Mycel
   satz: Notizen-App, die deinen Obsidian-Vault öffnet
-  art: Beta für Windows, macOS und Linux
+  art: Für Windows, macOS und Linux, auf Deutsch und Englisch
   figur: myko
+  system: Windows, macOS, Linux
+  version: "0.1.0"
+  laden:
+    text: Mycel herunterladen
+    ziel: https://github.com/BitShiftDev/mycel/releases/latest
+  quelle: https://github.com/BitShiftDev/mycel
   hell: "#e8f2eb"
   dunkel: "#15231c"
 
@@ -26,6 +42,12 @@
   satz: Mails und Termine in einer gemeinsamen Spur
   art: App für Linux, braucht ein Konto bei Microsoft 365
   figur: dayli
+  system: Linux
+  version: "0.3.1"
+  laden:
+    text: Für Linux herunterladen
+    ziel: https://github.com/BitShiftDev/daylane/releases/latest
+  quelle: https://github.com/BitShiftDev/daylane
   hell: "#f3eef8"
   dunkel: "#211f2c"
 
@@ -35,5 +57,6 @@
   satz: Präsentationen, die nur eine HTML-Datei sind
   art: Desktop-App in Arbeit, wird öffentlich, sobald sie fertig ist
   figur: flip
+  system: Noch in Arbeit
   hell: "#e6eefb"
   dunkel: "#172136"

@@ -4,18 +4,11 @@ permalink: /mycel.html
 programm: mycel
 beschreibung: "Mycel öffnet Obsidian-Vaults unverändert, führt viele Plugins weiter aus und läuft lokal auf Windows, macOS und Linux."
 einleitung: "Mycel arbeitet mit den Markdown-Dateien, die du schon hast, und führt viele Obsidian-Plugins weiter aus. PDFs, Termine und Aufgaben gehören dazu. Der Name kommt vom Myzel, dem Pilzgeflecht, das unter der Erde alles verbindet."
-links:
-  - text: "Beta herunterladen"
-    ziel: https://github.com/BitShiftDev/mycel/releases
-  - text: "Quellcode"
-    ziel: https://github.com/BitShiftDev/mycel
 fakten:
-  - name: "Version"
-    wert: "0.1.0-beta.2"
   - name: "Läuft auf"
     wert: "Windows, macOS und Linux"
   - name: "Oberfläche"
-    wert: "Deutsch"
+    wert: "Deutsch und Englisch"
   - name: "Lizenz"
     wert: "MPL 2.0, quelloffen"
 ---
@@ -26,7 +19,7 @@ fakten:
     <a href="#plugins">Obsidian-Plugins</a>
     <a href="#daten">Daten</a>
     <a href="#installieren">Installieren</a>
-    <a href="#grenzen">Was noch fehlt</a>
+    <a href="#grenzen">Gut zu wissen</a>
   </nav>
 
   <section class="teil" id="funktionen">
@@ -73,6 +66,12 @@ fakten:
       <div><dt>Kalender</dt><dd>Liste, Woche und Monat. Kalenderdateien (.ics) ziehst du hinein, webcal-Links abonnierst du, eigene Termine und Serien trägst du direkt ein.</dd></div>
       <div><dt>Eingang</dt><dd>Neue Dateien ziehst du auf „Eingang“. Mycel schlägt je Datei einen Platz vor und legt sie erst nach deinem Klick ab.</dd></div>
       <div><dt>Rückgängig statt Rückfrage</dt><dd>Umbenennen, Verschieben und Löschen geschehen sofort. Links in anderen Notizen ziehen mit, und ein Hinweis bietet „Rückgängig“ an.</dd></div>
+      <div><dt>Studium oder Arbeit</dt><dd>Im Profil „Arbeit“ werden aus Fächern Projekte, aus Vorlesungen Besprechungen und aus Klausuren Fristen. Vorlagen und Zuständige für Aufgaben kommen dazu.</dd></div>
+      <div><dt>Lernplan und Karteikarten</dt><dd>„Heute“ zeigt, was dein Lernplan vorsieht. Karteikarten aus deinen Notizen fragt Mycel in wachsenden Abständen ab.</dd></div>
+      <div><dt>Zitieren aus PDFs</dt><dd>Markierter Text landet mit Seitenzahl in der Notiz daneben. Der Link darunter führt zur Stelle zurück.</dd></div>
+      <div><dt>Abgleich über Git</dt><dd>Verbinde den Vault mit deinem eigenen Repository. Haben zwei Geräte dieselbe Stelle geändert, bleiben beide Fassungen erhalten.</dd></div>
+      <div><dt>PDF und Druck</dt><dd>Notizen speicherst du als PDF oder druckst sie so, wie die Leseansicht sie zeigt.</dd></div>
+      <div><dt>draw.io-Diagramme</dt><dd>Sie öffnen sich mit Zoom und Seitenwahl und erscheinen eingebettet in der Notiz. Bearbeitet werden sie weiter in draw.io.</dd></div>
     </dl>
   </section>
 
@@ -90,7 +89,7 @@ fakten:
 
   <section class="teil" id="daten">
     <h2>Was mit deinen Daten passiert</h2>
-    <p class="einleitung">Notizen, Suche und Index bleiben auf deinem Rechner. Mycel sendet nichts über dich oder deinen Vault.</p>
+    <p class="einleitung">Notizen, Suche und Index bleiben auf deinem Rechner, außer du gleichst den Vault mit deinem eigenen Git-Repository ab. Sonst sendet Mycel nichts über dich oder deinen Vault.</p>
     <h3>Was Mycel in deinen Vault schreibt</h3>
     <dl class="mehr">
       <div><dt>Deine Notizen</dt><dd>Änderungen speichert Mycel zwei Sekunden nach der letzten Eingabe. Benennst du etwas um, passt es Links in anderen Notizen an. Gelöschtes landet im Papierkorb des Systems.</dd></div>
@@ -102,6 +101,7 @@ fakten:
       <li>Beim Start, höchstens einmal am Tag, für den Hinweis auf eine neue Version. Das lässt sich abschalten.</li>
       <li>Unter Windows und Linux einmal je Sprache, um das Wörterbuch der Rechtschreibprüfung zu laden. Es kommt von einem Server von Google.</li>
       <li>Für Kalender, die du abonnierst.</li>
+      <li>Für den Abgleich über Git, wenn du ihn einrichtest. Er geht an das Repository, das du angibst.</li>
       <li>Auf deinen Klick, wenn du eine neue Version oder ein Plugin lädst.</li>
       <li>Wenn ein Plugin, dem du vertraust, selbst etwas anfragt.</li>
     </ul>
@@ -109,33 +109,26 @@ fakten:
 
   <section class="teil" id="installieren">
     <h2>Installieren</h2>
-    <p class="einleitung">Mach vor dem ersten Öffnen eine Kopie deines Vaults. Mycel ist eine Beta und schreibt in deine Dateien. Die Warnungen kommen, weil die Pakete noch kein Zertifikat von Microsoft oder Apple haben.</p>
+    <p class="einleitung">Mach vor dem ersten Öffnen eine Kopie deines Vaults, denn Mycel schreibt in deine Dateien. Die Warnungen kommen, weil die Pakete noch kein Zertifikat von Microsoft oder Apple haben.</p>
     <dl class="mehr">
       <div><dt>Windows</dt><dd>Die Setup-Datei für x64 installiert ohne Administratorrechte. SmartScreen warnt beim ersten Start: „Weitere Informationen“, dann „Trotzdem ausführen“.</dd></div>
       <div><dt>macOS</dt><dd>Das Image für Apple Silicon oder Intel öffnen und die App nach „Programme“ ziehen. Beim ersten Mal unter Systemeinstellungen, „Datenschutz &amp; Sicherheit“, „Dennoch öffnen“ wählen.</dd></div>
       <div><dt>Linux</dt><dd>Die AppImage für x64 oder arm64 ausführbar machen und starten. Fehlt <code>libfuse2</code>, hilft der Zusatz <code>--appimage-extract-and-run</code>.</dd></div>
     </dl>
-    <div class="links"><a href="https://github.com/BitShiftDev/mycel/releases">Zu den Downloads auf GitHub</a></div>
+    <div class="links"><a href="https://github.com/BitShiftDev/mycel/releases/latest">Zu den Downloads auf GitHub</a></div>
   </section>
 
   <section class="teil" id="grenzen">
-    <h2>Was noch fehlt</h2>
+    <h2>Gut zu wissen</h2>
     <ul class="punkte">
+      <li>Vorhandene Vaults bleiben in der klassischen Oberfläche, bis du in den Einstellungen unter „Darstellung“ umschaltest. „Heute“, „Eingang“ und die Karte gibt es nur in der neuen.</li>
       <li>Bases zeigen nur Tabellen. Zellen bearbeiten sowie Karten- und Listenansicht fehlen.</li>
       <li>Es gibt keine App fürs Handy und kein Veröffentlichen von Notizen.</li>
       <li>Plugins installierst du über ihr GitHub-Repository. Ein Verzeichnis zum Stöbern gibt es nicht.</li>
       <li>Unter macOS lädst du neue Versionen selbst.</li>
       <li><code>obsidian://</code>-Links öffnen Mycel nicht.</li>
+      <li>Der Abgleich läuft nur über Git ab Version 2.38, das auf deinem Rechner installiert sein muss.</li>
     </ul>
-    <h3>Kommt mit der nächsten Version</h3>
-    <p class="einleitung">Das ist im Quellcode schon fertig, steckt aber noch nicht in der Beta zum Herunterladen.</p>
-    <ul class="punkte zweispaltig">
-      <li>Englische Oberfläche</li>
-      <li>Profil „Arbeit“ mit Projekten, Besprechungen, Protokollen und Fristen</li>
-      <li>Lernplan und Karteikarten</li>
-      <li>Synchronisieren über ein eigenes Git-Repository</li>
-      <li>Zitieren aus PDFs mit Seitenzahl</li>
-      <li>Notizen als PDF speichern und drucken</li>
-      <li>draw.io-Diagramme ansehen</li>
-    </ul>
+    <h3>Wo Mycel ausprobiert ist</h3>
+    <p class="einleitung">Vor allem unter Linux. Unter Windows prüfen automatische Tests bisher nur Installation und Update, unter macOS gibt es noch keine. Läuft dort etwas nicht, hilft mir ein <a href="https://github.com/BitShiftDev/mycel/issues">Issue auf GitHub</a>.</p>
   </section>

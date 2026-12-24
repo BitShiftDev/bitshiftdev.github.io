@@ -6,4 +6,10 @@
         <p class="was">{{ programm.satz }}.</p>
         <p>{{ programm.art }}</p>
       </div>
+      {%- if programm.laden %}
+      <p class="aktionen">
+        <a class="hauptknopf" href="{{ programm.laden.ziel }}">{{ programm.laden.text }}</a>
+        <a href="{{ programm.quelle }}">Quellcode</a>
+      </p>
+      {%- endif %}
     </header>

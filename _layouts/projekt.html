@@ -4,21 +4,25 @@ layout: grundgeruest
 {%- assign programm = site.data.programme | where: "id", page.programm | first -%}
 <main id="inhalt" class="detail">
   <header class="auftakt">
-    <a class="zurueck" href="/#{{ programm.id }}">{{ programm.name }} auf der Startseite ausprobieren</a>
     <div class="schild-klein">
       <img src="/bilder/{{ programm.datei }}.svg" alt="" width="72" height="72">
       <h1 class="name">{{ programm.name }}</h1>
     </div>
     <p class="satz">{{ programm.satz }}.</p>
     <p class="lang">{{ page.einleitung }}</p>
-    {% if page.links -%}
-    <div class="links">
-      {% for link in page.links -%}
-      <a href="{{ link.ziel }}">{{ link.text }}</a>
-      {% endfor -%}
-    </div>
-    {% endif -%}
+    <p class="aktionen">
+      {% if programm.laden -%}
+      <a class="hauptknopf" href="{{ programm.laden.ziel }}">{{ programm.laden.text }}</a>
+      <a href="/#{{ programm.id }}">Im Browser ausprobieren</a>
+      <a href="{{ programm.quelle }}">Quellcode</a>
+      {%- else -%}
+      <a class="hauptknopf" href="/#{{ programm.id }}">Im Browser ausprobieren</a>
+      {%- endif %}
+    </p>
     <dl class="fakten">
+      {% if programm.version -%}
+      <div><dt>Version</dt><dd>{{ programm.version }}</dd></div>
+      {% endif -%}
       {% for fakt in page.fakten -%}
       <div><dt>{{ fakt.name }}</dt><dd>{{ fakt.wert }}</dd></div>
       {% endfor -%}

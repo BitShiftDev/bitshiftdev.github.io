@@ -21,7 +21,7 @@ js:
       <h1>Ich bin Timo Mielek und entwickle Desktop-Programme.</h1>
       <p>Ich studiere dual Wirtschaftsinformatik. Diese vier Programme kannst du hier direkt ausprobieren.</p>
     </div>
-    <ul class="karten">
+    <ul class="karten" id="programme">
       {% for programm in site.data.programme -%}
       {% capture ziel %}#{{ programm.id }}{% endcapture -%}
       {% include karte.html programm=programm ziel=ziel %}
@@ -83,8 +83,6 @@ js:
     </dl>
     <div class="links">
       <a href="/maven-detective.html">Mehr über Maven Detective</a>
-      <a href="https://plugins.jetbrains.com/plugin/36131">Plugin installieren</a>
-      <a href="https://github.com/BitShiftDev/maven-detective">Quellcode</a>
       <span>Kostenlos und quelloffen, Apache 2.0</span>
     </div>
     </div>
@@ -94,7 +92,8 @@ js:
     {% include schild.html id="mycel" %}
     <div class="probe">
     <h3>Meine Notizen über mich. Du kannst sie bearbeiten.</h3>
-    <div class="vault">
+    {% assign mycel = site.data.programme | where: "id", "mycel" | first -%}
+    <div class="vault" data-version="{{ mycel.version }}">
       <nav class="seite" aria-label="Notizen">
         <p class="vaultname">Über mich</p>
         <div class="suchzeile">
@@ -144,8 +143,6 @@ js:
     </dl>
     <div class="links">
       <a href="/mycel.html">Mehr über Mycel</a>
-      <a href="https://github.com/BitShiftDev/mycel/releases">Beta herunterladen</a>
-      <a href="https://github.com/BitShiftDev/mycel">Quellcode</a>
       <span>Kostenlos und quelloffen, MPL 2.0</span>
     </div>
     </div>
@@ -173,8 +170,6 @@ js:
     </dl>
     <div class="links">
       <a href="/daylane.html">Mehr über Daylane</a>
-      <a href="https://github.com/BitShiftDev/daylane/releases">Für Linux herunterladen</a>
-      <a href="https://github.com/BitShiftDev/daylane">Quellcode</a>
       <span>Als .deb, .rpm und AppImage, quelloffen unter GPL 3.0</span>
     </div>
     </div>
@@ -247,7 +242,7 @@ js:
   </section>
 
   <section class="kontakt">
-    <div class="ueber">
+    <div class="ueber" id="ueber-mich">
       <h2>Über mich</h2>
       <p>Ich will wissen, wie etwas ganz unten funktioniert, und baue darauf klare, praktische Software. Am liebsten Werkzeuge für Entwickler und Desktop-Programme: kleine Commits, lesbarer Code und Tests dort, wo sie zählen.</p>
       <dl class="mehr">

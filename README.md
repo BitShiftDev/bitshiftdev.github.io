@@ -12,7 +12,8 @@ Oben stehen alle vier Programme, darunter hat jedes einen Abschnitt mit eigener 
 | `seiten/404.html` | Erscheint bei falschen Adressen |
 | `_layouts/` | Vorlagen: `grundgeruest.html` ist der Rahmen jeder Seite, `projekt.html` und `text.html` bauen darauf auf |
 | `_includes/` | Bausteine: Karte und Überschrift eines Programms |
-| `_data/programme.yml` | Name, Satz, Logo, Farben und Figur der vier Programme, steht nur hier |
+| `_data/programme.yml` | Name, Satz, Version, Links, Logo, Farben und Figur der vier Programme, steht nur hier |
+| `.github/workflows/versionen.yml` | Vergleicht die Versionen täglich mit den Releases auf GitHub und legt bei einer neuen ein Issue an |
 | `_config.yml` | Einstellungen für Jekyll |
 | `css/basis.css` | Gilt überall: Schriften, Farben (hell und dunkel nach Systemeinstellung), Kopf, Karten, Fuß |
 | `css/demos.css`, `css/projektseiten.css`, `css/maskottchen.css` | Kleine Programme der Startseite, Projektseiten, Figuren |

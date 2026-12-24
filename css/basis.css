@@ -235,6 +235,34 @@ button:not(:disabled) {
   color: var(--leise);
 }
 
+/* Hauptknopf und daneben die übrigen Wege */
+.aktionen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+}
+
+.aktionen a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--akzent);
+  font-weight: 600;
+}
+
+.aktionen .hauptknopf {
+  padding: 8px 20px;
+  border-radius: 8px;
+  background: var(--akzent);
+  color: var(--auf-akzent);
+  text-decoration: none;
+}
+
+.aktionen .hauptknopf:hover {
+  background: color-mix(in srgb, var(--akzent) 86%, var(--tinte));
+}
+
 .sprunglink {
   position: absolute;
   top: -80px;
@@ -262,7 +290,12 @@ button:not(:disabled) {
 
 .kopf nav {
   display: flex;
-  gap: 24px;
+  flex-wrap: wrap;
+  gap: 0 24px;
+}
+
+.kopf a:not(:hover) {
+  text-decoration-color: transparent;
 }
 
 .kopf a {
@@ -291,6 +324,10 @@ button:not(:disabled) {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
   padding-inline: var(--rand);
+}
+
+#programme {
+  scroll-margin-top: 96px; /* Platz für die Figuren auf den Karten */
 }
 
 .karten li {
@@ -337,10 +374,18 @@ button:not(:disabled) {
   line-height: 1.45;
 }
 
+.karten .lage {
+  margin-top: auto;
+  padding-top: 16px;
+  color: var(--leise);
+  font-size: 15px;
+  line-height: 1.4;
+}
+
 /* Abschnitte: Jede Fläche beginnt schon über der vorigen und blendet sich weich ein. */
 
 .start {
-  padding-bottom: 150px;
+  padding-bottom: 72px;
 }
 
 .projekt,
@@ -370,7 +415,7 @@ button:not(:disabled) {
 
 .schild {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   column-gap: 20px;
 }
@@ -387,6 +432,7 @@ button:not(:disabled) {
 
 .schild div {
   grid-column: 1 / -1;
+  grid-row: 2;
   margin-top: 20px;
 }
 
@@ -436,6 +482,7 @@ button:not(:disabled) {
 
 .ueber {
   margin-bottom: 72px;
+  scroll-margin-top: 48px;
 }
 
 .ueber .mehr {
@@ -520,7 +567,7 @@ button:not(:disabled) {
   }
 
   .karten img {
-    grid-row: 1 / 3;
+    grid-row: 1 / 4;
     margin: 0;
   }
 
@@ -534,8 +581,26 @@ button:not(:disabled) {
     margin-top: 2px;
   }
 
+  .karten .lage {
+    margin-top: 4px;
+    padding-top: 0;
+  }
+
   .schild {
     column-gap: 16px;
+  }
+
+  .aktionen {
+    column-gap: 16px;
+  }
+
+  .aktionen .hauptknopf {
+    padding-inline: 16px;
+  }
+
+  .schild .aktionen {
+    grid-column: 1 / -1;
+    margin-top: 20px;
   }
 
   .schild img {

@@ -1,0 +1,44 @@
+# Vergleicht die Versionen in _data/programme.yml täglich mit den neuesten Releases auf GitHub.
+# Ist eine veraltet, entsteht ein Issue, je Version nur einmal.
+name: Versionen
+
+on:
+  schedule:
+    - cron: "23 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  vergleichen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - name: Mit den Releases vergleichen
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Je Programm eine Zeile: Version und Repository
+          awk '
+            /^- id:/      { version = "" }
+            /^  version:/ { gsub(/"/, "", $2); version = $2 }
+            /^  quelle:/  { sub("https://github.com/", "", $2); print version, $2 }
+          ' _data/programme.yml > versionen.txt
+          cat versionen.txt
+          [ -s versionen.txt ]
+
+          while read -r hier repo; do
+            neu=$(gh api "repos/$repo/releases/latest" --jq .tag_name)
+            neu=${neu#v}
+            [ "$neu" = "$hier" ] && continue
+            titel="Neue Version: ${repo#*/} $neu"
+            if gh issue list --state all --limit 200 --json title --jq '.[].title' | grep -xF "$titel" > /dev/null; then
+              echo "Schon gemeldet: $titel"
+              continue
+            fi
+            gh issue create --title "$titel" --body "Auf der Website steht noch $hier. Bitte \`version\` in \`_data/programme.yml\` ändern und prüfen, ob die Texte der Projektseite noch stimmen: https://github.com/$repo/releases/tag/v$neu"
+          done < versionen.txt

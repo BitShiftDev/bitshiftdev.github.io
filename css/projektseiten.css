@@ -12,18 +12,10 @@
   padding-top: clamp(20px, 5vh, 48px);
 }
 
-.zurueck {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: var(--leise);
-}
-
 .schild-klein {
   display: flex;
   align-items: center;
   gap: 20px;
-  margin-top: 20px;
 }
 
 .schild-klein img {
@@ -44,6 +36,10 @@
 .einleitung {
   max-width: 40em;
   margin-top: 12px;
+}
+
+.auftakt .aktionen {
+  margin-top: 24px;
 }
 
 .fakten {

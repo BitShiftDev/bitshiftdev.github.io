@@ -4,14 +4,7 @@ permalink: /maven-detective.html
 programm: maven
 beschreibung: "Maven Detective erklärt gescheiterte Maven-Builds in IntelliJ IDEA, im Terminal und in der CI: Ursache, Belege und Behebung."
 einleitung: "Nach BUILD FAILURE folgen oft Hunderte Zeilen Log. Maven Detective nennt die Ursache in einem Satz, zeigt die Belege dafür und bietet für viele Fehler die Behebung auf Klick an."
-links:
-  - text: "Plugin installieren"
-    ziel: https://plugins.jetbrains.com/plugin/36131
-  - text: "Quellcode"
-    ziel: https://github.com/BitShiftDev/maven-detective
 fakten:
-  - name: "Version"
-    wert: "0.1.5"
   - name: "Läuft in"
     wert: "IntelliJ IDEA ab 2025.3, Terminal und CI"
   - name: "Maven"
@@ -21,6 +14,7 @@ fakten:
   - name: "Lizenz"
     wert: "Apache 2.0, quelloffen"
 ---
+{%- assign programm = site.data.programme | where: "id", page.programm | first %}
   <figure class="held"><picture><source media="(max-width: 760px)" srcset="/bilder/screenshots/maven-detective/karte.webp" width="800" height="296"><img src="/bilder/screenshots/maven-detective/karte-ganz.webp" alt="Diagnose-Karte in IntelliJ IDEA: Laufzeitkonflikt in Tests, sicher. Genannt sind das geladene JAR, die verdrängte Version und die nächsten Schritte." width="1516" height="296"></picture></figure>
 
   <nav class="inhaltsliste" aria-label="Auf dieser Seite">
@@ -123,12 +117,12 @@ fakten:
   &lt;extension&gt;
     &lt;groupId&gt;io.github.bitshiftdev.mavendetective&lt;/groupId&gt;
     &lt;artifactId&gt;maven-detective-extension&lt;/artifactId&gt;
-    &lt;version&gt;0.1.5&lt;/version&gt;
+    &lt;version&gt;{{ programm.version }}&lt;/version&gt;
   &lt;/extension&gt;
 &lt;/extensions&gt;</code></pre>
     <h3>Für ein einzelnes Log</h3>
-    <p class="einleitung">Das Kommandozeilenprogramm liegt bei den <a href="https://github.com/BitShiftDev/maven-detective/releases">Downloads auf GitHub</a> und braucht Java 8 oder neuer.</p>
-    <pre class="code" tabindex="0" role="region" aria-label="Aufruf im Terminal"><code>java -jar maven-detective-cli-0.1.5.jar diagnose build.log --project .</code></pre>
+    <p class="einleitung">Das Kommandozeilenprogramm liegt bei den <a href="https://github.com/BitShiftDev/maven-detective/releases/latest">Downloads auf GitHub</a> und braucht Java 8 oder neuer.</p>
+    <pre class="code" tabindex="0" role="region" aria-label="Aufruf im Terminal"><code>java -jar maven-detective-cli-{{ programm.version }}.jar diagnose build.log --project .</code></pre>
   </section>
 
   <section class="teil" id="grenzen">

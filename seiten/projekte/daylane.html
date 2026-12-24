@@ -4,14 +4,7 @@ permalink: /daylane.html
 programm: daylane
 beschreibung: "Daylane bringt Mail, Kalender und Kontakte aus Microsoft 365 auf Linux: als Zeitspur, offline lesbar und lokal verschlüsselt."
 einleitung: "Daylane ist ein Programm für Mail, Kalender und Kontakte mit Microsoft 365 unter Linux. Oben läuft dein Tag, darunter steht, worum sich noch niemand gekümmert hat."
-links:
-  - text: "Für Linux herunterladen"
-    ziel: https://github.com/BitShiftDev/daylane/releases
-  - text: "Quellcode"
-    ziel: https://github.com/BitShiftDev/daylane
 fakten:
-  - name: "Version"
-    wert: "0.3.0"
   - name: "Läuft auf"
     wert: "Linux, x86-64"
   - name: "Konten"
@@ -19,6 +12,7 @@ fakten:
   - name: "Lizenz"
     wert: "GPL 3.0, quelloffen"
 ---
+{%- assign programm = site.data.programme | where: "id", page.programm | first %}
   <figure class="held"><picture><source media="(max-width: 760px) and (prefers-color-scheme: dark)" srcset="/bilder/screenshots/daylane/mail-dunkel.webp" width="930" height="810"><source media="(max-width: 760px)" srcset="/bilder/screenshots/daylane/mail-hell.webp" width="930" height="810"><source media="(prefers-color-scheme: dark)" srcset="/bilder/screenshots/daylane/mail-ganz-dunkel.webp"><img src="/bilder/screenshots/daylane/mail-ganz-hell.webp" alt="Daylane mit dem Dienstag als Zeitspur und den offenen Mails darunter, getrennt nach „Von Menschen“ und „Automatisch“." width="1600" height="1000"></picture></figure>
 
   <nav class="inhaltsliste" aria-label="Auf dieser Seite">
@@ -66,7 +60,7 @@ fakten:
     <dl class="mehr">
       <div><dt>Senden zurücknehmen</dt><dd>Nach „Senden“ wartet die Mail zehn Sekunden. „Später senden“ geht auch, solange Daylane dann läuft.</dd></div>
       <div><dt>Personen</dt><dd>Zu jeder Person siehst du, was offen ist, was ansteht und was bisher war.</dd></div>
-      <div><dt>Klassische Ansicht</dt><dd>Wer Ordner, Liste und Lesebereich gewohnt ist, schaltet in den Einstellungen um.</dd></div>
+      <div><dt>Ansicht und Farben</dt><dd>Wer Ordner, Liste und Lesebereich gewohnt ist, schaltet in den Einstellungen um. Auch die Farben änderst du dort, getrennt für hell und dunkel.</dd></div>
     </dl>
   </section>
 
@@ -87,15 +81,15 @@ fakten:
     <h2>Installieren</h2>
     <p class="einleitung">Du brauchst ein Linux ab Ubuntu 24.04, Debian 13, Fedora 40 oder vergleichbar und einen Schlüsselbund, etwa GNOME Keyring oder KWallet.</p>
     <pre class="code" tabindex="0" role="region" aria-label="Befehle zum Installieren"><code># Debian, Ubuntu
-sudo apt install ./Daylane_0.3.0_amd64.deb
+sudo apt install ./Daylane_{{ programm.version }}_amd64.deb
 
 # Fedora
-sudo dnf install ./Daylane-0.3.0-1.x86_64.rpm
+sudo dnf install ./Daylane-{{ programm.version }}-1.x86_64.rpm
 
 # AppImage
-chmod +x Daylane_0.3.0_amd64.AppImage
-./Daylane_0.3.0_amd64.AppImage</code></pre>
-    <div class="links"><a href="https://github.com/BitShiftDev/daylane/releases">Zu den Downloads auf GitHub</a></div>
+chmod +x Daylane_{{ programm.version }}_amd64.AppImage
+./Daylane_{{ programm.version }}_amd64.AppImage</code></pre>
+    <div class="links"><a href="https://github.com/BitShiftDev/daylane/releases/latest">Zu den Downloads auf GitHub</a></div>
     <h3>Mit einem Konto aus Firma oder Hochschule</h3>
     <p class="einleitung">Viele Organisationen lassen neue Programme erst nach einer Freigabe zu. Daylane zeigt dann den Link für die IT, die es einmal für alle freigibt. Alternativ nutzt sie eine eigene App-Registrierung. Alle Berechtigungen und Schritte stehen in der <a href="https://github.com/BitShiftDev/daylane/blob/main/docs/betrieb.md">Anleitung für den Betrieb</a>.</p>
   </section>
