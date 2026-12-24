@@ -27,8 +27,12 @@
 <meta property="og:url" content="{{ adresse }}">
 <meta property="og:title" content="{% if programm %}{{ programm.name }} von BitShiftDev{% else %}{{ page.titel }}{% endif %}">
 <meta property="og:description" content="{{ page.kurz | default: page.beschreibung }}">
-<meta property="og:image" content="{{ site.url }}/bilder/vorschau.png">
+<meta property="og:image" content="{{ site.url }}/bilder/vorschau{% if programm %}-{{ programm.datei }}{% endif %}.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{% if programm %}{{ programm.name }}: {{ programm.satz }}{% else %}BitShiftDev mit den vier Programmen {{ site.data.programme | map: "name" | join: ", " }}{% endif %}">
 <meta name="twitter:card" content="summary_large_image">
+{% include daten.html programm=programm %}
 {% endif -%}
 <meta name="theme-color" content="{{ programm.hell | default: "#ffffff" }}" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="{{ programm.dunkel | default: "#151618" }}" media="(prefers-color-scheme: dark)">

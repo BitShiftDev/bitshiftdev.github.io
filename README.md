@@ -11,8 +11,8 @@ Oben stehen alle vier Programme, darunter hat jedes einen Abschnitt mit eigener 
 | `seiten/rechtliches/` | Impressum und Datenschutz |
 | `seiten/404.html` | Erscheint bei falschen Adressen |
 | `_layouts/` | Vorlagen: `grundgeruest.html` ist der Rahmen jeder Seite, `projekt.html` und `text.html` bauen darauf auf |
-| `_includes/` | Bausteine: Karte und Überschrift eines Programms |
-| `_data/programme.yml` | Name, Satz, Version, Links, Logo, Farben und Figur der vier Programme, steht nur hier |
+| `_includes/` | Bausteine: Karte und Überschrift eines Programms, strukturierte Daten für Suchmaschinen |
+| `_data/programme.yml` | Name, Satz, Version, Neuigkeiten, Links, Farben und Figur der vier Programme, steht nur hier |
 | `.github/workflows/versionen.yml` | Vergleicht die Versionen täglich mit den Releases auf GitHub und legt bei einer neuen ein Issue an |
 | `_config.yml` | Einstellungen für Jekyll |
 | `css/basis.css` | Gilt überall: Schriften, Farben (hell und dunkel nach Systemeinstellung), Kopf, Karten, Fuß |
@@ -20,7 +20,7 @@ Oben stehen alle vier Programme, darunter hat jedes einen Abschnitt mit eigener 
 | `js/demos/` | Die kleinen Programme der Startseite, siehe unten |
 | `js/maskottchen/` | Die Figuren der Startseite und der Projektseiten, siehe unten |
 | `js/bilder.js` | Projektseiten: öffnet im dunklen Design das dunkle Bild |
-| `bilder/` | Logos der Programme, die Maskottchen (`…-laeuft.png`), Icons der Website und Vorschaubild für geteilte Links |
+| `bilder/` | Logos der Programme, die Maskottchen (`…-laeuft.png`), Icons der Website und Vorschaubilder für geteilte Links (`vorschau.png`, je Programm `vorschau-<datei>.png`, 1200 × 630) |
 | `bilder/screenshots/<projekt>/` | Screenshots aus den Programmen: `<ansicht>[-ganz][-hell\|-dunkel].webp`, `-ganz` ist das ganze Fenster zum Ausschnitt |
 | `favicon.ico`, `site.webmanifest` | Icon für ältere Browser und für den Startbildschirm |
 | `sitemap.xml`, `robots.txt` | Für Suchmaschinen, die Sitemap entsteht aus `_data/programme.yml` |
@@ -47,7 +47,7 @@ Oben stehen alle vier Programme, darunter hat jedes einen Abschnitt mit eigener 
 
 Die Adresse einer Seite steht als `permalink` in ihrem Kopf, der Ordner spielt dafür keine Rolle. Alle Seiten liegen im Web auf der obersten Ebene, Pfade im HTML beginnen mit `/`.
 
-Ein neues Programm braucht einen Eintrag in `_data/programme.yml`, eine Seite in `seiten/projekte/`, ein Logo in `bilder/`, eine Figur in `js/maskottchen/` und Farben in `css/basis.css`.
+Ein neues Programm braucht einen Eintrag in `_data/programme.yml`, eine Seite in `seiten/projekte/`, ein Logo und ein Vorschaubild in `bilder/`, eine Figur in `js/maskottchen/` und Farben in `css/basis.css`.
 
 Lokal ansehen, mit Ruby:
 

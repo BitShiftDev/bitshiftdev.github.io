@@ -7,6 +7,7 @@
 # täglich mit GitHub und legt ein Issue an, wenn sie veraltet ist. Ohne `laden` gibt es noch nichts
 # herunterzuladen, der Hauptknopf führt dann zur kleinen Version auf der Startseite. `neues` nennt die
 # letzten Releases, das neueste zuerst. Die Startseite zeigt je Programm den ersten Eintrag.
+# `lizenz`, `kategorie` und `betriebssysteme` lesen nur Suchmaschinen, siehe _includes/daten.html.
 - id: maven
   datei: maven-detective
   name: Maven Detective
@@ -19,6 +20,9 @@
     text: Plugin installieren
     ziel: https://plugins.jetbrains.com/plugin/36131
   quelle: https://github.com/BitShiftDev/maven-detective
+  lizenz: https://spdx.org/licenses/Apache-2.0
+  kategorie: DeveloperApplication
+  betriebssysteme: Windows, macOS, Linux
   neues:
     - version: "0.1.5"
       datum: 2026-12-04
@@ -44,6 +48,9 @@
     text: Mycel herunterladen
     ziel: https://github.com/BitShiftDev/mycel/releases/latest
   quelle: https://github.com/BitShiftDev/mycel
+  lizenz: https://spdx.org/licenses/MPL-2.0
+  kategorie: ProductivityApplication
+  betriebssysteme: Windows, macOS, Linux
   neues:
     - version: "0.1.0"
       datum: 2026-12-24
@@ -69,6 +76,9 @@
     text: Für Linux herunterladen
     ziel: https://github.com/BitShiftDev/daylane/releases/latest
   quelle: https://github.com/BitShiftDev/daylane
+  lizenz: https://spdx.org/licenses/GPL-3.0-or-later
+  kategorie: BusinessApplication
+  betriebssysteme: Linux
   neues:
     - version: "0.3.1"
       datum: 2026-12-24
@@ -89,5 +99,6 @@
   art: Desktop-App in Arbeit, wird öffentlich, sobald sie fertig ist
   figur: flip
   system: Noch in Arbeit
+  kategorie: BusinessApplication
   hell: "#e6eefb"
   dunkel: "#172136"
