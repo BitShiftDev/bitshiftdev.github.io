@@ -18,6 +18,7 @@ fakten:
     <a href="#im-editor">Bearbeiten</a>
     <a href="#vorfuehren">Vorführen</a>
     <a href="#datei">Die Datei</a>
+    <a href="#technik">Technik</a>
   </nav>
 
   <section class="teil" id="im-editor">
@@ -59,4 +60,13 @@ fakten:
       <li>Was der Editor nicht kennt, lässt er beim Speichern stehen.</li>
       <li>Weil alles Text ist, zeigt Git, was sich zwischen zwei Fassungen geändert hat.</li>
     </ul>
+  </section>
+
+  <section class="teil" id="technik">
+    <h2>So ist es gebaut</h2>
+    <dl class="mehr">
+      <div><dt>Das Problem</dt><dd>Wer eine Präsentation weitergibt, hofft, dass beim Empfänger das passende Programm samt Schriften installiert ist. Einen Browser hat jeder.</dd></div>
+      <div><dt>Die wichtigste Entscheidung</dt><dd>Die Datei ist Dokument und Abspieler zugleich. Was du speicherst, kannst du ohne weiteren Schritt vorführen.</dd></div>
+      <div><dt>Technik</dt><dd>Tauri mit Rust, die Oberfläche in Angular. Der Abspieler in der Datei kommt ohne beides aus.</dd></div>
+    </dl>
   </section>

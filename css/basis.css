@@ -456,6 +456,10 @@ button:not(:disabled) {
   margin-top: 16px;
 }
 
+.mehr.zwei {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
 .mehr > div {
   padding-top: 12px;
   border-top: 1px solid var(--linie);
@@ -480,13 +484,19 @@ button:not(:disabled) {
   bottom: 0;
 }
 
+.frisch,
 .ueber {
   margin-bottom: 72px;
   scroll-margin-top: 48px;
 }
 
+.frisch .mehr,
 .ueber .mehr {
   margin-top: 28px;
+}
+
+.frisch time {
+  color: var(--leise);
 }
 
 .kontakt .gross {
@@ -545,7 +555,8 @@ button:not(:disabled) {
 }
 
 @media (max-width: 760px) {
-  .mehr {
+  .mehr,
+  .mehr.zwei {
     grid-template-columns: minmax(0, 1fr);
     gap: 16px;
   }

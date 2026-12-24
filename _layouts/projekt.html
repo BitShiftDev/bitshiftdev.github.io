@@ -30,7 +30,20 @@ layout: grundgeruest
   </header>
 
 {{ content }}
-
+  {% if programm.neues -%}
+  <section class="teil" id="neues">
+    <h2>Neuigkeiten</h2>
+    <ol class="neues">
+      {% for eintrag in programm.neues -%}
+      <li>
+        <p><strong>{{ eintrag.version }}</strong> <time datetime="{{ eintrag.datum | date: "%Y-%m-%d" }}">{{ eintrag.datum | date: "%d.%m.%Y" }}</time></p>
+        <p>{{ eintrag.text }}</p>
+      </li>
+      {% endfor -%}
+    </ol>
+    <div class="links"><a href="{{ programm.quelle }}/releases">Alle Versionen auf GitHub</a></div>
+  </section>
+  {% endif %}
   <nav class="weitere" aria-label="Weitere Programme">
     <h2>Weitere Programme</h2>
     <ul class="karten">

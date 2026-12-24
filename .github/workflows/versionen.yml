@@ -40,5 +40,5 @@ jobs:
               echo "Schon gemeldet: $titel"
               continue
             fi
-            gh issue create --title "$titel" --body "Auf der Website steht noch $hier. Bitte \`version\` in \`_data/programme.yml\` ändern und prüfen, ob die Texte der Projektseite noch stimmen: https://github.com/$repo/releases/tag/v$neu"
+            gh issue create --title "$titel" --body "Auf der Website steht noch $hier. Bitte in \`_data/programme.yml\` \`version\` ändern, unter \`neues\` einen Eintrag ergänzen und prüfen, ob die Texte der Projektseite noch stimmen: https://github.com/$repo/releases/tag/v$neu"
           done < versionen.txt

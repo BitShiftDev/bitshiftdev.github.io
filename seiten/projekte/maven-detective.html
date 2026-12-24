@@ -41,7 +41,9 @@ fakten:
     <a href="#gruen">Vergleich</a>
     <a href="#dependencies">Dependencies</a>
     <a href="#einrichten">Einrichten</a>
+    <a href="#technik">Technik</a>
     <a href="#grenzen">Gut zu wissen</a>
+    <a href="#neues">Neuigkeiten</a>
   </nav>
 
   <section class="teil" id="diagnose">
@@ -146,8 +148,22 @@ fakten:
     <pre class="code" tabindex="0" role="region" aria-label="Aufruf im Terminal"><code>java -jar maven-detective-cli-{{ programm.version }}.jar diagnose build.log --project .</code></pre>
   </section>
 
+  <section class="teil" id="technik">
+    <h2>So ist es gebaut</h2>
+    <dl class="mehr zwei">
+      <div><dt>Das Problem</dt><dd>Maven meldet, welcher Schritt gescheitert ist. Der Grund steckt oft in einer langen Zeile oder gar nicht im Log, etwa wenn ein JAR nur halb heruntergeladen ist.</dd></div>
+      <div><dt>Die wichtigste Entscheidung</dt><dd>Ein Kern für alles. Er braucht keine einzige Dependency und läuft ab Java 8. Deshalb steckt derselbe Code im Plugin, in der Extension für Terminal und CI und im Kommandozeilenprogramm.</dd></div>
+      <div><dt>Technik</dt><dd>Java und Gradle, dazu die Plattform von IntelliJ. Der Kern liest Logs, wertet die Regeln aus und prüft Dateien. Er ändert dabei nichts.</dd></div>
+      <div><dt>Tests</dt><dd>Jede Regel braucht mindestens drei Testlogs. Dazu lösen Beispielprojekte die Fehler mit echtem Maven aus, in der CI von 3.8 bis zu den Vorabversionen von Maven 4.</dd></div>
+    </dl>
+  </section>
+
   <section class="teil" id="grenzen">
     <h2>Gut zu wissen</h2>
+    <dl class="mehr zwei">
+      <div><dt>Passt zu dir, wenn …</dt><dd>du mit Maven arbeitest und schneller vom roten Build zur Ursache kommen willst, allein in der IDE oder im Team über die CI.</dd></div>
+      <div><dt>Passt eher nicht, wenn …</dt><dd>du Gradle nutzt oder eine IDE ohne IntelliJ-Plugins. Für Maven bleibt dir dann das Terminal.</dd></div>
+    </dl>
     <ul class="punkte">
       <li>Die Prüfungen lesen nur lokale Dateien. Ins Netz geht Maven Detective nur, wenn du es ausdrücklich verlangst.</li>
       <li>Maven 4 wird mit den Vorabversionen getestet, aber noch nicht offiziell unterstützt.</li>

@@ -218,14 +218,30 @@ js:
   </section>
 
   <section class="kontakt">
+    <div class="frisch">
+      <h2>Zuletzt erschienen</h2>
+      <dl class="mehr">
+        {% for programm in site.data.programme -%}
+        {% if programm.neues -%}
+        {% assign eintrag = programm.neues | first -%}
+        <div>
+          <dt><a href="/{{ programm.datei }}.html#neues">{{ programm.name }} {{ eintrag.version }}</a></dt>
+          <dd><time datetime="{{ eintrag.datum | date: "%Y-%m-%d" }}">{{ eintrag.datum | date: "%d.%m.%Y" }}</time></dd>
+          <dd>{{ eintrag.text }}</dd>
+        </div>
+        {% endif -%}
+        {% endfor -%}
+      </dl>
+    </div>
     <div class="ueber" id="ueber-mich">
       <h2>Über mich</h2>
-      <p>Ich will wissen, wie etwas ganz unten funktioniert, und baue darauf klare, praktische Software. Am liebsten Werkzeuge für Entwickler und Desktop-Programme: kleine Commits, lesbarer Code und Tests dort, wo sie zählen.</p>
+      <p>Ich bin Timo, studiere dual Wirtschaftsinformatik und entwickle Werkzeuge für Entwickler und Desktop-Programme. Ich will wissen, wie etwas ganz unten funktioniert, und baue darauf klare, praktische Software: kleine Commits, lesbarer Code und Tests dort, wo sie zählen.</p>
       <dl class="mehr">
-        <div><dt>Sprachen</dt><dd>Java, TypeScript, JavaScript, Rust, HTML und CSS. In Java bin ich zuhause.</dd></div>
-        <div><dt>Frameworks und Build</dt><dd>Angular, Jakarta EE, Tauri, Electron, Node.js, Maven und Playwright.</dd></div>
-        <div><dt>Werkzeuge</dt><dd>IntelliJ IDEA, Git, GitHub Actions und Linux.</dd></div>
+        <div><dt>Java</dt><dd>Hier bin ich zuhause. Damit ist <a href="/maven-detective.html#technik">Maven Detective</a> gebaut, vom Kern bis zum Plugin für IntelliJ IDEA.</dd></div>
+        <div><dt>TypeScript und Angular</dt><dd>Damit entstehen die Oberflächen von <a href="/mycel.html#technik">Mycel</a>, Daylane und SlideHTML.</dd></div>
+        <div><dt>Rust</dt><dd>Steckt mit Tauri unter <a href="/daylane.html#technik">Daylane</a> und SlideHTML, dort wo es um Netz, Dateien und Verschlüsselung geht.</dd></div>
       </dl>
+      <p>Außerdem arbeite ich mit Jakarta EE, Electron, Node.js, Maven, Playwright, GitHub Actions und Linux.</p>
     </div>
     <h2>Kontakt</h2>
     <a class="gross" href="mailto:timomielek@bitshiftdev.de">timomielek@bitshiftdev.de</a>

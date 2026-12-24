@@ -300,6 +300,64 @@ figure {
   overflow-wrap: normal;
 }
 
+.teil > .mehr + .punkte {
+  margin-top: 32px;
+}
+
+/* Vergleich mit einem anderen Programm */
+.tabelle {
+  margin-top: 24px;
+  overflow-x: auto;
+}
+
+.tabelle table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabelle :is(th, td) {
+  padding: 12px 24px 12px 0;
+  border-bottom: 1px solid var(--linie);
+  text-align: left;
+  vertical-align: top;
+}
+
+.tabelle thead th {
+  color: var(--akzent);
+}
+
+.tabelle tbody th {
+  width: 26%;
+  font-weight: 600;
+}
+
+.tabelle tbody td {
+  width: 37%;
+}
+
+.neues {
+  max-width: 48em;
+  margin-top: 24px;
+}
+
+.neues li {
+  display: grid;
+  grid-template-columns: 9em minmax(0, 1fr);
+  gap: 0 24px;
+  padding-block: 14px;
+  border-top: 1px solid var(--linie);
+}
+
+.neues strong {
+  color: var(--akzent);
+}
+
+.neues time {
+  display: block;
+  color: var(--leise);
+  font-size: 16px;
+}
+
 .weitere {
   padding-block: clamp(80px, 12vh, 128px) 64px;
 }
@@ -324,6 +382,17 @@ figure {
   .fehler,
   .weitere .karten {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .neues li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+
+  .tabelle :is(th, td) {
+    padding-right: 14px;
+    font-size: 16px;
+    hyphens: auto;
   }
 
   .schild-klein img {

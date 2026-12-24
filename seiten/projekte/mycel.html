@@ -19,7 +19,10 @@ fakten:
     <a href="#plugins">Obsidian-Plugins</a>
     <a href="#daten">Daten</a>
     <a href="#installieren">Installieren</a>
+    <a href="#vergleich">Vergleich</a>
+    <a href="#technik">Technik</a>
     <a href="#grenzen">Gut zu wissen</a>
+    <a href="#neues">Neuigkeiten</a>
   </nav>
 
   <section class="teil" id="funktionen">
@@ -116,6 +119,36 @@ fakten:
       <div><dt>Linux</dt><dd>Die AppImage für x64 oder arm64 ausführbar machen und starten. Fehlt <code>libfuse2</code>, hilft der Zusatz <code>--appimage-extract-and-run</code>.</dd></div>
     </dl>
     <div class="links"><a href="https://github.com/BitShiftDev/mycel/releases/latest">Zu den Downloads auf GitHub</a></div>
+  </section>
+
+  <section class="teil" id="vergleich">
+    <h2>Mycel oder Obsidian?</h2>
+    <p class="einleitung">Beide öffnen denselben Vault, du kannst sie also nebeneinander nutzen. Stand Dezember 2026:</p>
+    <div class="tabelle" tabindex="0" role="region" aria-label="Vergleich von Mycel und Obsidian">
+      <table>
+        <thead><tr><td></td><th scope="col">Mycel</th><th scope="col">Obsidian</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Preis</th><td>Kostenlos</td><td>Kostenlos, Sync und Publish kosten extra</td></tr>
+          <tr><th scope="row">Quellcode</th><td>Offen, MPL 2.0</td><td>Nicht offen</td></tr>
+          <tr><th scope="row">Community-Plugins</th><td>84 der 100 meistgeladenen bestehen den Test ohne Internet</td><td>Alle, mit Verzeichnis zum Stöbern</td></tr>
+          <tr><th scope="row">Vorlesungen, Klausuren, Projekte</th><td>Eingebaut</td><td>Über Plugins</td></tr>
+          <tr><th scope="row">Abgleich</th><td>Über dein eigenes Git-Repository</td><td>Obsidian Sync oder Plugins</td></tr>
+          <tr><th scope="row">Handy</th><td>Nein</td><td>iOS und Android</td></tr>
+          <tr><th scope="row">Reife</th><td>Erste Version nach der Beta</td><td>Seit Jahren im Einsatz</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="einleitung">Mycel ist ein unabhängiges Projekt und steht in keiner Verbindung zu Obsidian.</p>
+  </section>
+
+  <section class="teil" id="technik">
+    <h2>So ist es gebaut</h2>
+    <dl class="mehr zwei">
+      <div><dt>Das Problem</dt><dd>Wer Obsidian nutzt, hat seine Notizen und Plugins schon. Eine andere App lohnt sich nur, wenn beides weiterläuft.</dd></div>
+      <div><dt>Die wichtigste Entscheidung</dt><dd>Kein Code aus Obsidian. Die Schicht für die Plugins ist neu geschrieben und stützt sich nur auf öffentliche Quellen, etwa die freien Typdefinitionen und die Entwicklerdokumentation.</dd></div>
+      <div><dt>Technik</dt><dd>Electron, Angular und TypeScript, CodeMirror 6 als Editor. Index und Suche laufen in eigenen Threads, damit das Schreiben flüssig bleibt.</dd></div>
+      <div><dt>Tests</dt><dd>Ein Testlauf startet die 100 meistgeladenen Plugins nacheinander, ein Lasttest misst einen Vault mit 10.000 Notizen. Dazu kommen Unit-Tests und Tests der laufenden App mit Playwright.</dd></div>
+    </dl>
   </section>
 
   <section class="teil" id="grenzen">

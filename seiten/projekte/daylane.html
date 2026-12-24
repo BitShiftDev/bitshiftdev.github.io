@@ -19,7 +19,9 @@ fakten:
     <a href="#funktionen">Funktionen</a>
     <a href="#daten">Daten</a>
     <a href="#installieren">Installieren</a>
+    <a href="#technik">Technik</a>
     <a href="#grenzen">Gut zu wissen</a>
+    <a href="#neues">Neuigkeiten</a>
   </nav>
 
   <section class="teil" id="funktionen">
@@ -94,8 +96,22 @@ chmod +x Daylane_{{ programm.version }}_amd64.AppImage
     <p class="einleitung">Viele Organisationen lassen neue Programme erst nach einer Freigabe zu. Daylane zeigt dann den Link für die IT, die es einmal für alle freigibt. Alternativ nutzt sie eine eigene App-Registrierung. Alle Berechtigungen und Schritte stehen in der <a href="https://github.com/BitShiftDev/daylane/blob/main/docs/betrieb.md">Anleitung für den Betrieb</a>.</p>
   </section>
 
+  <section class="teil" id="technik">
+    <h2>So ist es gebaut</h2>
+    <dl class="mehr zwei">
+      <div><dt>Das Problem</dt><dd>Eine Mail ist oft eine Aufgabe, die Zeit braucht. Der Kalender, in dem diese Zeit steht, liegt meist in einer anderen Ansicht.</dd></div>
+      <div><dt>Die wichtigste Entscheidung</dt><dd>Die Oberfläche kommt nicht ins Netz. Nur der Kern in Rust spricht mit Microsoft, der Datenbank und dem Schlüsselbund. Die Oberfläche darf ihn nur über freigegebene Befehle fragen, denn sie zeigt fremde Mails an.</dd></div>
+      <div><dt>Technik</dt><dd>Tauri 2 mit Rust, die Oberfläche in Angular. Mails und Termine liegen in SQLCipher, einem verschlüsselten SQLite mit Volltextsuche.</dd></div>
+      <div><dt>Tests</dt><dd>Abgleich, Regeln und Kalender prüft der Rust-Kern gegen feste Testdaten, auch Sommerzeit, Serien und verlorene Antworten. Die Oberfläche testet Vitest.</dd></div>
+    </dl>
+  </section>
+
   <section class="teil" id="grenzen">
     <h2>Gut zu wissen</h2>
+    <dl class="mehr zwei">
+      <div><dt>Passt zu dir, wenn …</dt><dd>du unter Linux arbeitest, ein Konto bei Microsoft 365 hast und deine Mails als Teil des Tages planen willst.</dd></div>
+      <div><dt>Passt eher nicht, wenn …</dt><dd>du Windows oder macOS nutzt oder dein Postfach bei einem anderen Anbieter liegt.</dd></div>
+    </dl>
     <ul class="punkte">
       <li>Daylane gibt es nur für Linux und nur für Konten bei Microsoft.</li>
       <li>Es aktualisiert sich nicht selbst. Neue Versionen installierst du als Paket.</li>
