@@ -29,6 +29,7 @@ Die Website gibt es auf Deutsch und unter `/en/` auf Englisch. Der Link in der K
 | `js/bilder.js` | Projektseiten: öffnet im dunklen Design das dunkle Bild |
 | `bilder/` | Logos der Programme, die Maskottchen (`…-laeuft.png`), Icons der Website und Vorschaubilder für geteilte Links (`vorschau.png`, je Programm `vorschau-<datei>.png`, 1200 × 630, in `bilder/en/` auf Englisch) |
 | `bilder/screenshots/<projekt>/` | Screenshots aus den Programmen: `<ansicht>[-ganz][-hell\|-dunkel].webp`, `-ganz` ist das ganze Fenster zum Ausschnitt, `mycel/en/` zeigt Mycel auf Englisch. `daylane/einplanen-*.gif` nimmt `scripts/record-demo.mjs` aus dem Repository von Daylane auf (dunkel mit `colorScheme: "dark"`), `-still` ist das letzte Bild für alle, die weniger Bewegung eingestellt haben |
+| `videos/` | Demo-Video von Mycel je Sprache, aufgenommen mit `tools/video/` aus dem Repository von Mycel, die Vorschaubilder liegen als `video.webp` bei den Screenshots |
 | `favicon.ico`, `site.webmanifest` | Icon für ältere Browser und für den Startbildschirm |
 | `sitemap.xml`, `robots.txt` | Für Suchmaschinen, die Sitemap entsteht aus `_data/programme.yml` und nennt beide Sprachen |
 | `schriften/` | Schibsted Grotesk und JetBrains Mono (SIL Open Font License) |

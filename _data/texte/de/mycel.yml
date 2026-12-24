@@ -1,6 +1,6 @@
 bilder: "/bilder/screenshots/mycel/" # Screenshots mit der Oberfläche in dieser Sprache
-beschreibung: "Mycel öffnet Obsidian-Vaults unverändert, führt viele Plugins weiter aus und läuft lokal auf Windows, macOS und Linux."
-einleitung: "Mycel arbeitet mit den Markdown-Dateien, die du schon hast, und führt viele Obsidian-Plugins weiter aus. PDFs, Termine und Aufgaben gehören dazu. Der Name kommt vom Myzel, dem Pilzgeflecht, das unter der Erde alles verbindet."
+beschreibung: "Die quelloffene Notizen-App, die deinen Obsidian-Vault öffnet. Lokal, ohne Konto, mit eingebauten Funktionen für Studium und Arbeit."
+einleitung: "Lokal, ohne Konto, mit eingebauten Funktionen für Studium und Arbeit. Mycel nutzt die Markdown-Dateien, die du schon hast, und führt viele Obsidian-Plugins weiter aus. Der Name kommt vom Myzel, dem Pilzgeflecht, das unter der Erde alles verbindet."
 fakten:
   - name: "Läuft auf"
     text: "Windows, macOS und Linux"
@@ -10,32 +10,60 @@ fakten:
     text: "MPL 2.0, quelloffen"
 held: "Mycel mit der Ansicht „Heute“: die Vorlesung des Tages, offene Aufgaben, die nächste Klausur und zuletzt bearbeitete Dateien."
 inhalt:
+  - { ziel: "video", text: "Video" }
+  - { ziel: "profile", text: "Studium und Arbeit" }
   - { ziel: "funktionen", text: "Funktionen" }
   - { ziel: "plugins", text: "Obsidian-Plugins" }
   - { ziel: "daten", text: "Daten" }
   - { ziel: "installieren", text: "Installieren" }
   - { ziel: "vergleich", text: "Vergleich" }
   - { ziel: "technik", text: "Technik" }
+  - { ziel: "roadmap", text: "Roadmap" }
   - { ziel: "grenzen", text: "Gut zu wissen" }
   - { ziel: "neues", text: "Neuigkeiten" }
+
+video:
+  titel: "Mycel im Video"
+  einleitung: "Vom ersten Öffnen eines Vaults bis zur Karte: 1:26 Minuten, ohne Ton, mit kurzen Texten im Bild."
+  alt: "Video: Mycel öffnet einen vorhandenen Vault und wechselt in die neue Oberfläche. Es folgen „Heute“ und eine Fachseite im Studium, ein Zitat aus einem PDF, „Heute“ und ein Protokoll bei der Arbeit, eine Tabelle, die Formatierungsleiste, die Suche und die Karte."
+  laden: "Video herunterladen"
+
+profile:
+  titel: "Für Studium und Arbeit"
+  einleitung: "Beim ersten Start wählst du, wofür du Mycel nutzt. Danach richten sich Begriffe und Ansichten. Das Profil gilt je Vault, und du kannst es jederzeit wechseln, ohne dass sich deine Dateien ändern."
+  liste:
+    - bild: "fach"
+      titel: "Im Studium"
+      text: "Jedes Fach hat eine Seite: je Vorlesung eine Zeile mit Skript, Mitschrift, Zusammenfassung und Übung, darüber die Tage bis zur Klausur."
+      alt: "Seite des Fachs Pilzkunde: je Termin eine Zeile mit Skript, Mitschrift, Zusammenfassung und Übung."
+      punkte:
+        - "„Heute“ zeigt, was dein Lernplan vorsieht."
+        - "Karteikarten aus deinen Notizen fragt Mycel in wachsenden Abständen ab."
+    - bild: "arbeit-projekt"
+      titel: "Bei der Arbeit"
+      text: "Jedes Projekt hat eine Seite: je Besprechung eine Zeile mit Präsentation, Protokoll, Zusammenfassung und Aufgabe, darüber die Tage bis zur Frist."
+      alt: "Seite des Projekts „Website Bäckerei Lindner“: je Termin eine Zeile mit Präsentation, Protokoll und Zusammenfassung."
+      punkte:
+        - "Aufgaben gibst du mit @ an die zuständige Person."
+        - "Vorlagen für Protokoll, Projekt, Entscheidung, Anleitung und Einarbeitung sind dabei."
 
 funktionen:
   titel: "Funktionen"
   heute:
     titel: "Heute zeigt, was ansteht"
     absaetze:
-      - "Die Startansicht nennt die nächste Vorlesung, offene Aufgaben aus allen Notizen, Klausuren mit den Tagen bis dahin und was du zuletzt bearbeitet hast."
-      - "Gehören Dateien in einem Ordner zu Terminen, bekommt der Ordner eine eigene Seite. Dort steht jeder Termin in einer Zeile mit Skript, Mitschrift, Zusammenfassung und Übung, und du siehst, was noch fehlt."
-    alt: "Seite des Fachs Pilzkunde: je Termin eine Zeile mit Skript, Mitschrift, Zusammenfassung und Übung."
+      - "Die Startansicht nennt den nächsten Termin, offene Aufgaben aus allen Notizen, Klausuren oder Fristen mit den Tagen bis dahin und was du zuletzt bearbeitet hast."
+      - "Mit einem Klick beginnst du die Mitschrift oder das Protokoll zum Termin von heute."
+    alt: "„Heute“ bei der Arbeit: die Besprechung des Tages, offene Aufgaben je Projekt mit Zuständigen, weitere Termine und zwei Fristen."
   suche:
     titel: "Ein Suchfeld für alles"
     absaetze:
       - "Mit Strg+Umschalt+O findest du Dateien, Ordner, Befehle und den Text in Notizen und PDFs. Ein Treffer im PDF öffnet gleich die richtige Seite."
     alt: "Suchfeld mit der Eingabe „myzel“: passende Dateien und Treffer in Notizen mit markierter Textstelle."
   nebeneinander:
-    titel: "Mitschrift und Folien nebeneinander"
+    titel: "Notiz und PDF nebeneinander"
     absaetze:
-      - "Links öffnen sich als Spalte daneben, auch PDFs. Ältere Dateien bleiben als schmale Streifen stehen und kommen mit einem Klick zurück."
+      - "Links öffnen sich als Spalte daneben, auch PDFs: die Folien neben der Mitschrift, die Präsentation neben dem Protokoll. Ältere Dateien bleiben als schmale Streifen stehen und kommen mit einem Klick zurück."
       - "Beim Schreiben erscheint Markdown gleich formatiert, auch Formeln und Diagramme. Tabellen bearbeitest du direkt in den Zellen."
     alt: "Links die Mitschrift zur vierten Vorlesung, rechts die Folien derselben Vorlesung als PDF."
   karte:
@@ -56,10 +84,10 @@ funktionen:
       text: "Neue Dateien ziehst du auf „Eingang“. Mycel schlägt je Datei einen Platz vor und legt sie erst nach deinem Klick ab."
     - name: "Rückgängig statt Rückfrage"
       text: "Umbenennen, Verschieben und Löschen geschehen sofort. Links in anderen Notizen ziehen mit, und ein Hinweis bietet „Rückgängig“ an."
-    - name: "Studium oder Arbeit"
-      text: "Im Profil „Arbeit“ werden aus Fächern Projekte, aus Vorlesungen Besprechungen und aus Klausuren Fristen. Vorlagen und Zuständige für Aufgaben kommen dazu."
-    - name: "Lernplan und Karteikarten"
-      text: "„Heute“ zeigt, was dein Lernplan vorsieht. Karteikarten aus deinen Notizen fragt Mycel in wachsenden Abständen ab."
+    - name: "Formatierungsleiste"
+      text: "Fett, Überschriften, Listen und Tabellen gibt es per Klick, auch ohne Markdown zu kennen. Welche Knöpfe wo stehen, legst du fest."
+    - name: "Farben"
+      text: "Hell oder dunkel, dazu sechs fertige Farbthemes. Eigene legst du ohne CSS an."
     - name: "Zitieren aus PDFs"
       text: "Markierter Text landet mit Seitenzahl in der Notiz daneben. Der Link darunter führt zur Stelle zurück."
     - name: "Abgleich über Git"
@@ -117,7 +145,7 @@ vergleich:
     - { name: "Preis", mycel: "Kostenlos", obsidian: "Kostenlos, Sync und Publish kosten extra" }
     - { name: "Quellcode", mycel: "Offen, MPL 2.0", obsidian: "Nicht offen" }
     - { name: "Community-Plugins", mycel: "84 der 100 meistgeladenen bestehen den Test ohne Internet", obsidian: "Alle, mit Verzeichnis zum Stöbern" }
-    - { name: "Vorlesungen, Klausuren, Projekte", mycel: "Eingebaut", obsidian: "Über Plugins" }
+    - { name: "Seiten für Fächer und Projekte", mycel: "Eingebaut", obsidian: "Über Plugins" }
     - { name: "Abgleich", mycel: "Über dein eigenes Git-Repository", obsidian: "Obsidian Sync oder Plugins" }
     - { name: "Handy", mycel: "Nein", obsidian: "iOS und Android" }
     - { name: "Reife", mycel: "Erste Version nach der Beta", obsidian: "Seit Jahren im Einsatz" }
@@ -134,6 +162,22 @@ technik:
       text: "Electron, Angular und TypeScript, CodeMirror 6 als Editor. Index und Suche laufen in eigenen Threads, damit das Schreiben flüssig bleibt."
     - name: "Tests"
       text: "Ein Testlauf startet die 100 meistgeladenen Plugins nacheinander, ein Lasttest misst einen Vault mit 10.000 Notizen. Dazu kommen Unit-Tests und Tests der laufenden App mit Playwright."
+
+roadmap:
+  titel: "Roadmap"
+  einleitung: "Woran ich arbeite und was danach kommt. Termine nenne ich bewusst keine, und die Reihenfolge kann sich ändern."
+  mehr:
+    - name: "Jetzt: der Weg zu Version 1.0"
+      text: "Die 20 wichtigsten Plugins von Hand prüfen und mehr davon durch den automatischen Test bringen. In Bases Zellen bearbeiten, dazu Karten- und Listenansicht. Alle Funktionen auch unter Windows und macOS prüfen."
+    - name: "Als Nächstes"
+      text: "Ein Verzeichnis zum Stöbern nach Plugins, Rechtschreibung auch in Tabellen, Canvas und Eigenschaften, Updates in der App unter macOS, mehr Tempo bei sehr großen Vaults und Anleitungen auf Englisch."
+    - name: "Später, noch offen"
+      text: "Notizen veröffentlichen, eine Kommandozeile und eine App fürs Handy."
+    - name: "Nicht geplant"
+      text: "Ein Konto, eine eigene Cloud oder Code aus Obsidian."
+  datei: "ROADMAP.de.md"
+  ganz: "Ganze Roadmap auf GitHub"
+  wunsch: "Etwas vorschlagen"
 
 grenzen:
   titel: "Gut zu wissen"

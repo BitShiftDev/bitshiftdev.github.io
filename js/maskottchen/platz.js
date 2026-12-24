@@ -17,7 +17,7 @@ export function hindernisse() {
       if (r.width) liste.push({ l: r.left, r: r.right, o: r.top + scrollY, u: r.bottom + scrollY });
     }
   }
-  for (const e of document.querySelectorAll("main img, main button, .weitere .karten a")) liste.push(kasten(e));
+  for (const e of document.querySelectorAll("main img, main video, main button, .weitere .karten a")) liste.push(kasten(e));
   return liste;
 }
 
