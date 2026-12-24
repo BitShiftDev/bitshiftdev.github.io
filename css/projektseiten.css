@@ -227,6 +227,35 @@ figure {
   margin-top: 20px;
 }
 
+.teil > video {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 28px;
+  border: 1px solid var(--linie);
+  border-radius: 10px;
+}
+
+/* Mycel: Studium und Arbeit nebeneinander */
+.profile {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px;
+  margin-top: 32px;
+}
+
+.profile figure {
+  margin-top: 14px;
+}
+
+.profile p {
+  margin-top: 16px;
+}
+
+.profile .punkte {
+  margin-top: 12px;
+}
+
 .punkte {
   max-width: 44em;
   margin-top: 20px;
@@ -399,6 +428,7 @@ figure {
 
 @media (max-width: 760px) {
   .gegenueber,
+  .profile,
   .reihe,
   .fehler,
   .weitere .karten {

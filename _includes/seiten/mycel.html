@@ -5,9 +5,33 @@
 
   {% include inhaltsliste.html liste=t.inhalt %}
 
+  <section class="teil" id="video">
+    <h2>{{ t.video.titel }}</h2>
+    <p class="einleitung">{{ t.video.einleitung }}</p>
+    <video controls playsinline preload="none" poster="{{ t.bilder }}video.webp" width="1920" height="1080" aria-label="{{ t.video.alt }}">
+      <source src="/videos/mycel-{{ sprache }}.mp4" type="video/mp4">
+      <a href="/videos/mycel-{{ sprache }}.mp4">{{ t.video.laden }}</a>
+    </video>
+  </section>
+
+  <section class="teil" id="profile">
+    <h2>{{ t.profile.titel }}</h2>
+    <p class="einleitung">{{ t.profile.einleitung }}</p>
+    <div class="profile">
+      {% for profil in t.profile.liste -%}
+      <section>
+        <h3>{{ profil.titel }}</h3>
+        <figure><a href="{{ t.bilder }}{{ profil.bild }}-ganz-hell.webp" title="{{ allgemein.ganzes_fenster }}"><picture><source media="(prefers-color-scheme: dark)" srcset="{{ t.bilder }}{{ profil.bild }}-dunkel.webp"><img src="{{ t.bilder }}{{ profil.bild }}-hell.webp" alt="{{ profil.alt }}" width="1150" height="736" loading="lazy"></picture></a></figure>
+        <p>{{ profil.text }}</p>
+        {% include punkte.html liste=profil.punkte %}
+      </section>
+      {% endfor -%}
+    </div>
+  </section>
+
   <section class="teil" id="funktionen">
     <h2>{{ t.funktionen.titel }}</h2>
-    {% include reihe.html text=t.funktionen.heute ordner=t.bilder bild="fach" gross="fach-ganz" modi=true breite="1120" hoehe="900" %}
+    {% include reihe.html text=t.funktionen.heute ordner=t.bilder bild="arbeit-heute" gross="arbeit-heute-ganz" modi=true breite="1540" hoehe="1150" %}
     {% include reihe.html text=t.funktionen.suche ordner=t.bilder bild="suche" gross="suche-ganz" modi=true breite="970" hoehe="870" %}
     {% include reihe.html text=t.funktionen.nebeneinander ordner=t.bilder bild="nebeneinander" gross="nebeneinander-ganz" modi=true breite="1300" hoehe="880" %}
     {% include reihe.html text=t.funktionen.karte ordner=t.bilder bild="karte" gross="karte-ganz" modi=true breite="1060" hoehe="810" %}
@@ -55,6 +79,16 @@
   <section class="teil" id="technik">
     <h2>{{ t.technik.titel }}</h2>
     {% include mehr.html liste=t.technik.mehr zwei=true %}
+  </section>
+
+  <section class="teil" id="roadmap">
+    <h2>{{ t.roadmap.titel }}</h2>
+    <p class="einleitung">{{ t.roadmap.einleitung }}</p>
+    {% include mehr.html liste=t.roadmap.mehr zwei=true %}
+    <div class="links">
+      <a href="{{ programm.quelle }}/blob/main/{{ t.roadmap.datei }}">{{ t.roadmap.ganz }}</a>
+      <a href="{{ programm.quelle }}/issues/new?template=feature.yml">{{ t.roadmap.wunsch }}</a>
+    </div>
   </section>
 
   <section class="teil" id="grenzen">

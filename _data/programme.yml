@@ -56,8 +56,8 @@
   datei: mycel
   name: Mycel
   satz:
-    de: Notizen-App, die deinen Obsidian-Vault öffnet
-    en: A notes app that opens your Obsidian vault
+    de: Die quelloffene Notizen-App, die deinen Obsidian-Vault öffnet
+    en: The open-source notes app that opens your Obsidian vault
   art:
     de: Für Windows, macOS und Linux, auf Deutsch und Englisch
     en: For Windows, macOS and Linux, in English and German

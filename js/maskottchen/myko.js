@@ -109,6 +109,9 @@ function plane() {
   kante(held.o, Math.max(held.l, held.r - 420), held.r, "R", "R", "winkt");
   vorsprung(kasten(leiste).u + 4, "ruhig");
 
+  ueberschrift(haupt.querySelector("#video > h2"), "freude");
+  ueberschrift(haupt.querySelector("#profile > h2"), "schaut");
+
   const posen = ["ruhig", "denkt", "ruhig", "schaut", "ruhig"];
   let seite = "R";
   haupt.querySelectorAll("#funktionen figure").forEach((figure, i) => {
@@ -132,6 +135,7 @@ function plane() {
   ueberschrift(haupt.querySelectorAll("#daten > h3")[1], "schaut");
   ueberschrift(haupt.querySelector("#installieren > h2"), "freude");
   vorsprung(kasten(haupt.querySelector("#installieren > .mehr")).o, "freude");
+  ueberschrift(haupt.querySelector("#roadmap > h2"), "schaut");
   ueberschrift(haupt.querySelector("#grenzen > h2"), "denkt");
   ueberschrift(haupt.querySelector("#grenzen > h3"), "ruhig");
   ueberschrift(haupt.querySelector(".weitere > h2"), "schaut");

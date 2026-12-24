@@ -1,7 +1,7 @@
 # Die Begriffe folgen der englischen Oberfläche von Mycel.
 bilder: "/bilder/screenshots/mycel/en/"
-beschreibung: "Mycel opens Obsidian vaults unchanged, keeps many plugins running and works locally on Windows, macOS and Linux."
-einleitung: "Mycel works with the Markdown files you already have and keeps many Obsidian plugins running. PDFs, events and tasks are part of it. The name comes from mycelium, the fungal network that connects everything below the ground."
+beschreibung: "The open-source notes app that opens your Obsidian vault. Local, no account, with built-in features for studies and work."
+einleitung: "Local, no account, with built-in features for studies and work. Mycel uses the Markdown files you already have and keeps many Obsidian plugins running. The name comes from mycelium, the fungal network that connects everything below the ground."
 fakten:
   - name: "Runs on"
     text: "Windows, macOS and Linux"
@@ -11,32 +11,60 @@ fakten:
     text: "MPL 2.0, open source"
 held: "Mycel with the “Today” view: the lecture of the day, open tasks, the next exam and recently edited files."
 inhalt:
+  - { ziel: "video", text: "Video" }
+  - { ziel: "profile", text: "Studies and work" }
   - { ziel: "funktionen", text: "Features" }
   - { ziel: "plugins", text: "Obsidian plugins" }
   - { ziel: "daten", text: "Data" }
   - { ziel: "installieren", text: "Install" }
   - { ziel: "vergleich", text: "Comparison" }
   - { ziel: "technik", text: "How it’s built" }
+  - { ziel: "roadmap", text: "Roadmap" }
   - { ziel: "grenzen", text: "Good to know" }
   - { ziel: "neues", text: "What’s new" }
+
+video:
+  titel: "Mycel on video"
+  einleitung: "From opening a vault for the first time to the map: 1:26 minutes, no sound, with short captions on screen."
+  alt: "Video: Mycel opens an existing vault and switches to the new interface. Then come “Today” and a course page for studies, a quote from a PDF, “Today” and meeting minutes at work, a table, the formatting toolbar, search and the map."
+  laden: "Download the video"
+
+profile:
+  titel: "For studies and work"
+  einleitung: "When you first start Mycel, you choose what you use it for. Its terms and views follow that choice. The profile applies per vault, and you can switch it at any time without changing your files."
+  liste:
+    - bild: "fach"
+      titel: "For your studies"
+      text: "Every course has a page: one row per lecture with slides, notes, summary and exercise, and above it the days left until the exam."
+      alt: "Page of the course Mycology: one row per session with slides, notes, summary and exercise."
+      punkte:
+        - "“Today” shows what your study plan has in store."
+        - "Mycel quizzes you on flashcards from your notes at increasingly longer intervals."
+    - bild: "arbeit-projekt"
+      titel: "At work"
+      text: "Every project has a page: one row per meeting with presentation, minutes, summary and task, and above it the days left until the deadline."
+      alt: "Page of the project “Website Linden Bakery”: one row per session with presentation, minutes and summary."
+      punkte:
+        - "Use @ to assign a task to the person responsible."
+        - "Templates for minutes, projects, decisions, guides and onboarding are included."
 
 funktionen:
   titel: "Features"
   heute:
     titel: "Today shows what’s coming up"
     absaetze:
-      - "The start view shows the next lecture, open tasks from all your notes, exams with the days left until then and what you edited recently."
-      - "If the files in a folder belong to sessions, the folder gets a page of its own. It lists every session in a row with slides, notes, summary and exercise, and you can see what is still missing."
-    alt: "Page of the subject Mycology: one row per session with slides, notes, summary and exercise."
+      - "The start view shows the next session, open tasks from all your notes, exams or deadlines with the days left until then and what you edited recently."
+      - "One click starts the lecture notes or the minutes for today’s session."
+    alt: "“Today” at work: the meeting of the day, open tasks by project with the people responsible, more events and two deadlines."
   suche:
     titel: "One search field for everything"
     absaetze:
       - "Ctrl+Shift+O finds files, folders, commands and the text in notes and PDFs. A match in a PDF opens the right page straight away."
     alt: "Search field with the input “mycelium”: matching files, and matches in notes with the passage highlighted."
   nebeneinander:
-    titel: "Notes and slides side by side"
+    titel: "Note and PDF side by side"
     absaetze:
-      - "Links open as a column alongside, including PDFs. Earlier files stay as narrow strips and come back with a click."
+      - "Links open as a column alongside, including PDFs: the slides next to your lecture notes, the presentation next to the minutes. Earlier files stay as narrow strips and come back with a click."
       - "Markdown appears formatted as you write, including formulas and diagrams. You edit tables right in the cells."
     alt: "On the left the notes for the fourth lecture, on the right the slides of the same lecture as a PDF."
   karte:
@@ -57,10 +85,10 @@ funktionen:
       text: "Drag new files onto “Inbox”. Mycel suggests a place for each file and only files it there once you click."
     - name: "Undo instead of asking"
       text: "Renaming, moving and deleting happen right away. Links in other notes follow, and a message offers “Undo”."
-    - name: "Studies or work"
-      text: "In the “Work” profile, courses become projects, lectures become meetings and exams become deadlines. Templates and people responsible for tasks are added."
-    - name: "Study plan and flashcards"
-      text: "“Today” shows what your study plan has in store. Mycel quizzes you on flashcards from your notes at increasingly longer intervals."
+    - name: "Formatting toolbar"
+      text: "Bold, headings, lists and tables are one click away, even if you do not know Markdown. You decide which buttons appear and where."
+    - name: "Colors"
+      text: "Light or dark, plus six ready-made color themes. You can create your own without CSS."
     - name: "Quoting from PDFs"
       text: "Selected text goes into the note next to it, with its page number. The link below leads back to the passage."
     - name: "Sync through Git"
@@ -118,7 +146,7 @@ vergleich:
     - { name: "Price", mycel: "Free", obsidian: "Free, Sync and Publish cost extra" }
     - { name: "Source code", mycel: "Open, MPL 2.0", obsidian: "Not open" }
     - { name: "Community plugins", mycel: "84 of the 100 most downloaded pass the test without internet", obsidian: "All of them, with a directory to browse" }
-    - { name: "Lectures, exams, projects", mycel: "Built in", obsidian: "Through plugins" }
+    - { name: "Pages for courses and projects", mycel: "Built in", obsidian: "Through plugins" }
     - { name: "Sync", mycel: "Through your own Git repository", obsidian: "Obsidian Sync or plugins" }
     - { name: "Phone", mycel: "No", obsidian: "iOS and Android" }
     - { name: "Maturity", mycel: "First version after the beta", obsidian: "In use for years" }
@@ -135,6 +163,22 @@ technik:
       text: "Electron, Angular and TypeScript, with CodeMirror 6 as the editor. Index and search run in threads of their own so that writing stays smooth."
     - name: "Tests"
       text: "A test run starts the 100 most downloaded plugins one after another, and a load test measures a vault with 10,000 notes. There are also unit tests and tests of the running app with Playwright."
+
+roadmap:
+  titel: "Roadmap"
+  einleitung: "What I am working on and what comes next. I deliberately give no dates, and the order may change."
+  mehr:
+    - name: "Now: the way to version 1.0"
+      text: "Checking the top 20 plugins by hand and getting more of them through the automated test. Editing cells in Bases, plus the card and list views. Checking all features on Windows and macOS too."
+    - name: "Next"
+      text: "A directory to browse for plugins, spell checking in tables, canvas and properties too, in-app updates on macOS, more speed with very large vaults and guides in English."
+    - name: "Later, still open"
+      text: "Publishing notes, a command line and a mobile app."
+    - name: "Not planned"
+      text: "An account, a cloud of its own or code from Obsidian."
+  datei: "ROADMAP.md"
+  ganz: "Full roadmap on GitHub"
+  wunsch: "Suggest something"
 
 grenzen:
   titel: "Good to know"
