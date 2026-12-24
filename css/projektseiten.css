@@ -297,6 +297,11 @@ figure {
   grid-column: 2;
 }
 
+/* sonst bricht „-Werror“ nach dem Bindestrich um */
+.fehler code {
+  white-space: nowrap;
+}
+
 .fehler + .einleitung {
   margin-top: 28px;
 }
