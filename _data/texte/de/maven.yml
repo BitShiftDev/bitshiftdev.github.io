@@ -19,6 +19,7 @@ gegenueber:
   behebung: "Behebung"
   loesung: "In settings.xml einen https-Mirror für das Repository eintragen."
 inhalt:
+  - { ziel: "video", text: "Video" }
   - { ziel: "diagnose", text: "Die Diagnose" }
   - { ziel: "gruen", text: "Vergleich" }
   - { ziel: "dependencies", text: "Dependencies" }
@@ -26,6 +27,13 @@ inhalt:
   - { ziel: "technik", text: "Technik" }
   - { ziel: "grenzen", text: "Gut zu wissen" }
   - { ziel: "neues", text: "Neuigkeiten" }
+
+video:
+  titel: "Maven Detective im Video"
+  einleitung: "Vom roten Build zum grünen im Terminal: 43 Sekunden, ohne Ton, mit kurzen Texten im Bild."
+  bild: "/bilder/screenshots/maven-detective/video.webp"
+  alt: "Video: Ein Maven-Build scheitert im Terminal mit NoSuchMethodError. Maven Detective nennt im Log die Ursache, die Belege und die Änderung seit dem letzten grünen Build. Ein Befehl setzt die passende Version von Jackson in die POMs, danach ist der Build grün. Zum Schluss steht dieselbe Diagnose in einem Screenshot des Plugins für IntelliJ IDEA."
+  laden: "Video herunterladen"
 
 diagnose:
   titel: "Die Diagnose"
