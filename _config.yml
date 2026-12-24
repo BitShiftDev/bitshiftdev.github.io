@@ -1,5 +1,6 @@
 # GitHub Pages baut die Website mit Jekyll, siehe README.md
 url: https://bitshiftdev.de
-lang: de
+lang: de # gilt für jede Seite ohne eigenes `lang`
+sprachen: [de, en] # je Sprache ein Ordner in _data/texte/
 exclude:
   - README.md

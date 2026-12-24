@@ -4,33 +4,49 @@ Quelltext meiner Website: HTML, CSS und ein paar JavaScript-Module. GitHub Pages
 
 Oben stehen alle vier Programme, darunter hat jedes einen Abschnitt mit eigener Farbe. Der Abschnitt enthält eine kleine Version zum Benutzen.
 
+Die Website gibt es auf Deutsch und unter `/en/` auf Englisch. Der Link in der Kopfzeile wechselt die Sprache, automatisch weitergeleitet wird niemand. Impressum und Datenschutz gibt es nur auf Deutsch.
+
 | Datei | Inhalt |
 | --- | --- |
-| `seiten/index.html` | Startseite |
-| `seiten/projekte/` | Eigene Seite je Projekt |
+| `seiten/index.html`, `seiten/projekte/` | Adressen der Startseite und der Projektseiten, der Inhalt kommt aus `_includes/seiten/` |
+| `seiten/en/` | Dasselbe für die englische Fassung |
 | `seiten/rechtliches/` | Impressum und Datenschutz |
 | `seiten/404.html` | Erscheint bei falschen Adressen |
 | `_layouts/` | Vorlagen: `grundgeruest.html` ist der Rahmen jeder Seite, `projekt.html` und `text.html` bauen darauf auf |
-| `_includes/` | Bausteine: Karte und Überschrift eines Programms, strukturierte Daten für Suchmaschinen |
-| `_data/programme.yml` | Name, Satz, Version, Neuigkeiten, Links, Farben und Figur der vier Programme, steht nur hier |
+| `_includes/seiten/` | Aufbau der Startseite und der Projektseiten, für beide Sprachen gemeinsam |
+| `_includes/` | Bausteine: Karte und Überschrift eines Programms, Text mit Bild, Listen, Daten für Suchmaschinen |
+| `_data/programme.yml` | Name, Satz, Version, Neuigkeiten, Links, Farben und Figur der vier Programme, steht nur hier, Texte auf Deutsch und Englisch nebeneinander |
+| `_data/texte/de/`, `_data/texte/en/` | Alle übrigen Texte, je Sprache dieselben Dateien und Schlüssel, siehe unten |
 | `.github/workflows/versionen.yml` | Vergleicht die Versionen täglich mit den Releases auf GitHub und legt bei einer neuen ein Issue an |
 | `_config.yml` | Einstellungen für Jekyll |
 | `css/basis.css` | Gilt überall: Schriften, Farben (hell und dunkel nach Systemeinstellung), Kopf, Karten, Fuß |
 | `css/demos.css`, `css/projektseiten.css`, `css/maskottchen.css` | Kleine Programme der Startseite, Projektseiten, Figuren |
 | `js/demos/` | Die kleinen Programme der Startseite, siehe unten |
 | `js/maskottchen/` | Die Figuren der Startseite und der Projektseiten, siehe unten |
+| `js/texte.js` | Gibt den Skripten die Texte in der Sprache der Seite |
 | `js/bilder.js` | Projektseiten: öffnet im dunklen Design das dunkle Bild |
-| `bilder/` | Logos der Programme, die Maskottchen (`…-laeuft.png`), Icons der Website und Vorschaubilder für geteilte Links (`vorschau.png`, je Programm `vorschau-<datei>.png`, 1200 × 630) |
-| `bilder/screenshots/<projekt>/` | Screenshots aus den Programmen: `<ansicht>[-ganz][-hell\|-dunkel].webp`, `-ganz` ist das ganze Fenster zum Ausschnitt |
+| `bilder/` | Logos der Programme, die Maskottchen (`…-laeuft.png`), Icons der Website und Vorschaubilder für geteilte Links (`vorschau.png`, je Programm `vorschau-<datei>.png`, 1200 × 630, in `bilder/en/` auf Englisch) |
+| `bilder/screenshots/<projekt>/` | Screenshots aus den Programmen: `<ansicht>[-ganz][-hell\|-dunkel].webp`, `-ganz` ist das ganze Fenster zum Ausschnitt, `mycel/en/` zeigt Mycel auf Englisch |
 | `favicon.ico`, `site.webmanifest` | Icon für ältere Browser und für den Startbildschirm |
-| `sitemap.xml`, `robots.txt` | Für Suchmaschinen, die Sitemap entsteht aus `_data/programme.yml` |
+| `sitemap.xml`, `robots.txt` | Für Suchmaschinen, die Sitemap entsteht aus `_data/programme.yml` und nennt beide Sprachen |
 | `schriften/` | Schibsted Grotesk und JetBrains Mono (SIL Open Font License) |
+
+`_data/texte/<sprache>/`:
+
+| Datei | Inhalt |
+| --- | --- |
+| `allgemein.yml` | Kopf, Fuß, wiederkehrende Knöpfe, Datumsformat, Knopf für die Maskottchen |
+| `start.yml` | Startseite |
+| `maven.yml`, `mycel.yml`, `daylane.yml`, `slidehtml.yml` | Projektseiten |
+| `demos.yml` | Was die kleinen Programme beim Benutzen sagen, auch ihre Notizen und Mails |
+
+Wer einen Text ändert, ändert ihn in beiden Sprachen. Die Texte dürfen HTML enthalten. `<mark class="fund">` steht um die Stellen, die Pom auf seiner Seite findet.
 
 `js/demos/`:
 
 | Datei | Inhalt |
 | --- | --- |
-| `maven-detective.js` | Diagnose-Karte, dazu `maven-diagnose.js` (Diagnose) und `maven-regeln.js` (Regelkatalog) |
+| `maven-detective.js` | Diagnose-Karte, dazu `maven-diagnose.js` (Diagnose) und `maven-regeln.js` (Regelkatalog mit Texten in beiden Sprachen) |
 | `mycel.js` | Dateibaum, Notizen, Suche und Umfeld mit kleiner Karte |
 | `daylane.js` | Zeitspur, „Angekommen“ und freie Lücken |
 | `slidehtml.js` | Editor und Wiedergabe |
@@ -45,9 +61,9 @@ Oben stehen alle vier Programme, darunter hat jedes einen Abschnitt mit eigener 
 | `startseite.js` | Startseite: die vier Maskottchen auf den Karten und Probierfeldern |
 | `figur.js`, `platz.js` | Bausteine dafür: eine Pixelfigur mit Posen und Gangarten, freie Stellen im Layout |
 
-Die Adresse einer Seite steht als `permalink` in ihrem Kopf, der Ordner spielt dafür keine Rolle. Alle Seiten liegen im Web auf der obersten Ebene, Pfade im HTML beginnen mit `/`.
+Die Adresse einer Seite steht als `permalink` in ihrem Kopf, der Ordner spielt dafür keine Rolle. Deutsche Seiten liegen im Web auf der obersten Ebene, englische unter `/en/` mit demselben Dateinamen. Pfade im HTML und in den Skripten beginnen mit `/`. Sprungmarken wie `#ueber-mich` heißen in beiden Sprachen gleich.
 
-Ein neues Programm braucht einen Eintrag in `_data/programme.yml`, eine Seite in `seiten/projekte/`, ein Logo und ein Vorschaubild in `bilder/`, eine Figur in `js/maskottchen/` und Farben in `css/basis.css`.
+Ein neues Programm braucht einen Eintrag in `_data/programme.yml`, je Sprache eine Datei in `_data/texte/`, den Aufbau in `_includes/seiten/`, eine Seite in `seiten/projekte/` und in `seiten/en/projekte/`, ein Logo in `bilder/`, ein Vorschaubild je Sprache, eine Figur in `js/maskottchen/` und Farben in `css/basis.css`.
 
 Lokal ansehen, mit Ruby:
 

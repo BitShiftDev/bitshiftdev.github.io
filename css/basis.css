@@ -283,8 +283,7 @@ button:not(:disabled) {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 0 32px;
+  gap: 0 24px;
   padding-top: 12px;
 }
 
@@ -292,6 +291,7 @@ button:not(:disabled) {
   display: flex;
   flex-wrap: wrap;
   gap: 0 24px;
+  margin-left: auto;
 }
 
 .kopf a:not(:hover) {
@@ -555,6 +555,17 @@ button:not(:disabled) {
 }
 
 @media (max-width: 760px) {
+  /* Die Sprache steht oben neben dem Namen, die Navigation bekommt eine eigene Zeile. */
+  .kopf .sprachwechsel {
+    margin-left: auto;
+  }
+
+  .kopf nav {
+    order: 1;
+    width: 100%;
+    margin-left: 0;
+  }
+
   .mehr,
   .mehr.zwei {
     grid-template-columns: minmax(0, 1fr);

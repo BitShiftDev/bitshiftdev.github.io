@@ -3,6 +3,9 @@
 # im Namen des Logos, `figur` ist das Skript in js/maskottchen/. `hell` und `dunkel` färben die
 # Browserleiste, passend zu --grund in css/basis.css.
 #
+# Texte stehen hier auf Deutsch (`de`) und Englisch (`en`) nebeneinander, damit eine neue Version nur
+# einen Eintrag braucht. Alle übrigen Texte liegen je Sprache in _data/texte/.
+#
 # `version` ist das neueste Release und steht nur hier. .github/workflows/versionen.yml vergleicht sie
 # täglich mit GitHub und legt ein Issue an, wenn sie veraltet ist. Ohne `laden` gibt es noch nichts
 # herunterzuladen, der Hauptknopf führt dann zur kleinen Version auf der Startseite. `neues` nennt die
@@ -11,13 +14,21 @@
 - id: maven
   datei: maven-detective
   name: Maven Detective
-  satz: Sagt dir, warum dein Maven-Build rot ist
-  art: Plugin für IntelliJ IDEA ab 2025.3, dazu fürs Terminal und die CI
+  satz:
+    de: Sagt dir, warum dein Maven-Build rot ist
+    en: Tells you why your Maven build is red
+  art:
+    de: Plugin für IntelliJ IDEA ab 2025.3, dazu fürs Terminal und die CI
+    en: Plugin for IntelliJ IDEA 2025.3 or newer, also for the terminal and CI
   figur: pom
-  system: IntelliJ, Terminal, CI
+  system:
+    de: IntelliJ, Terminal, CI
+    en: IntelliJ, terminal, CI
   version: "0.1.5"
   laden:
-    text: Plugin installieren
+    text:
+      de: Plugin installieren
+      en: Install the plugin
     ziel: https://plugins.jetbrains.com/plugin/36131
   quelle: https://github.com/BitShiftDev/maven-detective
   lizenz: https://spdx.org/licenses/Apache-2.0
@@ -26,26 +37,37 @@
   neues:
     - version: "0.1.5"
       datum: 2026-12-04
-      text: Erkennt gesperrte Dateien in target/, zeigt Dauer und Befehl jedes Laufs und schreibt die Diagnose in die Zusammenfassung von GitHub Actions.
+      de: Erkennt gesperrte Dateien in target/, zeigt Dauer und Befehl jedes Laufs und schreibt die Diagnose in die Zusammenfassung von GitHub Actions.
+      en: Recognizes locked files in target/, shows the duration and command of every run and writes the diagnosis to the GitHub Actions job summary.
     - version: "0.1.4"
       datum: 2026-12-01
-      text: Findet doppelte Klassen in sehr großen Projekten in 1,3 statt 10 Sekunden und kommt besser mit Projekten in WSL zurecht.
+      de: Findet doppelte Klassen in sehr großen Projekten in 1,3 statt 10 Sekunden und kommt besser mit Projekten in WSL zurecht.
+      en: Finds duplicate classes in very large projects in 1.3 instead of 10 seconds and copes better with projects in WSL.
     - version: "0.1.3"
       datum: 2026-11-30
-      text: Erkennt Compiler-Fehler auch, wenn javac Deutsch, Japanisch oder Chinesisch spricht.
+      de: Erkennt Compiler-Fehler auch, wenn javac Deutsch, Japanisch oder Chinesisch spricht.
+      en: Recognizes compiler errors even when javac speaks German, Japanese or Chinese.
   hell: "#fcf5dc"
   dunkel: "#211e14"
 
 - id: mycel
   datei: mycel
   name: Mycel
-  satz: Notizen-App, die deinen Obsidian-Vault öffnet
-  art: Für Windows, macOS und Linux, auf Deutsch und Englisch
+  satz:
+    de: Notizen-App, die deinen Obsidian-Vault öffnet
+    en: A notes app that opens your Obsidian vault
+  art:
+    de: Für Windows, macOS und Linux, auf Deutsch und Englisch
+    en: For Windows, macOS and Linux, in English and German
   figur: myko
-  system: Windows, macOS, Linux
+  system:
+    de: Windows, macOS, Linux
+    en: Windows, macOS, Linux
   version: "0.1.0"
   laden:
-    text: Mycel herunterladen
+    text:
+      de: Mycel herunterladen
+      en: Download Mycel
     ziel: https://github.com/BitShiftDev/mycel/releases/latest
   quelle: https://github.com/BitShiftDev/mycel
   lizenz: https://spdx.org/licenses/MPL-2.0
@@ -54,26 +76,37 @@
   neues:
     - version: "0.1.0"
       datum: 2026-12-24
-      text: Die erste Version nach der Beta, mit Abgleich über Git, dem Profil „Arbeit“, Karteikarten und englischer Oberfläche.
+      de: Die erste Version nach der Beta, mit Abgleich über Git, dem Profil „Arbeit“, Karteikarten und englischer Oberfläche.
+      en: The first version after the beta, with sync through Git, the “Work” profile, flashcards and an English interface.
     - version: "0.1.0-beta.2"
       datum: 2026-12-22
-      text: Neue Oberfläche mit „Heute“, „Eingang“ und Karte, dazu ein Kalender, Suche in PDFs und Updates in der App.
+      de: Neue Oberfläche mit „Heute“, „Eingang“ und Karte, dazu ein Kalender, Suche in PDFs und Updates in der App.
+      en: A new interface with “Today”, “Inbox” and a map, plus a calendar, search in PDFs and updates within the app.
     - version: "0.1.0-beta.1"
       datum: 2026-12-20
-      text: Die erste öffentliche Beta.
+      de: Die erste öffentliche Beta.
+      en: The first public beta.
   hell: "#e8f2eb"
   dunkel: "#15231c"
 
 - id: daylane
   datei: daylane
   name: Daylane
-  satz: Mails und Termine in einer gemeinsamen Spur
-  art: App für Linux, braucht ein Konto bei Microsoft 365
+  satz:
+    de: Mails und Termine in einer gemeinsamen Spur
+    en: Mail and appointments in one shared lane
+  art:
+    de: App für Linux, braucht ein Konto bei Microsoft 365
+    en: App for Linux, needs a Microsoft 365 account
   figur: dayli
-  system: Linux
+  system:
+    de: Linux
+    en: Linux
   version: "0.3.1"
   laden:
-    text: Für Linux herunterladen
+    text:
+      de: Für Linux herunterladen
+      en: Download for Linux
     ziel: https://github.com/BitShiftDev/daylane/releases/latest
   quelle: https://github.com/BitShiftDev/daylane
   lizenz: https://spdx.org/licenses/GPL-3.0-or-later
@@ -82,23 +115,32 @@
   neues:
     - version: "0.3.1"
       datum: 2026-12-24
-      text: Eigene Farben, getrennt für hell und dunkel, mit Warnung vor schlecht lesbarer Schrift.
+      de: Eigene Farben, getrennt für hell und dunkel, mit Warnung vor schlecht lesbarer Schrift.
+      en: Your own colors, separate for light and dark, with a warning about text that is hard to read.
     - version: "0.3.0"
       datum: 2026-12-23
-      text: Mehrere Konten und geteilte Postfächer in einem Posteingang, Abwesenheitsnotiz und „Rückgängig“ nach dem Senden.
+      de: Mehrere Konten und geteilte Postfächer in einem Posteingang, Abwesenheitsnotiz und „Rückgängig“ nach dem Senden.
+      en: Several accounts and shared mailboxes in one inbox, out-of-office replies and “Undo” after sending.
     - version: "0.2.0"
       datum: 2026-12-22
-      text: Die Zeitspur wird zur Startansicht, dazu kommen Mail-Regeln.
+      de: Die Zeitspur wird zur Startansicht, dazu kommen Mail-Regeln.
+      en: The time lane becomes the start view, and mail rules are added.
   hell: "#f3eef8"
   dunkel: "#211f2c"
 
 - id: slidehtml
   datei: slidehtml
   name: SlideHTML
-  satz: Präsentationen, die nur eine HTML-Datei sind
-  art: Desktop-App in Arbeit, wird öffentlich, sobald sie fertig ist
+  satz:
+    de: Präsentationen, die nur eine HTML-Datei sind
+    en: Presentations that are just one HTML file
+  art:
+    de: Desktop-App in Arbeit, wird öffentlich, sobald sie fertig ist
+    en: Desktop app in progress, goes public as soon as it is finished
   figur: flip
-  system: Noch in Arbeit
+  system:
+    de: Noch in Arbeit
+    en: Still in progress
   kategorie: BusinessApplication
   hell: "#e6eefb"
   dunkel: "#172136"

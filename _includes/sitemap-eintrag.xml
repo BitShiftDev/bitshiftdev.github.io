@@ -1,0 +1,7 @@
+<url>
+    <loc>{{ site.url }}{{ include.start }}{{ include.datei }}</loc>
+    {% for eine in site.sprachen -%}
+    <xhtml:link rel="alternate" hreflang="{{ eine }}" href="{{ site.url }}{{ site.data.texte[eine].allgemein.start }}{{ include.datei }}"/>
+    {% endfor -%}
+    <xhtml:link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ site.data.texte.en.allgemein.start }}{{ include.datei }}"/>
+  </url>

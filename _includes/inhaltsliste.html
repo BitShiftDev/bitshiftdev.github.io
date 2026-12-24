@@ -1,0 +1,5 @@
+<nav class="inhaltsliste" aria-label="{{ allgemein.auf_dieser_seite }}">
+    {% for abschnitt in include.liste -%}
+    <a href="#{{ abschnitt.ziel }}">{{ abschnitt.text }}</a>
+    {% endfor -%}
+  </nav>

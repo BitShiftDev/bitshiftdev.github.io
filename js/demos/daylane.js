@@ -1,42 +1,28 @@
 // Daylane im Kleinen: „Angekommen“ mit der Zeitspur, nachgebaut nach dem echten Programm
 // (src/app/features/lane). Mails und Termine stammen aus dessen Demo-Modus.
+import { demos, fuelle, sprache } from "../texte.js";
+
+const t = demos.daylane;
 const SCHRITT = 15;
 const HIMMEL = [
   "#a8a2d6", "#a7a3d8", "#a9a6da", "#b1abdc", "#c3b2dd", "#dcbbd6", "#f0c0c3", "#fac9b4",
   "#fbdcc0", "#f3e8d8", "#dcecf5", "#cde6f8", "#bfdff9", "#bfdff9", "#c9def8", "#d3dbf6",
   "#ddd2f2", "#e6c4e4", "#d0abdd", "#bfa3da", "#b3a0d8", "#aca0d7", "#a9a1d6", "#a8a2d6",
 ];
-// \u00ad ist eine weiche Trennstelle, damit lange Titel in schmale Blöcke passen.
-const STANDUP = { titel: "Stand-up", von: 555, bis: 570 };
+const STANDUP = { titel: t.termine.standup, von: 555, bis: 570 };
 const HEUTE = [
   STANDUP,
-  { titel: "Kunden\u00adtermin", von: 660, bis: 720 },
-  { titel: "Arzt\u00adtermin", von: 1050, bis: 1095 },
+  { titel: t.termine.kunde, von: 660, bis: 720 },
+  { titel: t.termine.arzt, von: 1050, bis: 1095 },
 ];
-const MORGEN = [STANDUP, { titel: "Abstimmung Projektplan", von: 840, bis: 900 }];
+const MORGEN = [STANDUP, { titel: t.termine.abstimmung, von: 840, bis: 900 }];
+// `von`, `betreff` und `text` kommen aus den Texten, `vor` sind Stunden
 const mails = [
-  {
-    von: "Ben Hoff", adresse: "ben.hoff@example.org", betreff: "Abstimmung Projektplan Q1", vor: 2,
-    text: "Dienstag passt mir auch, ich buche den Raum.", ungelesen: true, anzahl: 3, anhang: true,
-  },
-  {
-    von: "Jana Köhler", adresse: "jana.koehler@example.org", betreff: "Freigabe für den Nordlicht-Vertrag", vor: 3,
-    text: "Der Vertrag ist von der Rechtsabteilung zurück, zwei Stellen sind geändert. Schaust du vor dem Kundentermin kurz drüber?",
-    ungelesen: true,
-  },
-  {
-    von: "Carla Weiß", adresse: "carla.weiss@example.org", betreff: "Mittagessen morgen?", vor: 7,
-    text: "Wollen wir morgen zusammen essen gehen? Die Kantine hat Linsensuppe.",
-  },
-  {
-    von: "Buchhaltung", adresse: "buchhaltung@example.org", betreff: "Rechnung Dezember", vor: 5,
-    text: "Im Anhang die Rechnung für Dezember. Bitte bis zum 20. prüfen.",
-    ungelesen: true, anhang: true, automatisch: true,
-  },
-  {
-    von: "Ticketsystem", adresse: "noreply@example.org", betreff: "3 Tickets warten auf Rückmeldung", vor: 9,
-    text: "Dir sind drei offene Tickets zugewiesen, das älteste seit vier Tagen.", automatisch: true,
-  },
+  { ...t.mails.ben, adresse: "ben.hoff@example.org", vor: 2, ungelesen: true, anzahl: 3, anhang: true },
+  { ...t.mails.jana, adresse: "jana.koehler@example.org", vor: 3, ungelesen: true },
+  { ...t.mails.carla, adresse: "carla.weiss@example.org", vor: 7 },
+  { ...t.mails.buchhaltung, vor: 5, ungelesen: true, anhang: true, automatisch: true },
+  { ...t.mails.tickets, adresse: "noreply@example.org", vor: 9, automatisch: true },
 ].map((mail) => ({ ...mail, platz: null, erledigt: false, angekommen: new Date(Date.now() - mail.vor * 3600000) }));
 
 const SYMBOLE = {
@@ -57,13 +43,13 @@ let gezogen = null;
 // Datum und Uhrzeit
 
 const format = (optionen) => {
-  const f = new Intl.DateTimeFormat("de-DE", optionen);
+  const f = new Intl.DateTimeFormat(sprache, optionen);
   return (datum) => f.format(datum);
 };
 const langesDatum = format({ weekday: "long", day: "numeric", month: "long" });
 const kurzerTag = format({ weekday: "short" });
 const wochentag = format({ weekday: "long" });
-const vollesDatum = format({ dateStyle: "full", timeStyle: "short" });
+const vollesDatum = format({ dateStyle: "full", timeStyle: "short", hourCycle: "h23" });
 const zwei = (n) => String(n).padStart(2, "0");
 const uhr = (minute) => `${zwei(Math.floor(minute / 60))}:${zwei(minute % 60)}`;
 const minuteVon = (datum) => datum.getHours() * 60 + datum.getMinutes();
@@ -74,15 +60,16 @@ const tagPlus = (tage, minute = 0) => {
 const gleicherTag = (a, b) => a.toDateString() === b.toDateString();
 const aufrunden = (minute) => Math.ceil(minute / SCHRITT) * SCHRITT;
 const tagName = (datum) =>
-  gleicherTag(datum, tagPlus(0)) ? "Heute" : gleicherTag(datum, tagPlus(1)) ? "Morgen" : wochentag(datum);
+  gleicherTag(datum, tagPlus(0)) ? t.heute : gleicherTag(datum, tagPlus(1)) ? t.morgen : wochentag(datum);
 const dauer = (minuten) =>
-  [minuten >= 60 && `${Math.floor(minuten / 60)} Std.`, minuten % 60 && `${minuten % 60} Min.`]
+  [minuten >= 60 && `${Math.floor(minuten / 60)} ${t.stunden}`, minuten % 60 && `${minuten % 60} ${t.minuten}`]
     .filter(Boolean).join(" ");
 
 function platzText(datum) {
-  const name = tagName(datum);
-  const tag = name === "Heute" || name === "Morgen" ? name.toLowerCase() : `am ${name}`;
-  return `${tag} um ${uhr(minuteVon(datum))}`;
+  const wann = gleicherTag(datum, tagPlus(0)) ? t.wann_heute
+    : gleicherTag(datum, tagPlus(1)) ? t.wann_morgen
+      : fuelle(t.wann_sonst, { tag: wochentag(datum) });
+  return fuelle(t.am_tag, { wann, uhrzeit: uhr(minuteVon(datum)) });
 }
 
 // Freie Lücken wie in free-slots.ts: 8 bis 18 Uhr, höchstens drei heute, vier insgesamt
@@ -95,19 +82,19 @@ function luecken(mail) {
     if (tage && [0, 6].includes(tag.getDay())) continue;
     const termine = !tage ? HEUTE : werktage++ ? [STANDUP] : MORGEN;
     const belegt = [
-      ...termine.map((t) => ({ von: t.von, bis: t.bis, danach: `nach „${t.titel}“` })),
+      ...termine.map(({ von, bis, titel }) => ({ von, bis, danach: fuelle(t.nach_termin, { titel }) })),
       ...mails.filter((m) => m !== mail && m.platz && gleicherTag(m.platz, tag)).map((m) => ({
-        von: minuteVon(m.platz), bis: minuteVon(m.platz) + SCHRITT, danach: `nach der Mail von ${m.von}`,
+        von: minuteVon(m.platz), bis: minuteVon(m.platz) + SCHRITT, danach: fuelle(t.nach_mail, { von: m.von }),
       })),
       { von: 1080, bis: 1080 },
     ].sort((a, b) => a.von - b.von);
     let ab = tage ? 480 : Math.max(480, aufrunden(minuteVon(new Date())));
-    let anschluss = tage ? "vor dem ersten Termin" : "gleich jetzt";
+    let anschluss = tage ? t.vor_erstem : t.gleich_jetzt;
     let heute = 0;
     for (const b of belegt) {
       const ende = Math.min(b.von, 1080);
       if (ende - ab >= SCHRITT && gefunden.length < 4 && (tage || heute++ < 3)) {
-        gefunden.push({ start: tagPlus(tage, ab), zusatz: `${anschluss}, ${dauer(ende - ab)} frei` });
+        gefunden.push({ start: tagPlus(tage, ab), zusatz: fuelle(t.frei, { anschluss, dauer: dauer(ende - ab) }) });
       }
       if (aufrunden(b.bis) > ab) {
         ab = aufrunden(b.bis);
@@ -190,7 +177,7 @@ function spurZeichnen() {
       el(`span.stiel${faellig}`, { left: anteil(minute), "--reihe": reihe }),
       ziehbar(el(`button.zettel${faellig}`, {
         left: anteil(links), width: breite(120), "--reihe": reihe, onclick: () => oeffnen(mail),
-        "aria-label": `Mail von ${mail.von}: ${mail.betreff}, eingeplant für ${uhr(minute)} Uhr`,
+        "aria-label": fuelle(t.eingeplant, { ...mail, uhrzeit: uhr(minute) }),
       }, el("b", {}, `${uhr(minute)} ${mail.von}`), el("span", {}, mail.betreff)), mail),
     ];
   });
@@ -199,12 +186,12 @@ function spurZeichnen() {
     el("div.himmel", { "aria-hidden": "true" }, ...HIMMEL.slice(von, bis).map((farbe, i) =>
       el("span", { "--himmel": farbe }, el("b", {}, von + i)))),
     el("div.vorbei", { width: anteil(jetzt) }),
-    el("div.termine", {}, ...HEUTE.map((t) => {
-      const kurz = t.bis - t.von <= 30;
-      const amStrich = kurz && jetzt >= t.bis && jetzt < t.bis + 75;
+    el("div.termine", {}, ...HEUTE.map((termin) => {
+      const kurz = termin.bis - termin.von <= 30;
+      const amStrich = kurz && jetzt >= termin.bis && jetzt < termin.bis + 75;
       return el(`div.termin${kurz ? ".daneben" : ""}${amStrich ? ".am-strich" : ""}`,
-        { left: anteil(t.von), width: `calc(${breite(t.bis - t.von)} - 3px)` },
-        el("span.text", {}, el("b", { lang: "de" }, t.titel), el("small", {}, uhr(t.von))));
+        { left: anteil(termin.von), width: `calc(${breite(termin.bis - termin.von)} - 3px)` },
+        el("span.text", {}, el("b", {}, termin.titel), el("small", {}, uhr(termin.von))));
     })),
     el("div.zettelreihe", {}, ...zettel),
     el("div.jetzt", { left: anteil(jetzt) }, el("b", {}, uhr(jetzt))));
@@ -250,9 +237,9 @@ function zeile(mail) {
     !mail.automatisch && el("span.kreis", { "--farbton": farbton(mail.adresse), "aria-hidden": "true" }, kuerzel(mail.von)),
     el("button.oeffnen", { onclick: () => oeffnen(mail) },
       el("span.betreff", {},
-        mail.ungelesen && el("span.nur-vorgelesen", {}, "Ungelesen: "),
+        mail.ungelesen && el("span.nur-vorgelesen", {}, t.ungelesen),
         el("span", {}, mail.betreff),
-        mail.anzahl && el("span.anzahl", { title: `${mail.anzahl} Mails in dieser Konversation` }, mail.anzahl)),
+        mail.anzahl && el("span.anzahl", { title: fuelle(t.konversation, mail) }, mail.anzahl)),
       el("span.wer", {}, mail.von, mail.anhang && symbol("anhang")),
       !mail.automatisch && el("span.vorschau", {}, mail.text),
       el("time", {}, heute ? uhr(minuteVon(mail.angekommen)) : kurzerTag(mail.angekommen)))), mail);
@@ -264,20 +251,20 @@ function liste() {
     el("section", {}, el("h5", {}, `${name} `, el("span", {}, eintraege.length)), el("ul", {}, ...eintraege.map(zeile)), ...mehr);
   const automatisch = da.filter((m) => m.automatisch);
   return [
-    el("h4", { tabindex: -1 }, "Angekommen"),
+    el("h4", { tabindex: -1 }, t.angekommen),
     da.length > 0
       ? el("div.gruppen", {},
-        gruppe("Von Menschen", da.filter((m) => !m.automatisch)),
-        gruppe("Automatisch", automatisch, el("button.knopf", { onclick: () => erledigen(automatisch) },
-          automatisch.length > 1 ? `Alle ${automatisch.length} erledigt` : "Erledigt")))
-      : el("p.leer", {}, symbol("haken"), "Alles erledigt"),
+        gruppe(t.menschen, da.filter((m) => !m.automatisch)),
+        gruppe(t.automatisch, automatisch, el("button.knopf", { onclick: () => erledigen(automatisch) },
+          automatisch.length > 1 ? fuelle(t.alle_erledigt, { anzahl: automatisch.length }) : t.erledigt)))
+      : el("p.leer", {}, symbol("haken"), t.leer),
   ];
 }
 
 function leser(mail) {
   const plaetze = luecken(mail);
   return [
-    el("button.knopf.zurueck", { onclick: () => schliessen() }, symbol("zurueck"), "Zurück"),
+    el("button.knopf.zurueck", { onclick: () => schliessen() }, symbol("zurueck"), t.zurueck),
     el("div.blatt", {},
       el("div", {},
         el("h4", { tabindex: -1 }, mail.betreff),
@@ -286,15 +273,15 @@ function leser(mail) {
             el("p", {}, el("b", {}, mail.von), " ", el("span", {}, `<${mail.adresse}>`)),
             el("p", {}, vollesDatum(mail.angekommen))),
           el("p.inhalt", {}, mail.text))),
-      el("aside", { "aria-label": "Aktionen zur geöffneten Mail" },
-        el("h5", {}, mail.platz ? "Hat einen Platz" : "Wann kümmerst du dich darum?"),
-        mail.platz && el("p", {}, `Liegt ${platzText(mail.platz)}.`),
-        mail.platz && el("button.knopf", { onclick: () => zuruecklegen(mail) }, "Zurück zu „Angekommen“"),
-        mail.platz && el("p.verlegen", {}, "Verlegen auf"),
+      el("aside", { "aria-label": t.aktionen },
+        el("h5", {}, mail.platz ? t.hat_platz : t.wann),
+        mail.platz && el("p", {}, fuelle(t.liegt, { platz: platzText(mail.platz) })),
+        mail.platz && el("button.knopf", { onclick: () => zuruecklegen(mail) }, t.zuruecklegen),
+        mail.platz && el("p.verlegen", {}, t.verlegen),
         ...plaetze.map((l, i) => el("button.platz", { onclick: () => einplanen(mail, l.start) },
-          el("span", {}, el("b", {}, `${tagName(l.start)}, ${uhr(minuteVon(l.start))}`), el("small", {}, l.zusatz)),
+          el("span", {}, el("b", {}, fuelle(t.tag_uhrzeit, { tag: tagName(l.start), uhrzeit: uhr(minuteVon(l.start)) })), el("small", {}, l.zusatz)),
           el("kbd", { "aria-hidden": "true" }, i + 1))),
-        el("button.haupt", { onclick: () => erledigen([mail]) }, symbol("haken"), "Erledigt"))),
+        el("button.haupt", { onclick: () => erledigen([mail]) }, symbol("haken"), t.erledigt))),
   ];
 }
 
@@ -334,20 +321,20 @@ function aendern(betroffen, neu, text) {
 }
 
 function einplanen(mail, platz) {
-  aendern([mail], { platz }, `„${mail.betreff}“ liegt ${platzText(platz)}`);
+  aendern([mail], { platz }, fuelle(t.meldung_platz, { betreff: mail.betreff, platz: platzText(platz) }));
   if (gleicherTag(platz, new Date())) spurRuecken(minuteVon(platz));
   $("datum").scrollIntoView({ block: "nearest" });
 }
 
-const zuruecklegen = (mail) => aendern([mail], { platz: null }, `„${mail.betreff}“ liegt wieder bei „Angekommen“`);
+const zuruecklegen = (mail) => aendern([mail], { platz: null }, fuelle(t.meldung_zurueck, mail));
 const erledigen = (liste) => aendern([...liste], { erledigt: true, platz: null },
-  liste.length > 1 ? `${liste.length} Mails erledigt` : `„${liste[0].betreff}“ erledigt`);
+  liste.length > 1 ? fuelle(t.meldung_alle, { anzahl: liste.length }) : fuelle(t.meldung_erledigt, liste[0]));
 
 function melden(text, zurueck) {
   meldung.replaceChildren(...(text ? [el("div", {},
     el("p", {}, text),
-    el("button", { onclick: zurueck }, symbol("rueckgaengig"), "Rückgängig"),
-    el("button", { onclick: () => melden(null), "aria-label": "Meldung schließen" }, symbol("schliessen")))] : []));
+    el("button", { onclick: zurueck }, symbol("rueckgaengig"), t.rueckgaengig),
+    el("button", { onclick: () => melden(null), "aria-label": t.schliessen }, symbol("schliessen")))] : []));
 }
 
 $("daylane-fenster").addEventListener("keydown", (e) => {

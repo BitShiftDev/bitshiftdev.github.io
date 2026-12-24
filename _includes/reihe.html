@@ -1,0 +1,16 @@
+{%- comment -%}
+  Text und Bild nebeneinander. `text` hat `titel`, `absaetze` und `alt`. `bild` ist der Pfad ohne Endung,
+  mit `modi` gibt es dazu -hell und -dunkel. `gross` ist das Bild hinter dem Link, siehe js/bilder.js.
+{%- endcomment -%}
+{%- if include.modi -%}{%- assign hell = "-hell" -%}{%- else -%}{%- assign hell = "" -%}{%- endif -%}
+<div class="reihe">
+      <div>
+        <h3>{{ include.text.titel }}</h3>
+        {% for absatz in include.text.absaetze -%}
+        <p>{{ absatz }}</p>
+        {% endfor -%}
+      </div>
+      <figure>{% if include.gross %}<a href="{{ include.ordner }}{{ include.gross }}{{ hell }}.webp" title="{{ allgemein.ganzes_fenster }}">{% endif %}<picture>
+        {%- if include.modi %}<source media="(prefers-color-scheme: dark)" srcset="{{ include.ordner }}{{ include.bild }}-dunkel.webp">{% endif -%}
+        <img src="{{ include.ordner }}{{ include.bild }}{{ hell }}.webp" alt="{{ include.text.alt }}" width="{{ include.breite }}" height="{{ include.hoehe }}" loading="lazy"></picture>{% if include.gross %}</a>{% endif %}</figure>
+    </div>

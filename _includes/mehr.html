@@ -1,0 +1,6 @@
+{%- comment -%} Kurze Punkte mit Überschrift, drei Spalten oder mit `zwei` nur zwei {%- endcomment -%}
+<dl class="mehr{% if include.zwei %} zwei{% endif %}">
+      {% for eintrag in include.liste -%}
+      <div><dt>{{ eintrag.name }}</dt><dd>{{ eintrag.text }}</dd></div>
+      {% endfor -%}
+    </dl>

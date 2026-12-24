@@ -1,0 +1,157 @@
+# <mark class="fund"> zeigt, was Pom auf der Seite findet. Es braucht dieselben Stellen in derselben
+# Reihenfolge wie im Deutschen. Die Begriffe folgen dem Plugin auf Englisch.
+beschreibung: "Maven Detective explains failed Maven builds in IntelliJ IDEA, in the terminal and in CI: cause, evidence and fix."
+einleitung: "BUILD FAILURE is often followed by hundreds of lines of log. Maven Detective names the cause in one sentence, shows the evidence for it and offers a one-click fix for many errors."
+fakten:
+  - name: "Runs in"
+    text: "IntelliJ IDEA 2025.3 or newer, terminal and CI"
+  - name: "Maven"
+    text: "3.8 or newer"
+  - name: "Languages"
+    text: "English and German"
+  - name: "License"
+    text: "Apache 2.0, open source"
+gegenueber:
+  maven: "What Maven says"
+  log: "Excerpt from a Maven log"
+  detective: "What Maven Detective says"
+  fehler: "#3 HTTP repository blocked <span>certain</span>"
+  ursache: "The repository “acme-nexus” (http://nexus.acme.example/releases) uses http://; Maven has blocked unencrypted repositories since 3.8.1."
+  behebung: "Fix"
+  loesung: "Add an https mirror for the repository to settings.xml."
+inhalt:
+  - { ziel: "diagnose", text: "The diagnosis" }
+  - { ziel: "gruen", text: "Comparison" }
+  - { ziel: "dependencies", text: "Dependencies" }
+  - { ziel: "einrichten", text: "Setup" }
+  - { ziel: "technik", text: "How it’s built" }
+  - { ziel: "grenzen", text: "Good to know" }
+  - { ziel: "neues", text: "What’s new" }
+
+diagnose:
+  titel: "The diagnosis"
+  einleitung: "Maven Detective reads the log, looks for known patterns and then verifies the suspicion against your files: local repository, settings.xml, JDK and POMs. It only says “certain” if the pattern is unambiguous or a check has confirmed the cause."
+  ide: "This is what it looks like in IntelliJ IDEA"
+  ide_alt: "Diagnosis card in IntelliJ IDEA: runtime conflict in tests, certain. It names the JAR that was loaded, the version that lost and the next steps."
+  terminal: "This is what it looks like in the terminal, slightly shortened"
+  terminal_name: "Diagnosis in the terminal"
+  terminal_ausgabe: |-
+    +-- Maven Detective · Build Doctor -----------------------------
+    | #5 <mark class="fund">JDK does not fit</mark> · certain
+    | <mark class="fund">Cause: The project requires Java 17, but Maven runs with JDK 11.</mark>
+    |   - JDK of the Maven run: 11
+    |   - Java version in the project:
+    |     &lt;maven.compiler.release&gt;17&lt;/maven.compiler.release&gt; -&gt; pom.xml:7
+    | Fix: Switch the runner JDK to Java 17
+    +---------------------------------------------------------------
+  arten: "It recognizes these 15 kinds of errors"
+  fehler:
+    - name: "Artifact cannot be resolved"
+      text: "Failed downloads in the cache, offline mode, unknown hosts, modules that were not built."
+    - name: "Access denied"
+      text: "Is the matching <code>&lt;server&gt;</code> entry missing, or the settings.xml?"
+    - name: "HTTP repository blocked"
+      text: "Mirrors and repositories with <code>http://</code>, which Maven has blocked since 3.8.1."
+    - name: "Corrupt JAR in the local repo"
+      text: "Opens the JAR and checks whether it is intact."
+    - name: "JDK does not fit"
+      text: "The required Java version against the JDK Maven actually runs on."
+    - name: "Plugin missing or without version"
+      text: "Unknown prefixes, missing versions and entries."
+    - name: "Invalid POM"
+      text: "XML errors with line numbers, location of the parent, <code>relativePath</code>."
+    - name: "Reactor problem"
+      text: "Missing child modules and cycles between modules."
+    - name: "Compiler error caused by a dependency"
+      text: "Which JAR contains the package, wrong scope, <code>javax</code> instead of <code>jakarta</code>."
+    - name: "Runtime conflict"
+      text: "Which JAR the JVM loads and whether it has the method."
+    - name: "Enforcer rule violated"
+      text: "Which rule failed and why."
+    - name: "Memory"
+      text: "Is it Maven itself that runs out, or the JVM of the tests?"
+    - name: "Tests failed"
+      text: "Tells genuine test failures apart from problems in the build."
+    - name: "EAR/WAR/EJB packaging"
+      text: "Modules missing from the EAR, WAR without <code>&lt;type&gt;war&lt;/type&gt;</code>, missing descriptors."
+    - name: "File locked"
+      text: "A file in <code>target/</code> that another program or another user is holding on to."
+  katalog: "The catalog is a YAML file. You can add your own rules without writing Java, as long as they use existing checks."
+
+gruen:
+  titel: "Since the last green build"
+  einleitung: "Every green build becomes the reference. When a later one fails, you see what has changed since: JDK, Maven, profiles, parent, plugins and dependencies."
+  beispiel_name: "Example of the comparison"
+  beispiel: |-
+    Since the last green build (2026-11-12 07:45):
+      - <mark class="fund">JDK 21.0.4 → 17.0.12</mark>
+      - Parent spring-boot-starter-parent 3.4.1 → 3.5.0 (2 modules)
+      - Dependency jackson-databind 2.18.2 → 2.19.0 (2 modules)
+  ablage: "The snapshots are stored in your home folder under <code>~/.maven-detective/</code>, never in the project."
+
+dependencies:
+  titel: "See through your dependencies"
+  einleitung: "You see every change to a pom.xml as a diff first, and you can undo it in a single step."
+  warum:
+    titel: "Why exactly this version?"
+    absaetze:
+      - 'Alt+Enter on a dependency shows the full decision chain. Every step leads to the <mark class="fund">line in the POM</mark> that caused it.'
+      - "If you set a property that has no effect at all, Maven Detective tells you that too."
+    alt: "Why jackson-databind 2.18.2? The version comes from an imported BOM, and every step names its line in the POM."
+  konflikte:
+    titel: "Conflicts between modules"
+    absaetze:
+      - 'A table shows for every artifact <mark class="fund">which module uses which version</mark>. One click pins the version in the common parent.'
+    alt: "Conflict matrix: artifacts in the rows, modules in the columns, deviating versions in color, below them the button for pinning in the parent."
+  upgrade:
+    titel: "Play through an upgrade first"
+    absaetze:
+      - 'The simulator shows in advance what goes up, goes down, appears or disappears in every module. The POMs stay unchanged <mark class="fund">until you apply the change</mark>.'
+    alt: "Simulation: Guava goes up from 32.1.3 to 33.3.1 in the module billing, and four more artifacts go up with it."
+  preflight:
+    titel: "Check before you wait"
+    absaetze:
+      - 'Preflight is a traffic light <mark class="fund">before the build</mark>. It checks settings.xml, JDK, Maven, project and local repository and, if you want, the remote repositories too.'
+    alt: "Preflight shows red because a repository uses http:// and offers to switch the URL to https."
+  mehr:
+    - name: "Duplicate classes"
+      text: "Finds classes that sit in more than one JAR, shows which one wins and inserts the right exclusion."
+    - name: "Usage"
+      text: "Shows dependencies nobody uses, and those you use but have not declared."
+    - name: "Exclusions"
+      text: "Grays out exclusions that no longer exclude anything after an upgrade."
+
+einrichten:
+  titel: "Setup"
+  ide_titel: "In IntelliJ IDEA"
+  ide: 'Search for “Maven Detective” under Settings, Plugins, Marketplace, or open its <a href="https://plugins.jetbrains.com/plugin/36131">page on the Marketplace</a>.'
+  lauf_titel: "In every Maven run and in CI"
+  lauf: "This extension in <code>.mvn/extensions.xml</code> puts the diagnosis into the log for the whole team. In GitHub Actions it also appears in the job summary. It never changes the outcome of the build."
+  lauf_name: "Entry for .mvn/extensions.xml"
+  log_titel: "For a single log"
+  log: 'The command line tool is among the <a href="https://github.com/BitShiftDev/maven-detective/releases/latest">downloads on GitHub</a> and needs Java 8 or newer.'
+  log_name: "Call in the terminal"
+
+technik:
+  titel: "How it’s built"
+  mehr:
+    - name: "The problem"
+      text: "Maven reports which step failed. The reason is often buried in a long line or not in the log at all, for example when a JAR was only half downloaded."
+    - name: "The most important decision"
+      text: "One core for everything. It needs no dependencies at all and runs on Java 8 or newer. That is why the same code is in the plugin, in the extension for terminal and CI and in the command line tool."
+    - name: "Technology"
+      text: "Java and Gradle, plus the IntelliJ Platform. The core reads logs, evaluates the rules and checks files. It changes nothing while doing so."
+    - name: "Tests"
+      text: "Every rule needs at least three test logs. On top of that, sample projects trigger the errors with real Maven, in CI from 3.8 up to the release candidates of Maven 4."
+
+grenzen:
+  titel: "Good to know"
+  mehr:
+    - name: "A good fit if …"
+      text: "you work with Maven and want to get from a red build to its cause faster, on your own in the IDE or as a team through CI."
+    - name: "Not a good fit if …"
+      text: "you use Gradle or an IDE without IntelliJ plugins. For Maven, you still have the terminal then."
+  punkte:
+    - 'The checks read <mark class="fund">only local files</mark>. Maven Detective only goes online when you explicitly ask it to.'
+    - "Maven 4 is tested with its release candidates, but not officially supported yet."
+    - 'Not every error is in the catalog. The best way to report a wrong or missing diagnosis is <a href="https://github.com/BitShiftDev/maven-detective/issues/new?template=misdiagnosis.yml">an issue</a> with an anonymized log.'

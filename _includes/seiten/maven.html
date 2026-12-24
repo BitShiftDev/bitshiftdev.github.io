@@ -1,0 +1,88 @@
+{%- include sprache.html -%}
+{%- assign t = texte.maven -%}
+{%- assign programm = site.data.programme | where: "id", "maven" | first -%}
+{%- assign ordner = "/bilder/screenshots/maven-detective/" %}
+  <div class="held">
+    <div class="gegenueber">
+      <section>
+        <h2>{{ t.gegenueber.maven }}</h2>
+        <pre tabindex="0" role="region" aria-label="{{ t.gegenueber.log }}"><code>[INFO] Scanning for projects...
+[INFO] Building orders 2.3.0
+[INFO] BUILD FAILURE
+[ERROR] Failed to execute goal on project orders: Could not resolve dependencies for project com.acme:orders:jar:2.3.0: Failed to collect dependencies at com.acme:pricing:jar:1.8.0: Failed to read artifact descriptor for com.acme:pricing:jar:1.8.0: Could not transfer artifact com.acme:pricing:pom:1.8.0 from/to <b>maven-default-http-blocker</b> (http://0.0.0.0/): <b>Blocked mirror for repositories: [acme-nexus (http://nexus.acme.example/releases</b>, default, releases+snapshots)] -&gt; [Help 1]</code></pre>
+      </section>
+      <section>
+        <h2>{{ t.gegenueber.detective }}</h2>
+        <div class="diagnose">
+          <h3>{{ t.gegenueber.fehler }}</h3>
+          <p>{{ t.gegenueber.ursache }}</p>
+          <h4>{{ t.gegenueber.behebung }}</h4>
+          <p>{{ t.gegenueber.loesung }}</p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  {% include inhaltsliste.html liste=t.inhalt %}
+
+  <section class="teil" id="diagnose">
+    <h2>{{ t.diagnose.titel }}</h2>
+    <p class="einleitung">{{ t.diagnose.einleitung }}</p>
+    <h3>{{ t.diagnose.ide }}</h3>
+    <figure class="bild"><picture><source media="(max-width: 760px)" srcset="{{ ordner }}karte.webp" width="800" height="296"><img src="{{ ordner }}karte-ganz.webp" alt="{{ t.diagnose.ide_alt }}" width="1516" height="296"></picture></figure>
+    <h3>{{ t.diagnose.terminal }}</h3>
+    <pre class="code" tabindex="0" role="region" aria-label="{{ t.diagnose.terminal_name }}"><code>{{ t.diagnose.terminal_ausgabe }}</code></pre>
+    <h3>{{ t.diagnose.arten }}</h3>
+    <ol class="fehler">
+      {% for fehler in t.diagnose.fehler -%}
+      <li><strong>{{ fehler.name }}</strong> <span>{{ fehler.text }}</span></li>
+      {% endfor -%}
+    </ol>
+    <p class="einleitung">{{ t.diagnose.katalog }}</p>
+  </section>
+
+  <section class="teil" id="gruen">
+    <h2>{{ t.gruen.titel }}</h2>
+    <p class="einleitung">{{ t.gruen.einleitung }}</p>
+    <pre class="code" tabindex="0" role="region" aria-label="{{ t.gruen.beispiel_name }}"><code>{{ t.gruen.beispiel }}</code></pre>
+    <p class="einleitung">{{ t.gruen.ablage }}</p>
+  </section>
+
+  <section class="teil" id="dependencies">
+    <h2>{{ t.dependencies.titel }}</h2>
+    <p class="einleitung">{{ t.dependencies.einleitung }}</p>
+    {% include reihe.html text=t.dependencies.warum ordner=ordner bild="warum" gross="warum-ganz" breite="977" hoehe="245" %}
+    {% include reihe.html text=t.dependencies.konflikte ordner=ordner bild="konflikte" gross="konflikte-ganz" breite="1142" hoehe="466" %}
+    {% include reihe.html text=t.dependencies.upgrade ordner=ordner bild="upgrade" gross="upgrade-ganz" breite="740" hoehe="166" %}
+    {% include reihe.html text=t.dependencies.preflight ordner=ordner bild="preflight" gross="preflight-ganz" breite="1070" hoehe="385" %}
+    {% include mehr.html liste=t.dependencies.mehr %}
+  </section>
+
+  <section class="teil" id="einrichten">
+    <h2>{{ t.einrichten.titel }}</h2>
+    <h3>{{ t.einrichten.ide_titel }}</h3>
+    <p class="einleitung">{{ t.einrichten.ide }}</p>
+    <h3>{{ t.einrichten.lauf_titel }}</h3>
+    <p class="einleitung">{{ t.einrichten.lauf }}</p>
+    <pre class="code" tabindex="0" role="region" aria-label="{{ t.einrichten.lauf_name }}"><code>&lt;extensions&gt;
+  &lt;extension&gt;
+    &lt;groupId&gt;io.github.bitshiftdev.mavendetective&lt;/groupId&gt;
+    &lt;artifactId&gt;<mark class="fund">maven-detective-extension</mark>&lt;/artifactId&gt;
+    &lt;version&gt;{{ programm.version }}&lt;/version&gt;
+  &lt;/extension&gt;
+&lt;/extensions&gt;</code></pre>
+    <h3>{{ t.einrichten.log_titel }}</h3>
+    <p class="einleitung">{{ t.einrichten.log }}</p>
+    <pre class="code" tabindex="0" role="region" aria-label="{{ t.einrichten.log_name }}"><code>java -jar maven-detective-cli-{{ programm.version }}.jar diagnose build.log --project .</code></pre>
+  </section>
+
+  <section class="teil" id="technik">
+    <h2>{{ t.technik.titel }}</h2>
+    {% include mehr.html liste=t.technik.mehr zwei=true %}
+  </section>
+
+  <section class="teil" id="grenzen">
+    <h2>{{ t.grenzen.titel }}</h2>
+    {% include mehr.html liste=t.grenzen.mehr zwei=true %}
+    {% include punkte.html liste=t.grenzen.punkte %}
+  </section>

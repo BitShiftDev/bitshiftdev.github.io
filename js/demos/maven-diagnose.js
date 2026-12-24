@@ -1,6 +1,9 @@
 // Build Doctor aus Maven Detective in klein: ordnet ein Maven-Log einer Regel zu.
 // Die Prüfungen an echten Dateien (settings.xml, JDK, lokales Repository) kann nur das Plugin.
+import { demos, fuelle, sprache } from "../texte.js";
 import { REGELN } from "./maven-regeln.js";
+
+const t = demos.maven;
 
 const ANSI = /\u001b\[[0-9;]*[A-Za-z]/g;
 const STUFE = /^(.{0,100}?)\[(TRACE|DEBUG|INFO|WARNING|WARN|ERROR|FATAL)\]\s?(.*)$/;
@@ -18,6 +21,9 @@ const regeln = REGELN.map((r) => ({
   extract: (r.extract ?? []).map((p) => new RegExp(p)),
   unless: (r.unless ?? []).map((p) => new RegExp(p)),
 }));
+
+/** Text einer Regel oder eines Musters. Deutsch hat kein Kürzel am Namen. */
+const text = (eintrag, feld) => eintrag[`${feld}_${sprache}`] ?? eintrag[feld];
 
 /** Fehlerzeilen aus dem Log: { text, test, schwach }. */
 function lesen(log) {
@@ -119,14 +125,15 @@ function anwenden(regel, fehler, java) {
   if (werte.runtimeClassVersion) werte.runner ??= String(werte.runtimeClassVersion - 44);
   if (java) werte.runner ??= hauptversion(java);
 
-  let fix = muster.fix ?? regel.fix;
+  let fix = text(muster, "fix") ?? text(regel, "fix");
   // im Plugin liefert diesen Vorschlag die JDK-Prüfung
-  if (!fix && regel.id === "jdk-mismatch" && werte.required) fix = "Maven mit JDK {required} starten (JAVA_HOME oder Runner-JDK)";
+  if (!fix && regel.id === "jdk-mismatch" && werte.required) fix = t.jdk_loesung;
+  const kategorie = text(regel, "category");
   return {
     id: regel.id,
-    kategorie: `#${regel.number} ${regel.category}`,
+    kategorie: `#${regel.number} ${kategorie}`,
     sicher: (muster.confidence ?? regel.confidence) === "certain",
-    ursache: einsetzen(muster.cause ?? regel.cause ?? `${regel.category}.`, werte),
+    ursache: einsetzen(text(muster, "cause") ?? text(regel, "cause") ?? `${kategorie}.`, werte),
     loesung: fix ? einsetzen(fix, werte) : null,
     belege: [...belege].slice(0, MAX_BELEGE),
     java,
@@ -146,10 +153,10 @@ export function diagnose(log) {
   }
   return {
     id: null,
-    kategorie: "Unbekannter Fehler",
+    kategorie: t.unbekannt.titel,
     sicher: false,
-    ursache: `Kein Eintrag im Fehlerkatalog passt. Erste Fehlermeldung: ${fehler[0].text}`,
-    loesung: "Als Testfall melden („Falsch erkannt“), damit der Katalog wächst",
+    ursache: fuelle(t.unbekannt.ursache, { meldung: fehler[0].text }),
+    loesung: t.unbekannt.loesung,
     belege: fehler.slice(0, MAX_BELEGE).map((f) => f.text),
     java,
   };

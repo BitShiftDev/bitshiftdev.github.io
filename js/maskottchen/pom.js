@@ -7,41 +7,27 @@ const SVG = "http://www.w3.org/2000/svg";
 const PFOTE = "M5 4.4C6.5 4.4 7.7 6 7.7 7.2C7.7 8.6 6.2 8.2 5 8.2S2.3 8.6 2.3 7.2C2.3 6 3.5 4.4 5 4.4ZM2.1 3.1a.95 1.1 0 1 1 0 2a.95 1.1 0 1 1 0-2ZM3.9 1.2a.95 1.1 0 1 1 0 2a.95 1.1 0 1 1 0-2ZM6.1 1.2a.95 1.1 0 1 1 0 2a.95 1.1 0 1 1 0-2ZM7.9 3.1a.95 1.1 0 1 1 0 2a.95 1.1 0 1 1 0-2Z";
 const SCHRITT = 22;
 
+// `fund` ist die wievielte Fundstelle im Abschnitt er markiert, ab 0 gezählt.
 const ORTE = [
   { an: ".diagnose", breit: true },
-  { an: "#diagnose > pre", fund: "Ursache: Das Projekt verlangt Java 17, Maven läuft aber mit JDK 11." },
-  { an: "#diagnose > h3:nth-of-type(3)", fund: "JDK passt nicht" },
-  { an: "#gruen > pre", fund: "JDK 21.0.4 → 17.0.12" },
+  { an: "#diagnose > pre", fund: 1 },
+  { an: "#diagnose > h3:nth-of-type(3)", fund: 0 },
+  { an: "#gruen > pre", fund: 0 },
   { an: "#dependencies > h2" },
-  { an: "#dependencies .reihe:nth-of-type(1) figure", breit: true, fund: "Zeile in der POM" },
-  { an: "#dependencies .reihe:nth-of-type(2) figure", breit: true, fund: "welches Modul welche Version nutzt" },
-  { an: "#dependencies .reihe:nth-of-type(3) figure", breit: true, fund: "bis du die Änderung übernimmst" },
-  { an: "#dependencies .reihe:nth-of-type(4) figure", breit: true, fund: "vor dem Build" },
+  { an: "#dependencies .reihe:nth-of-type(1) figure", breit: true, fund: 0 },
+  { an: "#dependencies .reihe:nth-of-type(2) figure", breit: true, fund: 0 },
+  { an: "#dependencies .reihe:nth-of-type(3) figure", breit: true, fund: 0 },
+  { an: "#dependencies .reihe:nth-of-type(4) figure", breit: true, fund: 0 },
   { an: "#einrichten > h2" },
-  { an: "#einrichten > pre", fund: "maven-detective-extension" },
-  { an: "#grenzen > h2", fund: "nur lokale Dateien" },
+  { an: "#einrichten > pre", fund: 0 },
+  { an: "#grenzen > h2", fund: 0 },
   { an: ".weitere > h2" },
   { an: ".fuss", ruhe: "schlaeft" },
 ];
 
-// Legt um die Fundstelle ein <mark>, das erst beim Fund Farbe bekommt.
-function fundstelle({ an, fund }) {
-  if (!fund) return null;
-  const abschnitt = document.querySelector(an).closest(".reihe, .teil");
-  const texte = document.createTreeWalker(abschnitt, NodeFilter.SHOW_TEXT);
-  while (texte.nextNode()) {
-    const stelle = texte.currentNode.data.indexOf(fund);
-    if (stelle < 0) continue;
-    const bereich = document.createRange();
-    bereich.setStart(texte.currentNode, stelle);
-    bereich.setEnd(texte.currentNode, stelle + fund.length);
-    const marke = document.createElement("mark");
-    marke.className = "fund";
-    bereich.surroundContents(marke);
-    return marke;
-  }
-  return null;
-}
+// Die Stellen stehen als <mark class="fund"> in den Texten und bekommen erst beim Fund Farbe.
+const fundstelle = ({ an, fund }) =>
+  document.querySelector(an).closest(".reihe, .teil")?.querySelectorAll(".fund")[fund] ?? null;
 
 const funde = new Map(ORTE.map((ort) => [ort, fundstelle(ort)]));
 

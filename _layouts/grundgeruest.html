@@ -1,36 +1,53 @@
-{%- comment -%} Rahmen jeder Seite: Kopfdaten, Kopfzeile und Fuß. Pfade beginnen mit „/“, damit sie auch auf der 404-Seite stimmen. {%- endcomment -%}
+{%- comment -%}
+  Rahmen jeder Seite: Kopfdaten, Kopfzeile und Fuß. Pfade beginnen mit „/“, damit sie auch auf der 404-Seite
+  stimmen. `seite` hat Titel und Beschreibung: aus den Texten der Sprache oder aus dem Kopf der Seite.
+{%- endcomment -%}
+{%- include sprache.html -%}
+{%- assign seite = page -%}
 {%- if page.programm -%}
   {%- assign programm = site.data.programme | where: "id", page.programm | first -%}
+  {%- assign seite = texte[page.programm] -%}
+{%- elsif page.url == allgemein.start -%}
+  {%- assign startseite = true -%}
+  {%- assign seite = texte.start -%}
 {%- endif -%}
+{%- if programm or startseite -%}{%- assign uebersetzt = true -%}{%- endif -%}
 <!doctype html>
-<html lang="de">
+<html lang="{{ sprache }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {% if programm -%}
-<title>{{ programm.name }}: {{ programm.satz }}</title>
-{%- elsif page.url == "/" -%}
-<title>{{ page.titel }}</title>
+<title>{{ programm.name }}: {{ programm.satz[sprache] }}</title>
+{%- elsif startseite -%}
+<title>{{ seite.titel }}</title>
 {%- else -%}
-<title>{{ page.titel }} – BitShiftDev</title>
+<title>{{ seite.titel }} – BitShiftDev</title>
 {%- endif %}
-{% if page.beschreibung -%}
-<meta name="description" content="{{ page.beschreibung }}">
+{% if seite.beschreibung -%}
+<meta name="description" content="{{ seite.beschreibung }}">
 {%- else -%}
 <meta name="robots" content="noindex">
 {%- endif %}
-{% if programm or page.url == "/" -%}
-{%- capture adresse -%}{{ site.url }}/{{ programm.datei }}{%- endcapture -%}
+{% if uebersetzt -%}
+{%- capture adresse -%}{{ site.url }}{{ allgemein.start }}{{ programm.datei }}{%- endcapture -%}
+{%- capture bild -%}{{ site.url }}{{ allgemein.vorschau }}vorschau{% if programm %}-{{ programm.datei }}{% endif %}.png{%- endcapture -%}
 <link rel="canonical" href="{{ adresse }}">
+{% include sprachen.html datei=programm.datei -%}
 <meta property="og:type" content="website">
-<meta property="og:locale" content="de_DE">
+<meta property="og:locale" content="{{ allgemein.locale }}">
+{% for andere in site.sprachen -%}
+{% if andere != sprache -%}
+<meta property="og:locale:alternate" content="{{ site.data.texte[andere].allgemein.locale }}">
+{% endif -%}
+{% endfor -%}
 <meta property="og:url" content="{{ adresse }}">
-<meta property="og:title" content="{% if programm %}{{ programm.name }} von BitShiftDev{% else %}{{ page.titel }}{% endif %}">
-<meta property="og:description" content="{{ page.kurz | default: page.beschreibung }}">
-<meta property="og:image" content="{{ site.url }}/bilder/vorschau{% if programm %}-{{ programm.datei }}{% endif %}.png">
+<meta property="og:title" content="{% if programm %}{{ programm.name }} {{ allgemein.von }}{% else %}{{ seite.titel }}{% endif %}">
+<meta property="og:description" content="{{ seite.kurz | default: seite.beschreibung }}">
+<meta property="og:image" content="{{ bild }}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{% if programm %}{{ programm.name }}: {{ programm.satz }}{% else %}BitShiftDev mit den vier Programmen {{ site.data.programme | map: "name" | join: ", " }}{% endif %}">
+<meta property="og:image:alt" content="{% if programm %}{{ programm.name }}: {{ programm.satz[sprache] }}{% else %}{{ allgemein.vorschau_alt }} {{ site.data.programme | map: "name" | join: ", " }}{% endif %}">
 <meta name="twitter:card" content="summary_large_image">
 {% include daten.html programm=programm %}
 {% endif -%}
@@ -42,6 +59,9 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/schriften/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/basis.css">
+{% if uebersetzt -%}
+<script type="application/json" id="texte">{"figur": {{ allgemein.figur | jsonify }}{% if startseite %}, "demos": {{ texte.demos | jsonify }}{% endif %}}</script>
+{% endif -%}
 {% if programm -%}
 <link rel="stylesheet" href="/css/projektseiten.css">
 <link rel="stylesheet" href="/css/maskottchen.css">
@@ -56,24 +76,31 @@
 {% endfor -%}
 </head>
 <body{% if programm %} class="{{ programm.id }} mit-figur"{% elsif page.klasse %} class="{{ page.klasse }}"{% endif %}>
-<a class="sprunglink" href="#inhalt">Zum Inhalt springen</a>
+<a class="sprunglink" href="#inhalt">{{ allgemein.sprunglink }}</a>
 
 <header class="kopf">
-  <p>{% if page.url == "/" %}<strong>BitShiftDev</strong>{% else %}<a href="/"><strong>BitShiftDev</strong></a>{% endif %}</p>
-  <nav aria-label="Hauptnavigation">
-    <a href="/#programme">Programme</a>
-    <a href="/#ueber-mich">Über mich</a>
+  <p>{% if startseite %}<strong>BitShiftDev</strong>{% else %}<a href="{{ allgemein.start }}"><strong>BitShiftDev</strong></a>{% endif %}</p>
+  <nav aria-label="{{ allgemein.navigation }}">
+    <a href="{{ allgemein.start }}#programme">{{ allgemein.programme }}</a>
+    <a href="{{ allgemein.start }}#ueber-mich">{{ allgemein.ueber_mich }}</a>
     <a href="https://github.com/BitShiftDev">GitHub</a>
-    <a href="mailto:timomielek@bitshiftdev.de">Mail</a>
+    <a href="mailto:timomielek@bitshiftdev.de">{{ allgemein.mail }}</a>
   </nav>
+  {% comment %} Seiten ohne Übersetzung führen zur Startseite der anderen Sprache. {% endcomment -%}
+  {% for andere in site.sprachen -%}
+  {% if andere != sprache -%}
+  {% assign ziel = site.data.texte[andere].allgemein -%}
+  <a class="sprachwechsel" href="{{ ziel.start }}{% if programm %}{{ programm.datei }}.html{% endif %}" lang="{{ andere }}" hreflang="{{ andere }}">{{ ziel.sprachname }}</a>
+  {% endif -%}
+  {% endfor -%}
 </header>
 
 {{ content }}
 
 <footer class="fuss">
-  <a href="/impressum.html">Impressum</a>
-  <a href="/datenschutz.html">Datenschutz</a>
-  <a href="https://github.com/BitShiftDev/bitshiftdev.github.io">Quelltext dieser Seite</a>
+  <a href="/impressum.html" hreflang="de">{{ allgemein.impressum }}</a>
+  <a href="/datenschutz.html" hreflang="de">{{ allgemein.datenschutz }}</a>
+  <a href="https://github.com/BitShiftDev/bitshiftdev.github.io">{{ allgemein.quelltext }}</a>
 </footer>
 </body>
 </html>

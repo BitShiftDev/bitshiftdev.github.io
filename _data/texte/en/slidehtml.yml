@@ -1,0 +1,62 @@
+beschreibung: "SlideHTML is an editor for presentations that consist of a single HTML file and run in any browser."
+einleitung: "SlideHTML is an editor for presentations. It saves a single HTML file: a double-click opens it in the browser as a talk, and the editor reads the same file back in."
+fakten:
+  - name: "Status"
+    text: "In progress, not public yet"
+  - name: "Planned for"
+    text: "Windows, macOS and Linux"
+  - name: "All you need for viewing"
+    text: "a current browser"
+held: "The SlideHTML editor, shown in German: the slides on the left, the canvas with a selected shape in the middle, its properties on the right."
+inhalt:
+  - { ziel: "im-editor", text: "Edit" }
+  - { ziel: "vorfuehren", text: "Present" }
+  - { ziel: "datei", text: "The file" }
+  - { ziel: "technik", text: "How it’s built" }
+
+bearbeiten:
+  titel: "Edit"
+  mehr:
+    - name: "On the slide"
+      text: "Insert, move, scale and rotate text, shapes and images, several at once if you like. Images are scaled down when you insert them."
+    - name: "Arrange slides"
+      text: "Small previews show every slide as it is. You drag them into the right order and choose layout and transition."
+    - name: "Saved automatically"
+      text: "The editor backs up your work automatically and restores it after a crash. You can undo every step."
+
+vorfuehren:
+  titel: "Present"
+  referent:
+    titel: "With notes and a clock"
+    absaetze:
+      - "The S key opens the presenter view: current and next slide, your notes, elapsed time and the time of day. The audience only sees the slide."
+      - "The pictures show the German interface."
+    alt: "Presenter view, shown in German, with the current slide, the next slide, a note, the elapsed time and the time of day."
+  mehr:
+    - name: "Control"
+      text: "Keyboard, click, swipe or remote control. B turns the screen black, F switches to full screen."
+    - name: "Motion"
+      text: "Elements appear one after another, and slides change with a transition."
+    - name: "Print"
+      text: "The print dialog turns it into a PDF with one slide per page."
+
+datei:
+  titel: "The file"
+  einleitung: "There is no hidden format. Every slide is a section in plain HTML, slightly simplified here:"
+  aufbau: "Simplified structure of a presentation"
+  willkommen: "Welcome to SlideHTML"
+  punkte:
+    - "Images and the player are inside the file. It needs no internet connection for presenting."
+    - "The player is around 20 KB in size."
+    - "Whatever the editor does not know, it leaves in place when saving."
+    - "Because everything is text, Git shows what changed between two versions."
+
+technik:
+  titel: "How it’s built"
+  mehr:
+    - name: "The problem"
+      text: "When you pass on a presentation, you hope that the recipient has the right program and fonts installed. Everyone has a browser."
+    - name: "The most important decision"
+      text: "The file is document and player in one. What you save, you can present without any further step."
+    - name: "Technology"
+      text: "Tauri with Rust, the interface in Angular. The player inside the file needs neither of them."

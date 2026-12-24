@@ -1,0 +1,150 @@
+# Die Begriffe folgen der englischen Oberfläche von Mycel.
+bilder: "/bilder/screenshots/mycel/en/"
+beschreibung: "Mycel opens Obsidian vaults unchanged, keeps many plugins running and works locally on Windows, macOS and Linux."
+einleitung: "Mycel works with the Markdown files you already have and keeps many Obsidian plugins running. PDFs, events and tasks are part of it. The name comes from mycelium, the fungal network that connects everything below the ground."
+fakten:
+  - name: "Runs on"
+    text: "Windows, macOS and Linux"
+  - name: "Interface"
+    text: "English and German"
+  - name: "License"
+    text: "MPL 2.0, open source"
+held: "Mycel with the “Today” view: the lecture of the day, open tasks, the next exam and recently edited files."
+inhalt:
+  - { ziel: "funktionen", text: "Features" }
+  - { ziel: "plugins", text: "Obsidian plugins" }
+  - { ziel: "daten", text: "Data" }
+  - { ziel: "installieren", text: "Install" }
+  - { ziel: "vergleich", text: "Comparison" }
+  - { ziel: "technik", text: "How it’s built" }
+  - { ziel: "grenzen", text: "Good to know" }
+  - { ziel: "neues", text: "What’s new" }
+
+funktionen:
+  titel: "Features"
+  heute:
+    titel: "Today shows what’s coming up"
+    absaetze:
+      - "The start view shows the next lecture, open tasks from all your notes, exams with the days left until then and what you edited recently."
+      - "If the files in a folder belong to sessions, the folder gets a page of its own. It lists every session in a row with slides, notes, summary and exercise, and you can see what is still missing."
+    alt: "Page of the subject Mycology: one row per session with slides, notes, summary and exercise."
+  suche:
+    titel: "One search field for everything"
+    absaetze:
+      - "Ctrl+Shift+O finds files, folders, commands and the text in notes and PDFs. A match in a PDF opens the right page straight away."
+    alt: "Search field with the input “mycelium”: matching files, and matches in notes with the passage highlighted."
+  nebeneinander:
+    titel: "Notes and slides side by side"
+    absaetze:
+      - "Links open as a column alongside, including PDFs. Earlier files stay as narrow strips and come back with a click."
+      - "Markdown appears formatted as you write, including formulas and diagrams. You edit tables right in the cells."
+    alt: "On the left the notes for the fourth lecture, on the right the slides of the same lecture as a PDF."
+  karte:
+    titel: "The map shows how things connect"
+    absaetze:
+      - "What is the open note connected to? The map follows links and the shared session, so it shows slides and exercises too. A click moves another file to the center."
+      - "There is also a graph of the whole vault."
+    alt: "Map of the lecture notes “Lecture 4 Spores” with the connected slides, exercise, cheat sheet and the notes Oyster mushroom, Fruiting bodies and Life cycle of fungi."
+  canvas:
+    titel: "Canvas and Bases are built in"
+    absaetze:
+      - "On the canvas you arrange text, notes, images and web links freely, saved in the open format JSON Canvas. Bases show notes as a table with filters, formulas and groups."
+    alt: "Canvas with text cards, a note card, a group and labeled connections."
+  mehr:
+    - name: "Calendar"
+      text: "List, week and month. Drag calendar files (.ics) in, subscribe to webcal links, and add your own events and series directly."
+    - name: "Inbox"
+      text: "Drag new files onto “Inbox”. Mycel suggests a place for each file and only files it there once you click."
+    - name: "Undo instead of asking"
+      text: "Renaming, moving and deleting happen right away. Links in other notes follow, and a message offers “Undo”."
+    - name: "Studies or work"
+      text: "In the “Work” profile, courses become projects, lectures become meetings and exams become deadlines. Templates and people responsible for tasks are added."
+    - name: "Study plan and flashcards"
+      text: "“Today” shows what your study plan has in store. Mycel quizzes you on flashcards from your notes at increasingly longer intervals."
+    - name: "Quoting from PDFs"
+      text: "Selected text goes into the note next to it, with its page number. The link below leads back to the passage."
+    - name: "Sync through Git"
+      text: "Connect the vault to your own repository. If two devices changed the same passage, both versions are kept."
+    - name: "PDF and printing"
+      text: "Save notes as a PDF or print them the way reading view shows them."
+    - name: "draw.io diagrams"
+      text: "They open with zoom and page selection and appear embedded in the note. You still edit them in draw.io."
+
+plugins:
+  titel: "Obsidian plugins"
+  vertrauen:
+    titel: "You decide what may run"
+    absaetze:
+      - "Community plugins run unchanged from the folder <code>.obsidian/plugins/</code>, but only once you trust the vault. Before that, Mycel shows what a plugin accesses, for example the network."
+      - "The 100 most downloaded plugins all load. In the test run without internet, 84 of them pass; another 12 only lack internet, an additional program or some setup there. None of this has been checked by hand yet."
+    alt: "Dialog “Enable community plugins?” with the plugin Harvest Calendar and the note that it uses the network."
+
+daten:
+  titel: "What happens to your data"
+  einleitung: "Mycel needs no account and no cloud. Notes, search and index stay on your computer, unless you sync the vault to your own Git repository. Other than that, Mycel sends nothing about you or your vault."
+  vault_titel: "What Mycel writes to your vault"
+  vault:
+    - name: "Your notes"
+      text: "Mycel saves changes two seconds after the last input. When you rename something, it updates links in other notes. Deleted files go to the system’s trash."
+    - name: "<code>.mycel/</code>"
+      text: "All of its own settings. You can delete the folder without losing any notes."
+    - name: "<code>.obsidian/</code>"
+      text: "Only plugins and their data. If you keep using the same vault with Obsidian, it keeps its settings."
+  netz_titel: "When Mycel goes online"
+  netz:
+    - "On startup, at most once a day, for the notice about a new version. You can turn this off."
+    - "On Windows and Linux once per language, to download the dictionary for the spell checker. It comes from a Google server."
+    - "For calendars you subscribe to."
+    - "For syncing through Git, if you set it up. It connects to the repository you specify."
+    - "When you click to download a new version or a plugin."
+    - "When a plugin you trust requests something itself."
+
+installieren:
+  titel: "Install"
+  einleitung: "Make a copy of your vault before you open it for the first time, because Mycel writes to your files. The warnings appear because the packages do not have a certificate from Microsoft or Apple yet."
+  mehr:
+    - name: "Windows"
+      text: "The setup file for x64 installs without administrator rights. SmartScreen warns you on the first start: click “More info”, then “Run anyway”."
+    - name: "macOS"
+      text: "Open the image for Apple Silicon or Intel and drag the app to “Applications”. The first time, go to System Settings, “Privacy &amp; Security” and choose “Open Anyway”."
+    - name: "Linux"
+      text: "Make the AppImage for x64 or arm64 executable and start it. If <code>libfuse2</code> is missing, add <code>--appimage-extract-and-run</code>."
+
+vergleich:
+  titel: "Mycel or Obsidian?"
+  einleitung: "Both open the same vault, so you can use them side by side. As of December 2026:"
+  tabelle: "Comparison of Mycel and Obsidian"
+  zeilen:
+    - { name: "Price", mycel: "Free", obsidian: "Free, Sync and Publish cost extra" }
+    - { name: "Source code", mycel: "Open, MPL 2.0", obsidian: "Not open" }
+    - { name: "Community plugins", mycel: "84 of the 100 most downloaded pass the test without internet", obsidian: "All of them, with a directory to browse" }
+    - { name: "Lectures, exams, projects", mycel: "Built in", obsidian: "Through plugins" }
+    - { name: "Sync", mycel: "Through your own Git repository", obsidian: "Obsidian Sync or plugins" }
+    - { name: "Phone", mycel: "No", obsidian: "iOS and Android" }
+    - { name: "Maturity", mycel: "First version after the beta", obsidian: "In use for years" }
+  hinweis: "Mycel is an independent project and is not affiliated with Obsidian."
+
+technik:
+  titel: "How it’s built"
+  mehr:
+    - name: "The problem"
+      text: "If you use Obsidian, you already have your notes and plugins. Another app is only worth it if both keep working."
+    - name: "The most important decision"
+      text: "No code from Obsidian. The plugin layer is written from scratch and relies only on public sources, such as the free type definitions and the developer documentation."
+    - name: "Technology"
+      text: "Electron, Angular and TypeScript, with CodeMirror 6 as the editor. Index and search run in threads of their own so that writing stays smooth."
+    - name: "Tests"
+      text: "A test run starts the 100 most downloaded plugins one after another, and a load test measures a vault with 10,000 notes. There are also unit tests and tests of the running app with Playwright."
+
+grenzen:
+  titel: "Good to know"
+  punkte:
+    - "Existing vaults stay in the classic interface until you switch in the settings under “Appearance”. “Today”, “Inbox” and the map are only available in the new one."
+    - "Bases only show tables. Editing cells and the card and list views are missing."
+    - "There is no phone app and no way to publish notes."
+    - "You install plugins through their GitHub repository. There is no directory to browse."
+    - "On macOS you download new versions yourself."
+    - "<code>obsidian://</code> links do not open Mycel."
+    - "Sync only works through Git 2.38 or later, which has to be installed on your computer."
+  erprobt_titel: "Where Mycel has been tried"
+  erprobt: 'Mostly on Linux. On Windows, automated tests only cover installation and updates so far, and there are none on macOS yet. If something does not work there, an <a href="https://github.com/BitShiftDev/mycel/issues">issue on GitHub</a> helps me.'

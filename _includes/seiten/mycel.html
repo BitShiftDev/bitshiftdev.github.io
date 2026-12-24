@@ -1,0 +1,65 @@
+{%- include sprache.html -%}
+{%- assign t = texte.mycel -%}
+{%- assign programm = site.data.programme | where: "id", "mycel" | first %}
+  {% include held.html ordner=t.bilder bild="heute" breite="740" hoehe="960" alt=t.held %}
+
+  {% include inhaltsliste.html liste=t.inhalt %}
+
+  <section class="teil" id="funktionen">
+    <h2>{{ t.funktionen.titel }}</h2>
+    {% include reihe.html text=t.funktionen.heute ordner=t.bilder bild="fach" gross="fach-ganz" modi=true breite="1120" hoehe="900" %}
+    {% include reihe.html text=t.funktionen.suche ordner=t.bilder bild="suche" gross="suche-ganz" modi=true breite="970" hoehe="870" %}
+    {% include reihe.html text=t.funktionen.nebeneinander ordner=t.bilder bild="nebeneinander" gross="nebeneinander-ganz" modi=true breite="1300" hoehe="880" %}
+    {% include reihe.html text=t.funktionen.karte ordner=t.bilder bild="karte" gross="karte-ganz" modi=true breite="1060" hoehe="810" %}
+    {% include reihe.html text=t.funktionen.canvas ordner=t.bilder bild="canvas" gross="canvas-ganz" modi=true breite="1120" hoehe="710" %}
+    {% include mehr.html liste=t.funktionen.mehr %}
+  </section>
+
+  <section class="teil" id="plugins">
+    <h2>{{ t.plugins.titel }}</h2>
+    {% include reihe.html text=t.plugins.vertrauen ordner=t.bilder bild="vertrauen" gross="vertrauen-ganz" breite="895" hoehe="550" %}
+  </section>
+
+  <section class="teil" id="daten">
+    <h2>{{ t.daten.titel }}</h2>
+    <p class="einleitung">{{ t.daten.einleitung }}</p>
+    <h3>{{ t.daten.vault_titel }}</h3>
+    {% include mehr.html liste=t.daten.vault %}
+    <h3>{{ t.daten.netz_titel }}</h3>
+    {% include punkte.html liste=t.daten.netz %}
+  </section>
+
+  <section class="teil" id="installieren">
+    <h2>{{ t.installieren.titel }}</h2>
+    <p class="einleitung">{{ t.installieren.einleitung }}</p>
+    {% include mehr.html liste=t.installieren.mehr %}
+    <div class="links"><a href="{{ programm.laden.ziel }}">{{ allgemein.downloads }}</a></div>
+  </section>
+
+  <section class="teil" id="vergleich">
+    <h2>{{ t.vergleich.titel }}</h2>
+    <p class="einleitung">{{ t.vergleich.einleitung }}</p>
+    <div class="tabelle" tabindex="0" role="region" aria-label="{{ t.vergleich.tabelle }}">
+      <table>
+        <thead><tr><td></td><th scope="col">Mycel</th><th scope="col">Obsidian</th></tr></thead>
+        <tbody>
+          {% for zeile in t.vergleich.zeilen -%}
+          <tr><th scope="row">{{ zeile.name }}</th><td>{{ zeile.mycel }}</td><td>{{ zeile.obsidian }}</td></tr>
+          {% endfor -%}
+        </tbody>
+      </table>
+    </div>
+    <p class="einleitung">{{ t.vergleich.hinweis }}</p>
+  </section>
+
+  <section class="teil" id="technik">
+    <h2>{{ t.technik.titel }}</h2>
+    {% include mehr.html liste=t.technik.mehr zwei=true %}
+  </section>
+
+  <section class="teil" id="grenzen">
+    <h2>{{ t.grenzen.titel }}</h2>
+    {% include punkte.html liste=t.grenzen.punkte %}
+    <h3>{{ t.grenzen.erprobt_titel }}</h3>
+    <p class="einleitung">{{ t.grenzen.erprobt }}</p>
+  </section>

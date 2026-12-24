@@ -3,6 +3,7 @@
 // Eine Station ist eine freie Stelle auf der Oberkante eines Elements oder neben einer Überschrift.
 // Was die Figur dort tut, legt die Seite fest: pom.js, dayli.js, flip.js.
 
+import { figur as texte, fuelle } from "../texte.js";
 import { Figur, faktorFuer, wenigBewegung } from "./figur.js";
 import { freiesStueck, hindernisse, kasten } from "./platz.js";
 
@@ -35,7 +36,7 @@ export function begleite(art, orte, besuche, beiNeuemLayout = () => {}) {
   const knopf = document.createElement("button");
   knopf.type = "button";
   knopf.className = "anhalten";
-  knopf.textContent = `${figur.name} anhalten`;
+  knopf.textContent = fuelle(texte.anhalten, figur);
   leiste.append(knopf);
 
   let stationen = [];
@@ -112,7 +113,7 @@ export function begleite(art, orte, besuche, beiNeuemLayout = () => {}) {
 
   knopf.addEventListener("click", () => {
     angehalten = !angehalten;
-    knopf.textContent = angehalten ? `${figur.name} weitermachen lassen` : `${figur.name} anhalten`;
+    knopf.textContent = fuelle(angehalten ? texte.weiter : texte.anhalten, figur);
     if (angehalten) figur.haltAn();
     else {
       aktuell = null;
