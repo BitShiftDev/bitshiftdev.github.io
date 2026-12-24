@@ -1,0 +1,97 @@
+beschreibung: "Daylane bringt Mail, Kalender und Kontakte aus Microsoft 365 auf Linux: als Zeitspur, offline lesbar und lokal verschlüsselt."
+einleitung: "Daylane ist ein Programm für Mail, Kalender und Kontakte mit Microsoft 365 unter Linux. Oben läuft dein Tag, darunter steht, worum sich noch niemand gekümmert hat."
+fakten:
+  - name: "Läuft auf"
+    text: "Linux, x86-64"
+  - name: "Konten"
+    text: "Microsoft 365, privat oder Organisation"
+  - name: "Lizenz"
+    text: "GPL 3.0, quelloffen"
+held: "Daylane mit dem Dienstag als Zeitspur und den offenen Mails darunter, getrennt nach „Von Menschen“ und „Automatisch“."
+inhalt:
+  - { ziel: "funktionen", text: "Funktionen" }
+  - { ziel: "daten", text: "Daten" }
+  - { ziel: "installieren", text: "Installieren" }
+  - { ziel: "technik", text: "Technik" }
+  - { ziel: "grenzen", text: "Gut zu wissen" }
+  - { ziel: "neues", text: "Neuigkeiten" }
+
+funktionen:
+  titel: "Funktionen"
+  einleitung: "Unterhaltungen, Entwürfe, Anhänge und Signaturen sind selbstverständlich dabei. Alle Bilder zeigen den Demo-Modus mit erfundenen Daten."
+  lesen:
+    titel: "Eine Mail bekommt einen Platz im Tag"
+    absaetze:
+      - "Neben jeder geöffneten Mail stehen freie Lücken aus deinem Kalender. Ein Klick legt sie dorthin, und sie verschwindet aus „Angekommen“."
+      - "Ist der Tag vorbei oder kommt eine Antwort, liegt sie von selbst wieder da."
+    alt: "Geöffnete Mail von Jana Köhler, daneben vier Vorschläge für freie Zeiten und der Knopf „Erledigt“."
+  kalender:
+    titel: "Die Woche als sieben Spuren"
+    absaetze:
+      - "Tag, Woche und Monat folgen demselben Bild. Einladungen beantwortest du direkt daneben, und beim Planen siehst du, wann die anderen Zeit haben, soweit sie es freigeben."
+      - "Serien, Teams-Besprechungen und Erinnerungen gehören dazu."
+    alt: "Woche vom 21. bis 27. Dezember mit einer Spur je Tag, eine offene Einladung ist gestrichelt umrandet."
+  konten:
+    titel: "Mehrere Konten, ein Posteingang"
+    absaetze:
+      - "Private Konten und solche aus verschiedenen Organisationen stehen nebeneinander, einzeln oder zusammen. Antworten gehen immer von dem Konto aus, in dem die Mail liegt."
+      - "Geteilte Postfächer wie info@ kommen im selben Umschalter dazu. Von selbst ändert Daylane dort nichts, bis du es einschaltest."
+    alt: "Umschalter mit „Alle Konten“, zwei eigenen Konten und einem geteilten Postfach."
+  regeln:
+    titel: "Regeln, die sich erklären"
+    absaetze:
+      - "Regeln verschieben, archivieren oder kennzeichnen neue Mails. Beim Anlegen siehst du, auf welche Mails sie zutreffen, und in jeder sortierten Mail steht, welche Regel es war, mit „Rückgängig“."
+      - "Die Regeln laufen in Daylane auf deinem Rechner, nur solange das Programm offen ist. Was in der Zwischenzeit ankam, holt der nächste Start nach."
+    alt: "Zwei Mail-Regeln in den Einstellungen: Tickets nach Projekte verschieben, gelesene Newsletter nach sieben Tagen archivieren."
+  mehr:
+    - name: "Senden zurücknehmen"
+      text: "Nach „Senden“ wartet die Mail zehn Sekunden. „Später senden“ geht auch, solange Daylane dann läuft."
+    - name: "Personen"
+      text: "Zu jeder Person siehst du, was offen ist, was ansteht und was bisher war."
+    - name: "Ansicht und Farben"
+      text: "Wer Ordner, Liste und Lesebereich gewohnt ist, schaltet in den Einstellungen um. Auch die Farben änderst du dort, getrennt für hell und dunkel."
+
+daten:
+  titel: "Was mit deinen Daten passiert"
+  mehr:
+    - name: "Nur Microsoft"
+      text: "Daylane spricht mit der Anmeldung und der Schnittstelle von Microsoft, sonst mit niemandem. Es gibt keinen Server von mir und keine Telemetrie."
+    - name: "Verschlüsselt auf deinem Rechner"
+      text: "Mails, Termine und Kontakte liegen in einer mit AES-256 verschlüsselten Datenbank, der Schlüssel im Schlüsselbund."
+    - name: "Auch ohne Netz"
+      text: "Was geladen ist, bleibt lesbar. Änderungen warten und gehen hinaus, sobald die Verbindung zurück ist."
+  punkte:
+    - "Bilder aus dem Netz lädt eine Mail erst, wenn du es erlaubst."
+    - "Gespeicherte Anhänge und PDFs liegen unverschlüsselt im Download-Ordner."
+
+installieren:
+  titel: "Installieren"
+  einleitung: "Du brauchst ein Linux ab Ubuntu 24.04, Debian 13, Fedora 40 oder vergleichbar und einen Schlüsselbund, etwa GNOME Keyring oder KWallet."
+  befehle: "Befehle zum Installieren"
+  konto_titel: "Mit einem Konto aus Firma oder Hochschule"
+  konto: 'Viele Organisationen lassen neue Programme erst nach einer Freigabe zu. Daylane zeigt dann den Link für die IT, die es einmal für alle freigibt. Alternativ nutzt sie eine eigene App-Registrierung. Alle Berechtigungen und Schritte stehen in der <a href="https://github.com/BitShiftDev/daylane/blob/main/docs/betrieb.md">Anleitung für den Betrieb</a>.'
+
+technik:
+  titel: "So ist es gebaut"
+  mehr:
+    - name: "Das Problem"
+      text: "Eine Mail ist oft eine Aufgabe, die Zeit braucht. Der Kalender, in dem diese Zeit steht, liegt meist in einer anderen Ansicht."
+    - name: "Die wichtigste Entscheidung"
+      text: "Die Oberfläche kommt nicht ins Netz. Nur der Kern in Rust spricht mit Microsoft, der Datenbank und dem Schlüsselbund. Die Oberfläche darf ihn nur über freigegebene Befehle fragen, denn sie zeigt fremde Mails an."
+    - name: "Technik"
+      text: "Tauri 2 mit Rust, die Oberfläche in Angular. Mails und Termine liegen in SQLCipher, einem verschlüsselten SQLite mit Volltextsuche."
+    - name: "Tests"
+      text: "Abgleich, Regeln und Kalender prüft der Rust-Kern gegen feste Testdaten, auch Sommerzeit, Serien und verlorene Antworten. Die Oberfläche testet Vitest."
+
+grenzen:
+  titel: "Gut zu wissen"
+  mehr:
+    - name: "Passt zu dir, wenn …"
+      text: "du unter Linux arbeitest, ein Konto bei Microsoft 365 hast und deine Mails als Teil des Tages planen willst."
+    - name: "Passt eher nicht, wenn …"
+      text: "du Windows oder macOS nutzt oder dein Postfach bei einem anderen Anbieter liegt."
+  punkte:
+    - "Daylane gibt es nur für Linux und nur für Konten bei Microsoft."
+    - "Es aktualisiert sich nicht selbst. Neue Versionen installierst du als Paket."
+    - "Geteilte Postfächer gehen nur mit Konten aus Firma, Schule oder Hochschule."
+    - "Daylane ist kein Produkt von Microsoft und steht in keiner Verbindung zu Microsoft."

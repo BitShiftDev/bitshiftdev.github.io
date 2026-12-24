@@ -1,0 +1,7 @@
+{%- comment -%}
+  Texte in der Sprache der Seite: `allgemein` gilt überall, `texte` hat dazu alle Seiten.
+  Jede Vorlage und jede Seite holt sie sich selbst, denn Jekyll gibt Variablen nicht weiter.
+{%- endcomment -%}
+{%- assign sprache = page.lang | default: site.lang -%}
+{%- assign texte = site.data.texte[sprache] -%}
+{%- assign allgemein = texte.allgemein -%}

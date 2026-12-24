@@ -1,108 +1,10 @@
 // Mycel im Kleinen: ein Vault mit zehn Notizen. Aufbau, Farben, Karte und Texte folgen der App
 // (github.com/BitShiftDev/mycel); hier läuft nur, was ohne Dateien auf der Festplatte geht.
-const VERSION = document.querySelector(".vault").dataset.version; // aus _data/programme.yml
-const VORLAGE = {
-  "Programme/Daylane": `---
-lizenz: GPL-3.0
-technik: ["[[Rust]]", "[[Angular]]"]
-tags: [programm]
----
-# Daylane
+import { demos, fuelle, sprache } from "../texte.js";
 
-Mail und Kalender in einer Spur. Kommt gleich weiter unten.
-
-Unten [[Rust]], oben [[Angular]].`,
-  "Programme/Maven Detective": `---
-lizenz: Apache-2.0
-technik: ["[[Java]]"]
-tags: [programm]
----
-# Maven Detective
-
-Liest fehlgeschlagene Maven-Builds. Du hast es oben schon benutzt.
-
-Geschrieben in [[Java]], zu haben im JetBrains Marketplace.`,
-  "Programme/Mycel": `---
-version: ${VERSION}
-lizenz: MPL-2.0
-technik: ["[[Angular]]"]
-tags: [programm]
----
-# Mycel
-
-Das hier ist ein Nachbau mit zehn Notizen. Das echte Mycel öffnet deinen Obsidian-Vault, wie er ist.
-
-## Plugins
-
-Deine Plugins laufen weiter: **84 der 100** meistgeladenen bestehen den Test sogar ohne Internet.
-
-## Vorsicht
-
-Mycel schreibt in deine Dateien. Mach vorher ein Backup.
-
-Maskottchen: [[Myko]]`,
-  "Programme/SlideHTML": `---
-status: in Arbeit
-technik: ["[[Rust]]", "[[Angular]]"]
-tags: [programm]
----
-# SlideHTML
-
-Präsentationen, die aus einer einzigen HTML-Datei bestehen. Noch in Arbeit, ein Stück davon läuft ganz unten.
-
-Unten [[Rust]], oben [[Angular]].`,
-  "Technik/Angular": `---
-tags: [technik]
----
-# Angular
-
-Damit sind die Oberflächen von [[Mycel]], [[Daylane]] und [[SlideHTML]] gebaut.`,
-  "Technik/Java": `---
-tags: [technik]
----
-# Java
-
-Der Kern von [[Maven Detective]] läuft ab Java 8 und braucht keine einzige Dependency. Deshalb passt er ins Plugin, ins Terminal und in die CI.`,
-  "Technik/Rust": `---
-tags: [technik]
----
-# Rust
-
-Steckt mit Tauri unter [[Daylane]] und [[SlideHTML]].`,
-  BitShiftDev: `# BitShiftDev
-
-\`1 << 5\` ist 32: eine Eins, fünf Stellen nach links geschoben. So etwas heißt Bitshift, daher der Name.
-
-Kleine Commits, lesbarer Code, Tests, wo sie zählen. Dahinter steckt nur [[Timo]].`,
-  Myko: `# Myko
-
-![[myko-ruhig.svg]]
-
-Ein Zeichen je Pixel, gezeichnet von einem Skript.
-
-Myko spricht nicht. Bei einem Fehler ist er traurig, aber nie schuldbewusst. Er wohnt in [[Mycel]].`,
-  Timo: `---
-github: BitShiftDev
-tags: [person]
----
-# Timo Mielek
-
-Ich bin Softwareentwickler im dualen Studium der Wirtschaftsinformatik. Auf GitHub heiße ich [[BitShiftDev]].
-
-Ich will wissen, wie etwas ganz unten funktioniert, bevor ich obendrauf baue.
-
-## Womit ich arbeite
-
-- zuhause in [[Java]]
-- Oberflächen in [[Angular]]
-- darunter gern [[Rust]]
-
-## Was du hier siehst
-
-Dieses Fenster ist ein kleines [[Mycel]]. Der Pilz heißt [[Myko]].`,
-};
-
-const START = "Timo";
+const t = demos.mycel;
+const { version } = document.querySelector(".vault").dataset; // aus _data/programme.yml
+const VORLAGE = Object.entries(t.notizen).map(([pfad, text]) => [pfad, fuelle(text, { version })]);
 const AUSSEN = 6;
 const HOEHE = 190;
 const LINK = /\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g;
@@ -120,10 +22,10 @@ const SYMBOLE = {
 
 const $ = (id) => document.getElementById(id);
 const schmal = matchMedia("(max-width: 760px)");
-const zahl = new Intl.NumberFormat("de");
-const notizen = new Map(Object.entries(VORLAGE));
+const zahl = new Intl.NumberFormat(sprache);
+const notizen = new Map(VORLAGE);
 const zu = new Set();
-let offen = START;
+let offen = t.start;
 let bearbeiten = false;
 
 const name = (pfad) => pfad.slice(pfad.lastIndexOf("/") + 1);
@@ -218,7 +120,7 @@ function kopfdaten(eigenschaften) {
       art === "text" ? element("span", {}, ...inline(w)) : element("span", { class: `marke ${art}` }, ...inline(w)));
     return [element("dt", {}, symbol(art), e.name), element("dd", {}, ...werte)];
   });
-  return [element("details", { class: "eigenschaften", open: "" }, element("summary", {}, "Eigenschaften"), element("dl", {}, ...zeilen))];
+  return [element("details", { class: "eigenschaften", open: "" }, element("summary", {}, t.eigenschaften), element("dl", {}, ...zeilen))];
 }
 
 function rendern(roh) {
@@ -229,7 +131,7 @@ function rendern(roh) {
     const kopf = /^(#{1,6}) (.*)$/.exec(block);
     if (kopf) return element(kopf[1].length === 1 ? "h4" : "h5", {}, ...inline(kopf[2]));
     const bild = /^!\[\[(myko-ruhig\.svg)\]\]$/.exec(block);
-    if (bild) return element("img", { src: `bilder/${bild[1]}`, alt: "Myko, ein Pilz aus Pixeln", width: 132, height: 138 });
+    if (bild) return element("img", { src: `/bilder/${bild[1]}`, alt: t.bild, width: 132, height: 138 });
     if (zeilen.every((z) => /^[-*] /.test(z))) {
       return element("ul", {}, ...zeilen.map((z) => element("li", {}, ...inline(z.slice(2)))));
     }
@@ -244,8 +146,8 @@ function datei(pfad) {
 }
 
 function baum() {
-  const pfade = [...notizen.keys()].sort((a, b) => name(a).localeCompare(name(b), "de"));
-  const alle = [...new Set(pfade.map(ordner).filter(Boolean))].sort((a, b) => a.localeCompare(b, "de"));
+  const pfade = [...notizen.keys()].sort((a, b) => name(a).localeCompare(name(b), sprache));
+  const alle = [...new Set(pfade.map(ordner).filter(Boolean))].sort((a, b) => a.localeCompare(b, sprache));
   return [
     ...alle.flatMap((o) => [
       knopf({
@@ -284,9 +186,9 @@ function treffer(suche) {
   });
   if (gefunden.length) return gefunden;
   return [element("div", { class: "nichts" },
-    element("img", { src: "bilder/myko-staunt.svg", alt: "", width: 88, height: 92 }),
-    element("p", {}, element("strong", {}, "Dazu findet Mycel nichts.")),
-    element("p", {}, "Eine andere Schreibweise, weniger Wörter oder ein Teilwort finden oft mehr."))];
+    element("img", { src: "/bilder/myko-staunt.svg", alt: "", width: 88, height: 92 }),
+    element("p", {}, element("strong", {}, t.nichts)),
+    element("p", {}, t.anders))];
 }
 
 function links() {
@@ -327,7 +229,7 @@ function karte() {
     element("span", { class: "knoten mitte", style: platz(mitte) }, element("i"), element("span", {}, name(offen))),
   );
   const rest = alle.length - gezeigt.length;
-  $("myc-rest").textContent = rest ? `${rest} weitere` : "";
+  $("myc-rest").textContent = rest ? fuelle(t.weitere, { anzahl: rest }) : "";
 }
 
 function gliederung() {
@@ -339,7 +241,7 @@ function gliederung() {
 
 const eintrag = (pfad, anzahl) => element("p", { class: "eintrag" },
   knopf({ onclick: () => oeffnen(pfad) }, name(pfad)),
-  element("small", {}, notizen.has(pfad) ? ordner(pfad) : "Noch nicht angelegt"),
+  element("small", {}, notizen.has(pfad) ? ordner(pfad) : t.nicht_angelegt),
   element("span", { class: "menge" }, String(anzahl)));
 
 function erwaehnungen() {
@@ -347,7 +249,7 @@ function erwaehnungen() {
     const { eigenschaften, text } = zerlegen(roh);
     const stellen = eigenschaften
       .filter((e) => e.werte.some((w) => zieleVon(w).includes(offen)))
-      .map((e) => element("p", { class: "stelle eigenschaft" }, `Eigenschaft „${e.name}“`));
+      .map((e) => element("p", { class: "stelle eigenschaft" }, fuelle(t.eigenschaft, { name: e.name })));
     for (const zeile of text.split("\n")) {
       for (const m of zeile.matchAll(LINK)) {
         if ((finden(m[1]) ?? m[1].trim()) === offen) {
@@ -371,7 +273,10 @@ function erwaehnungen() {
 function umfeld() {
   const text = zerlegen(notizen.get(offen)).text.trim();
   const woerter = text.match(/[\p{L}\p{N}]+(?:[-'’.][\p{L}\p{N}]+)*/gu)?.length ?? 0;
-  $("myc-stand").textContent = `${zahl.format(woerter)} ${woerter === 1 ? "Wort" : "Wörter"} · ${zahl.format(text.length)} Zeichen`;
+  $("myc-stand").textContent = [
+    `${zahl.format(woerter)} ${woerter === 1 ? t.wort : t.woerter}`,
+    `${zahl.format(text.length)} ${text.length === 1 ? t.zeichen_eins : t.zeichen}`,
+  ].join(" · ");
   karte();
   gliederung();
   erwaehnungen();
@@ -381,7 +286,7 @@ function zeichnen() {
   const roh = notizen.get(offen);
   $("notiz-tab").replaceChildren(symbol("datei"), name(offen));
   $("notiz-pfad").replaceChildren(ordner(offen) ? `${ordner(offen)} / ` : "", element("b", {}, name(offen)));
-  $("bearbeiten").replaceChildren(symbol(bearbeiten ? "buch" : "stift"), bearbeiten ? "Leseansicht" : "Bearbeiten");
+  $("bearbeiten").replaceChildren(symbol(bearbeiten ? "buch" : "stift"), bearbeiten ? t.lesen : t.bearbeiten);
   $("notiz-text").hidden = bearbeiten;
   $("notiz-feld").hidden = !bearbeiten;
   if (bearbeiten) $("notiz-feld").value = roh;
@@ -421,15 +326,15 @@ $("myc-suche").addEventListener("input", () => {
   links();
 });
 $("myc-neu").addEventListener("click", () => {
-  let titel = "Unbenannt";
-  for (let i = 1; notizen.has(titel); i++) titel = `Unbenannt ${i}`;
+  let titel = t.unbenannt;
+  for (let i = 1; notizen.has(titel); i++) titel = `${t.unbenannt} ${i}`;
   oeffnen(titel);
 });
 $("notizen-neu").addEventListener("click", () => {
   notizen.clear();
-  Object.entries(VORLAGE).forEach(([k, v]) => notizen.set(k, v));
+  VORLAGE.forEach(([k, v]) => notizen.set(k, v));
   $("myc-suche").value = "";
-  oeffnen(START);
+  oeffnen(t.start);
 });
 
 $("myc-dateien").open = !schmal.matches;

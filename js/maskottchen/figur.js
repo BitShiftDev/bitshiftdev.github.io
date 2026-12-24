@@ -39,7 +39,7 @@ export class Figur {
     this.element.className = "figur";
     this.element.setAttribute("aria-hidden", "true");
     this.element.append(this.#bild);
-    this.#bild.style.backgroundImage = `url("bilder/${art}-laeuft.png")`;
+    this.#bild.style.backgroundImage = `url("/bilder/${art}-laeuft.png")`;
     eltern.append(this.element);
     this.vergroessere(2);
     this.zeige(0);

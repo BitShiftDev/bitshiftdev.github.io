@@ -1,21 +1,10 @@
 // SlideHTML im Kleinen: Folienliste, Arbeitsfläche, Inspektor und Wiedergabe. Aufbau, Farben und
 // Texte folgen dem Editor; wie dort ist das DOM der Folien die einzige Quelle.
+import { demos, fuelle } from "../texte.js";
+
+const t = demos.slidehtml;
 const BREITE = 960;
 const HOEHE = 540;
-const FARBEN = {
-  "--color-background": "Hintergrund",
-  "--color-text": "Text",
-  "--color-muted": "Text gedämpft",
-  "--color-surface": "Fläche",
-  "--color-accent": "Akzent",
-  "--color-accent-2": "Akzent 2",
-};
-const EFFEKTE = {
-  appear: "Erscheinen",
-  "fade-in": "Einblenden",
-  "fly-in": "Hereinfliegen",
-  "zoom-in": "Hineinzoomen",
-};
 const BEWEGUNG = {
   "fade-in": [{ opacity: 0 }, { opacity: 1 }],
   "fly-in": [{ opacity: 0, translate: "0 60px" }, { opacity: 1, translate: "0 0" }],
@@ -26,7 +15,6 @@ const UEBERGANG = {
   slide: [{ translate: "100% 0" }, { translate: "0 0" }],
   zoom: [{ opacity: 0, scale: "0.85" }, { opacity: 1, scale: "1" }],
 };
-const RAHMEN = [["left", "X", "X-Position"], ["top", "Y", "Y-Position"], ["width", "B", "Breite"], ["height", "H", "Höhe"]];
 const ERLAUBT = new Set(["H1", "H2", "H3", "P", "UL", "OL", "LI", "STRONG", "EM", "CODE", "BR"]);
 
 const $ = (id) => document.getElementById(id);
@@ -67,7 +55,7 @@ function miniaturen() {
     const bild = element("span", { class: "folien", inert: "" }, kopie(folie));
     return element("li", {}, element("span", { "aria-hidden": "true" }, String(i + 1)), element("button", {
       type: "button",
-      "aria-label": `Folie ${i + 1}`,
+      "aria-label": fuelle(t.folie, { nummer: i + 1 }),
       ...(i === nummer ? { "aria-current": "true" } : {}),
       onclick: () => {
         zeigen(i);
@@ -87,7 +75,12 @@ function zeigen(i) {
 }
 
 function stand() {
-  $("folien-stand").textContent = `Folie ${nummer + 1} von ${folien.length} · ${BREITE} × ${HOEHE} · Zoom ${Math.round(massstab(flaeche) * 100)} %`;
+  $("folien-stand").textContent = fuelle(t.stand, {
+    nummer: nummer + 1,
+    anzahl: folien.length,
+    masse: `${BREITE} × ${HOEHE}`,
+    zoom: Math.round(massstab(flaeche) * 100),
+  });
 }
 
 function waehlen(el) {
@@ -101,7 +94,7 @@ function waehlen(el) {
 const wert = (seite) => Math.round(parseFloat(gewaehlt.style[seite]));
 
 function masse() {
-  if (gewaehlt) gewaehlt.dataset.masse = `B ${wert("width")} · H ${wert("height")}`;
+  if (gewaehlt) gewaehlt.dataset.masse = fuelle(t.masse, { breite: wert("width"), hoehe: wert("height") });
 }
 
 /* Inspektor */
@@ -121,11 +114,11 @@ function saeubern(html) {
 
 function inspektor() {
   if (!gewaehlt) {
-    $("inspektor").replaceChildren(element("p", {}, "Kein Element ausgewählt. Tipp ein Element auf der Folie an."));
+    $("inspektor").replaceChildren(element("p", {}, t.nichts_gewaehlt));
     return;
   }
   const el = gewaehlt;
-  const felder = RAHMEN.map(([seite, kurz, name]) => element("label", {}, kurz, element("input", {
+  const felder = Object.entries(t.rahmen).map(([seite, [kurz, name]]) => element("label", {}, kurz, element("input", {
     inputmode: "numeric",
     "aria-label": name,
     "data-seite": seite,
@@ -140,7 +133,7 @@ function inspektor() {
     },
   })));
   const hinweis = element("p", { class: "hinweis" });
-  const farben = Object.entries(FARBEN).map(([variable, name]) => element("button", {
+  const farben = Object.entries(t.farben).map(([variable, name]) => element("button", {
     type: "button",
     "aria-label": name,
     title: name,
@@ -153,23 +146,23 @@ function inspektor() {
   }));
   const faerben = () => {
     const farbe = el.style.color;
-    farben.forEach((k, i) => k.setAttribute("aria-pressed", String(farbe === `var(${Object.keys(FARBEN)[i]})`)));
-    hinweis.textContent = farbe ? `${farbe} · ändert sich mit dem Theme` : "Farbe aus dem Layout";
+    farben.forEach((k, i) => k.setAttribute("aria-pressed", String(farbe === `var(${Object.keys(t.farben)[i]})`)));
+    hinweis.textContent = farbe ? fuelle(t.folgt_theme, { farbe }) : t.aus_layout;
   };
   faerben();
   const effekt = element("select", {
-    "aria-label": "Effekt",
+    "aria-label": t.effekt,
     onchange: (e) => {
       if (e.target.value) el.dataset.anim = e.target.value;
       else delete el.dataset.anim;
     },
-  }, element("option", { value: "" }, "Keine Animation"),
-  ...Object.entries(EFFEKTE).map(([id, name]) => element("option", { value: id }, name)));
+  }, element("option", { value: "" }, t.kein_effekt),
+  ...Object.entries(t.effekte).map(([id, name]) => element("option", { value: id }, name)));
   effekt.value = el.dataset.anim ?? "";
   const inhalt = element("textarea", {
     rows: 4,
     spellcheck: "false",
-    "aria-label": "Inhalt (HTML)",
+    "aria-label": t.inhalt,
     oninput: (e) => {
       el.replaceChildren(...saeubern(e.target.value));
       miniaturen();
@@ -177,18 +170,18 @@ function inspektor() {
   });
   inhalt.value = el.innerHTML;
   $("inspektor").replaceChildren(
-    element("p", { class: "art" }, element("b", {}, "Textfeld"), ` ${el.dataset.id}`),
-    element("section", {}, beschriftung("Anordnen"), element("div", { class: "masse" }, ...felder)),
-    element("section", {}, beschriftung("Farbe aus Theme"), element("div", { class: "farben" }, ...farben), hinweis),
-    element("section", {}, beschriftung("Animation"), effekt),
-    element("section", {}, beschriftung("Inhalt (HTML)"), inhalt),
+    element("p", { class: "art" }, element("b", {}, t.textfeld), ` ${el.dataset.id}`),
+    element("section", {}, beschriftung(t.anordnen), element("div", { class: "masse" }, ...felder)),
+    element("section", {}, beschriftung(t.farbe), element("div", { class: "farben" }, ...farben), hinweis),
+    element("section", {}, beschriftung(t.animation), effekt),
+    element("section", {}, beschriftung(t.inhalt), inhalt),
   );
 }
 
 folien.forEach((folie) => folie.querySelectorAll(".el").forEach((el) => {
   el.tabIndex = 0;
   el.setAttribute("role", "button");
-  el.setAttribute("aria-label", `Textfeld ${el.dataset.id}: ${el.textContent}`);
+  el.setAttribute("aria-label", `${t.textfeld} ${el.dataset.id}: ${el.textContent}`);
 }));
 
 let zug = null;

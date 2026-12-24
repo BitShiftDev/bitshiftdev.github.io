@@ -3,6 +3,7 @@
 // Auf den Karten sind sie nacheinander dran, jedes mit dem, was es am besten kann. Zeigt man auf eine
 // Karte, spielt ihre Figur sofort. Auf einem Probierfeld spielt die Figur, wenn es ins Bild kommt.
 
+import { figur as texte, fuelle } from "../texte.js";
 import { Figur, faktorFuer, wenigBewegung } from "./figur.js";
 import { freiesStueck, hindernisse, kasten } from "./platz.js";
 
@@ -76,7 +77,7 @@ const start = document.querySelector(".start");
 const knopf = document.createElement("button");
 knopf.type = "button";
 knopf.className = "anhalten";
-knopf.textContent = "Figuren anhalten";
+knopf.textContent = fuelle(texte.anhalten, { name: texte.alle });
 start.append(knopf);
 
 function neuerAuftritt(art, element, finde) {
@@ -228,6 +229,6 @@ for (const auftritt of alle) {
 
 knopf.addEventListener("click", () => {
   angehalten = !angehalten;
-  knopf.textContent = angehalten ? "Figuren weitermachen lassen" : "Figuren anhalten";
+  knopf.textContent = fuelle(angehalten ? texte.weiter : texte.anhalten, { name: texte.alle });
   fangeAn();
 });

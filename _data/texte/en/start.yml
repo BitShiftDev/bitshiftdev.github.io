@@ -1,0 +1,99 @@
+# Startseite. Was die kleinen Programme beim Benutzen sagen, steht in demos.yml.
+titel: "BitShiftDev: Four programs to try out"
+beschreibung: "Timo Mielek writes desktop programs. Here you can use small versions of them: Maven Detective, Mycel, Daylane and SlideHTML."
+kurz: "Timo Mielek writes desktop programs. Here you can use small versions of them."
+ueberschrift: "I’m Timo Mielek and I develop desktop programs."
+vorstellung: "I study business informatics in a work-study program. You can try out these four programs right here."
+
+maven:
+  aufgabe: "Paste a Maven log and read the diagnosis."
+  log: "Maven log"
+  platzhalter: "Paste a log here"
+  beispiele:
+    - { id: "jdk", text: "JDK too old" }
+    - { id: "jar", text: "Corrupt JAR" }
+    - { id: "modul", text: "Missing module" }
+    - { id: "datei", text: "No write access" }
+  leeren: "Clear"
+  leer: "No diagnosis yet."
+  von_hand: "By hand"
+  kopieren: "Copy report"
+  falsch: "Wrong diagnosis?"
+  erklaerung:
+    - "This is the diagnosis card from the plugin with the same rule catalog. Everything runs in your browser, and your log stays with you. If you report a wrong diagnosis, please anonymize the log first."
+    - "The plugin goes further: it looks at settings.xml, the JDK and the local repository to see whether the suspicion is right. It fixes many errors with one click."
+  mehr: "More about Maven Detective"
+  lizenz: "Free and open source, Apache 2.0"
+
+mycel:
+  aufgabe: "My notes about me. You can edit them."
+  notizen: "Notes"
+  vault: "About me"
+  suche: "Search notes"
+  suchen: "Search …"
+  neu: "New"
+  dateien: "Files"
+  notiz: "Note"
+  bearbeiten: "Edit"
+  notiz_bearbeiten: "Edit note"
+  anfang: "I’m a software developer studying business informatics in a work-study program. I want to know how something works at the very bottom before I build on top of it."
+  umfeld_notiz: "Context of the note"
+  umfeld: "Context"
+  verbunden: "Connected to"
+  gliederung: "In this note"
+  erwaehnt: "Mentioned in"
+  links: "Links"
+  erklaerung: "This is Mycel in miniature. Today, calendar, inbox, the large map and plugins are only in the program itself, and there you write directly in the formatted note. Whatever you change here is gone when you reload. In Mycel it is a text file on your computer."
+  zuruecksetzen: "Reset"
+  mehr: "More about Mycel"
+  lizenz: "Free and open source, MPL 2.0"
+
+daylane:
+  aufgabe: "Open a mail and give it a place in your day."
+  heute: "Today"
+  ohne_js: "This part needs JavaScript to try it out."
+  erklaerung:
+    - "This is Daylane’s start view in miniature, with the made-up mails from its demo mode. The red line shows your time, and the free gaps follow the same rules. The program itself is only available in German so far."
+    - "On a computer you can also drag mails onto the lane. Calendar, people, search and writing mails are only in the program itself."
+  mehr: "More about Daylane"
+  lizenz: "As .deb, .rpm and AppImage, open source under GPL 3.0"
+
+slidehtml:
+  aufgabe: "Tap a text, change it and play the slides."
+  datei: "Introduction.slides.html"
+  vorschau: "Preview"
+  praesentieren: "Present"
+  folien: "Slides"
+  folie1: { titel: "SlideHTML", text: "Presentations that are just one HTML file." }
+  folie2:
+    titel: "One file is enough"
+    punkte: ["Slides, images and player in one", "A browser is all you need to watch", "The editor opens it again"]
+  folie3: { titel: "Change something", text: "Tap this text. You can move it, recolor it and rewrite it." }
+  folie4: { titel: "Still in progress", text: "The editor is not public yet." }
+  praesentation: "Presentation"
+  zurueck: "Back"
+  weiter: "Next"
+  beenden: "Exit"
+  erklaerung:
+    - "This is the editor in miniature, with the default theme and the animations from SlideHTML. New slides, shapes, images, layouts and speaker notes are only in the program itself."
+    - "Saving there means a single HTML file that contains slides, images and player. Whoever opens it only needs a browser."
+  mehr: "More about SlideHTML"
+
+zuletzt: "Latest releases"
+
+ueber:
+  titel: "About me"
+  text: "I’m Timo. I study business informatics in a work-study program and build developer tools and desktop programs. I want to know how something works at the very bottom, and I build clear, practical software on top of that: small commits, readable code and tests where they count."
+  mehr:
+    - name: "Java"
+      text: 'This is where I’m at home. <a href="/en/maven-detective.html#technik">Maven Detective</a> is built with it, from the core to the plugin for IntelliJ IDEA.'
+    - name: "TypeScript and Angular"
+      text: 'I use them for the interfaces of <a href="/en/mycel.html#technik">Mycel</a>, Daylane and SlideHTML.'
+    - name: "Rust"
+      text: 'Together with Tauri, it is underneath <a href="/en/daylane.html#technik">Daylane</a> and SlideHTML, wherever network, files and encryption are involved.'
+  ausserdem: "I also work with Jakarta EE, Electron, Node.js, Maven, Playwright, GitHub Actions and Linux."
+
+kontakt:
+  titel: "Contact"
+  text: "I’m happy about feedback, ideas and joint projects. The best way to report a bug is an issue with the respective program on GitHub."
+  github: "@BitShiftDev on GitHub"

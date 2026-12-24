@@ -2,9 +2,12 @@
 layout: null
 ---
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>{{ site.url }}/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  {% for sprache in site.sprachen -%}
+  {% assign start = site.data.texte[sprache].allgemein.start -%}
+  {% include sitemap-eintrag.xml start=start -%}
   {% for programm in site.data.programme -%}
-  <url><loc>{{ site.url }}/{{ programm.datei }}</loc></url>
+  {% include sitemap-eintrag.xml start=start datei=programm.datei -%}
+  {% endfor -%}
   {% endfor -%}
 </urlset>

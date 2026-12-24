@@ -1,0 +1,8 @@
+{%- comment -%}
+  Verweise auf dieselbe Seite in allen Sprachen, für Suchmaschinen. Wer keine davon spricht, bekommt
+  die englische (x-default).
+{%- endcomment -%}
+{%- for eine in site.sprachen -%}
+<link rel="alternate" hreflang="{{ eine }}" href="{{ site.url }}{{ site.data.texte[eine].allgemein.start }}{{ include.datei }}">
+{% endfor -%}
+<link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ site.data.texte.en.allgemein.start }}{{ include.datei }}">

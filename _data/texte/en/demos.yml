@@ -1,0 +1,235 @@
+# Dieselben Schlüssel wie in _data/texte/de/demos.yml. Die Begriffe folgen den englischen Oberflächen von
+# Maven Detective und Mycel.
+maven:
+  sicher: "certain"
+  wahrscheinlich: "likely"
+  zeit: "Clipboard · {uhrzeit}"
+  belege: "Evidence ({anzahl})"
+  gruen:
+    titel: "Build green"
+    etikett: "Reference"
+    text: "The Maven run succeeded. If a later run fails, the card in the plugin shows what has changed since."
+  leer: "No diagnosis yet. Paste a log or pick an example."
+  kein_log: "This is not a Maven log with error lines ([ERROR]). It is best to copy the whole log, including the last lines."
+  unbekannt:
+    titel: "Unknown error"
+    ursache: "No entry in the error catalog matches. First error message: {meldung}"
+    loesung: "Report it as a test case (“Wrong diagnosis”) so the catalog grows"
+  jdk_loesung: "Run Maven with JDK {required} (JAVA_HOME or runner JDK)"
+  kopieren: "Copy report"
+  kopiert: "The report is on the clipboard."
+  nicht_kopiert: "The browser did not allow copying."
+  bericht:
+    titel: "Maven build failed: {fehler}"
+    ursache: "Cause"
+    belege: "Evidence"
+    loesung: "Suggested fix:"
+    umgebung: "Environment"
+    fuss: "Created with Maven Detective"
+
+mycel:
+  start: "Timo"
+  eigenschaften: "Properties"
+  bild: "Myko, a mushroom made of pixels"
+  nichts: "Mycel found nothing for this."
+  anders: "A different spelling, fewer words or part of a word often find more."
+  weitere: "{anzahl} more"
+  nicht_angelegt: "Not created yet"
+  eigenschaft: "Property “{name}”"
+  wort: "word"
+  woerter: "words"
+  zeichen_eins: "character"
+  zeichen: "characters"
+  lesen: "Reading view"
+  bearbeiten: "Edit"
+  unbenannt: "Untitled"
+  notizen:
+    "Programs/Daylane": |-
+      ---
+      license: GPL-3.0
+      technology: ["[[Rust]]", "[[Angular]]"]
+      tags: [program]
+      ---
+      # Daylane
+
+      Mail and calendar in one lane. Coming up right below.
+
+      [[Rust]] at the bottom, [[Angular]] on top.
+    "Programs/Maven Detective": |-
+      ---
+      license: Apache-2.0
+      technology: ["[[Java]]"]
+      tags: [program]
+      ---
+      # Maven Detective
+
+      Reads failed Maven builds. You have already used it above.
+
+      Written in [[Java]], available on the JetBrains Marketplace.
+    "Programs/Mycel": |-
+      ---
+      version: {version}
+      license: MPL-2.0
+      technology: ["[[Angular]]"]
+      tags: [program]
+      ---
+      # Mycel
+
+      This is a replica with ten notes. The real Mycel opens your Obsidian vault just as it is.
+
+      ## Plugins
+
+      Your plugins keep running: **84 of the 100** most downloaded pass the test even without internet.
+
+      ## Careful
+
+      Mycel writes to your files. Make a backup first.
+
+      Mascot: [[Myko]]
+    "Programs/SlideHTML": |-
+      ---
+      status: in progress
+      technology: ["[[Rust]]", "[[Angular]]"]
+      tags: [program]
+      ---
+      # SlideHTML
+
+      Presentations that consist of a single HTML file. Still in progress, a piece of it runs at the very bottom.
+
+      [[Rust]] at the bottom, [[Angular]] on top.
+    "Technology/Angular": |-
+      ---
+      tags: [technology]
+      ---
+      # Angular
+
+      The interfaces of [[Mycel]], [[Daylane]] and [[SlideHTML]] are built with it.
+    "Technology/Java": |-
+      ---
+      tags: [technology]
+      ---
+      # Java
+
+      The core of [[Maven Detective]] runs on Java 8 or newer and needs no dependencies at all. That is why it fits into the plugin, the terminal and CI.
+    "Technology/Rust": |-
+      ---
+      tags: [technology]
+      ---
+      # Rust
+
+      Together with Tauri, it is underneath [[Daylane]] and [[SlideHTML]].
+    "BitShiftDev": |-
+      # BitShiftDev
+
+      `1 << 5` is 32: a one, shifted five places to the left. That is called a bit shift, hence the name.
+
+      Small commits, readable code, tests where they count. There is only [[Timo]] behind it.
+    "Myko": |-
+      # Myko
+
+      ![[myko-ruhig.svg]]
+
+      One character per pixel, drawn by a script.
+
+      Myko does not talk. When something goes wrong, he is sad but never guilty. He lives in [[Mycel]].
+    "Timo": |-
+      ---
+      github: BitShiftDev
+      tags: [person]
+      ---
+      # Timo Mielek
+
+      I’m a software developer studying business informatics in a work-study program. On GitHub I’m called [[BitShiftDev]].
+
+      I want to know how something works at the very bottom before I build on top of it.
+
+      ## What I work with
+
+      - at home in [[Java]]
+      - interfaces in [[Angular]]
+      - underneath, preferably [[Rust]]
+
+      ## What you see here
+
+      This window is a small [[Mycel]]. The mushroom is called [[Myko]].
+
+daylane:
+  termine:
+    standup: "Stand-up"
+    kunde: "Client meeting"
+    arzt: "Doctor"
+    abstimmung: "Project plan review"
+  mails:
+    ben: { von: "Ben Hoff", betreff: "Project plan review Q1", text: "Tuesday works for me too, I’ll book the room." }
+    jana: { von: "Jana Köhler", betreff: "Approval for the Northern Lights contract", text: "The contract is back from the legal department, two passages have changed. Could you take a quick look before the client meeting?" }
+    carla: { von: "Carla Weiß", betreff: "Lunch tomorrow?", text: "Shall we have lunch together tomorrow? The cafeteria has lentil soup." }
+    buchhaltung: { von: "Accounting", adresse: "accounting@example.org", betreff: "Invoice for December", text: "Attached is the invoice for December. Please check it by the 20th." }
+    tickets: { von: "Ticket system", betreff: "3 tickets are waiting for a reply", text: "Three open tickets are assigned to you, the oldest for four days." }
+  heute: "Today"
+  morgen: "Tomorrow"
+  am_tag: "{wann} at {uhrzeit}"
+  wann_heute: "today"
+  wann_morgen: "tomorrow"
+  wann_sonst: "on {tag}"
+  stunden: "hr"
+  minuten: "min"
+  nach_termin: "after “{titel}”"
+  nach_mail: "after the mail from {von}"
+  vor_erstem: "before the first event"
+  gleich_jetzt: "right now"
+  frei: "{anschluss}, {dauer} free"
+  eingeplant: "Mail from {von}: {betreff}, scheduled for {uhrzeit}"
+  ungelesen: "Unread: "
+  konversation: "{anzahl} mails in this conversation"
+  angekommen: "Arrived"
+  menschen: "From people"
+  automatisch: "Automatic"
+  alle_erledigt: "Mark all {anzahl} as done"
+  erledigt: "Done"
+  leer: "All done"
+  zurueck: "Back"
+  aktionen: "Actions for the open mail"
+  hat_platz: "Has a place"
+  wann: "When will you deal with it?"
+  liegt: "Scheduled {platz}."
+  zuruecklegen: "Back to “Arrived”"
+  verlegen: "Move to"
+  tag_uhrzeit: "{tag}, {uhrzeit}"
+  meldung_platz: "“{betreff}” is scheduled {platz}"
+  meldung_zurueck: "“{betreff}” is back in “Arrived”"
+  meldung_erledigt: "“{betreff}” done"
+  meldung_alle: "{anzahl} mails done"
+  rueckgaengig: "Undo"
+  schliessen: "Dismiss message"
+
+slidehtml:
+  farben:
+    "--color-background": "Background"
+    "--color-text": "Text"
+    "--color-muted": "Muted text"
+    "--color-surface": "Surface"
+    "--color-accent": "Accent"
+    "--color-accent-2": "Accent 2"
+  effekte:
+    appear: "Appear"
+    fade-in: "Fade in"
+    fly-in: "Fly in"
+    zoom-in: "Zoom in"
+  kein_effekt: "No animation"
+  rahmen:
+    left: ["X", "X position"]
+    top: ["Y", "Y position"]
+    width: ["W", "Width"]
+    height: ["H", "Height"]
+  masse: "W {breite} · H {hoehe}"
+  folie: "Slide {nummer}"
+  stand: "Slide {nummer} of {anzahl} · {masse} · Zoom {zoom}%"
+  nichts_gewaehlt: "No element selected. Tap an element on the slide."
+  folgt_theme: "{farbe} · changes with the theme"
+  aus_layout: "Color from the layout"
+  textfeld: "Text box"
+  anordnen: "Arrange"
+  farbe: "Color from the theme"
+  animation: "Animation"
+  effekt: "Effect"
+  inhalt: "Content (HTML)"

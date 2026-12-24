@@ -1,0 +1,100 @@
+# Startseite. Was die kleinen Programme beim Benutzen sagen, steht in demos.yml.
+titel: "BitShiftDev: Vier Programme zum Ausprobieren"
+beschreibung: "Timo Mielek schreibt Desktop-Programme. Hier kannst du kleine Versionen davon benutzen: Maven Detective, Mycel, Daylane und SlideHTML."
+kurz: "Timo Mielek schreibt Desktop-Programme. Hier kannst du kleine Versionen davon benutzen."
+ueberschrift: "Ich bin Timo Mielek und entwickle Desktop-Programme."
+vorstellung: "Ich studiere dual Wirtschaftsinformatik. Diese vier Programme kannst du hier direkt ausprobieren."
+
+maven:
+  aufgabe: "Füge ein Maven-Log ein und lies die Diagnose."
+  log: "Maven-Log"
+  platzhalter: "Log hier einfügen"
+  beispiele:
+    - { id: "jdk", text: "JDK zu alt" }
+    - { id: "jar", text: "JAR kaputt" }
+    - { id: "modul", text: "Modul fehlt" }
+    - { id: "datei", text: "Kein Schreibrecht" }
+  leeren: "Leeren"
+  leer: "Noch keine Diagnose."
+  von_hand: "Von Hand"
+  kopieren: "Bericht kopieren"
+  falsch: "Falsch erkannt?"
+  erklaerung:
+    - "Das ist die Diagnose-Karte aus dem Plugin mit demselben Regelkatalog. Alles läuft in deinem Browser, dein Log bleibt bei dir. Meldest du eine falsche Diagnose, anonymisiere das Log bitte vorher."
+    - "Das Plugin geht weiter: Es sieht in settings.xml, JDK und lokalem Repository nach, ob der Verdacht stimmt. Viele Fehler behebt es auf Klick."
+  mehr: "Mehr über Maven Detective"
+  lizenz: "Kostenlos und quelloffen, Apache 2.0"
+
+mycel:
+  aufgabe: "Meine Notizen über mich. Du kannst sie bearbeiten."
+  notizen: "Notizen"
+  vault: "Über mich"
+  suche: "Notizen durchsuchen"
+  suchen: "Suchen …"
+  neu: "Neu"
+  dateien: "Dateien"
+  notiz: "Notiz"
+  bearbeiten: "Bearbeiten"
+  notiz_bearbeiten: "Notiz bearbeiten"
+  anfang: "Ich bin Softwareentwickler im dualen Studium der Wirtschaftsinformatik. Ich will wissen, wie etwas ganz unten funktioniert, bevor ich obendrauf baue."
+  umfeld_notiz: "Umfeld der Notiz"
+  umfeld: "Umfeld"
+  verbunden: "Verbunden mit"
+  gliederung: "In dieser Notiz"
+  erwaehnt: "Erwähnt in"
+  links: "Links"
+  erklaerung: "Das ist Mycel im Kleinen. Heute, Kalender, Eingang, die große Karte und Plugins gibt es nur im Programm selbst, und dort schreibst du direkt in der formatierten Notiz. Was du hier änderst, ist beim Neuladen wieder weg. In Mycel liegt es als Textdatei auf deinem Rechner."
+  zuruecksetzen: "Zurücksetzen"
+  mehr: "Mehr über Mycel"
+  lizenz: "Kostenlos und quelloffen, MPL 2.0"
+
+daylane:
+  aufgabe: "Öffne eine Mail und gib ihr einen Platz im Tag."
+  heute: "Heute"
+  ohne_js: "Zum Ausprobieren braucht dieser Teil JavaScript."
+  erklaerung:
+    - "Das ist die Startansicht von Daylane im Kleinen, mit den erfundenen Mails aus seinem Demo-Modus. Der rote Strich zeigt deine Uhrzeit, und die freien Lücken entstehen nach denselben Regeln."
+    - "Am Computer kannst du Mails auch auf die Spur ziehen. Kalender, Personen, Suche und das Schreiben von Mails gibt es nur im Programm selbst."
+  mehr: "Mehr über Daylane"
+  lizenz: "Als .deb, .rpm und AppImage, quelloffen unter GPL 3.0"
+
+slidehtml:
+  aufgabe: "Tipp einen Text an, ändere ihn und spiel die Folien ab."
+  datei: "Vorstellung.slides.html"
+  vorschau: "Vorschau"
+  praesentieren: "Präsentieren"
+  folien: "Folien"
+  # Die vier Folien, mit denen man anfängt
+  folie1: { titel: "SlideHTML", text: "Präsentationen, die nur eine HTML-Datei sind." }
+  folie2:
+    titel: "Eine Datei genügt"
+    punkte: ["Folien, Bilder und Abspieler in einem", "Zum Ansehen reicht ein Browser", "Der Editor öffnet sie wieder"]
+  folie3: { titel: "Ändere etwas", text: "Tipp diesen Text an. Du kannst ihn verschieben, umfärben und umschreiben." }
+  folie4: { titel: "Noch in Arbeit", text: "Der Editor ist noch nicht öffentlich." }
+  praesentation: "Präsentation"
+  zurueck: "Zurück"
+  weiter: "Weiter"
+  beenden: "Beenden"
+  erklaerung:
+    - "Das ist der Editor im Kleinen, mit dem Standard-Theme und den Animationen aus SlideHTML. Neue Folien, Formen, Bilder, Layouts und Sprechernotizen gibt es nur im Programm selbst."
+    - "Speichern heißt dort: eine einzige HTML-Datei, in der Folien, Bilder und Abspieler stecken. Wer sie öffnet, braucht nur einen Browser."
+  mehr: "Mehr über SlideHTML"
+
+zuletzt: "Zuletzt erschienen"
+
+ueber:
+  titel: "Über mich"
+  text: "Ich bin Timo, studiere dual Wirtschaftsinformatik und entwickle Werkzeuge für Entwickler und Desktop-Programme. Ich will wissen, wie etwas ganz unten funktioniert, und baue darauf klare, praktische Software: kleine Commits, lesbarer Code und Tests dort, wo sie zählen."
+  mehr:
+    - name: "Java"
+      text: 'Hier bin ich zuhause. Damit ist <a href="/maven-detective.html#technik">Maven Detective</a> gebaut, vom Kern bis zum Plugin für IntelliJ IDEA.'
+    - name: "TypeScript und Angular"
+      text: 'Damit entstehen die Oberflächen von <a href="/mycel.html#technik">Mycel</a>, Daylane und SlideHTML.'
+    - name: "Rust"
+      text: 'Steckt mit Tauri unter <a href="/daylane.html#technik">Daylane</a> und SlideHTML, dort wo es um Netz, Dateien und Verschlüsselung geht.'
+  ausserdem: "Außerdem arbeite ich mit Jakarta EE, Electron, Node.js, Maven, Playwright, GitHub Actions und Linux."
+
+kontakt:
+  titel: "Kontakt"
+  text: "Ich freue mich über Rückmeldungen, Ideen und gemeinsame Projekte. Einen Fehler meldest du am besten als Issue beim jeweiligen Programm auf GitHub."
+  github: "@BitShiftDev auf GitHub"

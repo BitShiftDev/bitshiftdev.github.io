@@ -1,0 +1,36 @@
+# Kopf, Fuß und alles, was auf mehreren Seiten steht. Diese Dateien gibt es je Sprache mit denselben
+# Schlüsseln. Texte dürfen HTML enthalten.
+sprachname: "Deutsch"
+start: "/" # Adresse der Startseite, davor stehen auch die Projektseiten
+locale: "de_DE"
+datum: "%d.%m.%Y"
+vorschau: "/bilder/" # Ordner der Vorschaubilder für geteilte Links
+vorschau_alt: "BitShiftDev mit den vier Programmen"
+von: "von BitShiftDev"
+beruf: "Softwareentwickler"
+
+sprunglink: "Zum Inhalt springen"
+navigation: "Hauptnavigation"
+programme: "Programme"
+ueber_mich: "Über mich"
+mail: "Mail"
+impressum: "Impressum"
+datenschutz: "Datenschutz"
+quelltext: "Quelltext dieser Seite"
+
+ausprobieren: "Im Browser ausprobieren"
+quellcode: "Quellcode"
+version: "Version"
+auf_dieser_seite: "Auf dieser Seite"
+ganzes_fenster: "Ganzes Fenster ansehen"
+downloads: "Zu den Downloads auf GitHub"
+neuigkeiten: "Neuigkeiten"
+alle_versionen: "Alle Versionen auf GitHub"
+weitere: "Weitere Programme"
+
+# Knopf für die Maskottchen, liest js/maskottchen/. {name} ist der Name der Figur.
+figur:
+  anhalten: "{name} anhalten"
+  weiter: "{name} weitermachen lassen"
+  weiterlaufen: "{name} weiterlaufen lassen"
+  alle: "Figuren"

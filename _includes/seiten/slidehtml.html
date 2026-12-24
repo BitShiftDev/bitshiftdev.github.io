@@ -1,0 +1,33 @@
+{%- include sprache.html -%}
+{%- assign t = texte.slidehtml -%}
+{%- assign ordner = "/bilder/screenshots/slidehtml/" %}
+  {% include held.html ordner=ordner bild="editor" breite="1111" hoehe="900" alt=t.held %}
+
+  {% include inhaltsliste.html liste=t.inhalt %}
+
+  <section class="teil" id="im-editor">
+    <h2>{{ t.bearbeiten.titel }}</h2>
+    {% include mehr.html liste=t.bearbeiten.mehr %}
+  </section>
+
+  <section class="teil" id="vorfuehren">
+    <h2>{{ t.vorfuehren.titel }}</h2>
+    {% include reihe.html text=t.vorfuehren.referent ordner=ordner bild="referent" gross="referent" breite="1600" hoehe="1000" %}
+    {% include mehr.html liste=t.vorfuehren.mehr %}
+  </section>
+
+  <section class="teil" id="datei">
+    <h2>{{ t.datei.titel }}</h2>
+    <p class="einleitung">{{ t.datei.einleitung }}</p>
+    <pre class="code" tabindex="0" role="region" aria-label="{{ t.datei.aufbau }}"><code>&lt;main class="deck"&gt;
+  &lt;section class="slide" data-layout="title"&gt;
+    &lt;h1&gt;{{ t.datei.willkommen }}&lt;/h1&gt;
+  &lt;/section&gt;
+&lt;/main&gt;</code></pre>
+    {% include punkte.html liste=t.datei.punkte %}
+  </section>
+
+  <section class="teil" id="technik">
+    <h2>{{ t.technik.titel }}</h2>
+    {% include mehr.html liste=t.technik.mehr %}
+  </section>

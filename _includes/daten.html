@@ -1,13 +1,14 @@
-{%- comment -%} Strukturierte Daten für Suchmaschinen, siehe schema.org {%- endcomment -%}
+{%- comment -%} Strukturierte Daten für Suchmaschinen, siehe schema.org. Nutzt `seite`, `adresse` und `bild` aus dem Grundgerüst. {%- endcomment -%}
 <script type="application/ld+json">
 {%- if include.programm %}
 {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": {{ include.programm.name | jsonify }},
-  "description": {{ page.beschreibung | jsonify }},
-  "url": "{{ site.url }}/{{ include.programm.datei }}",
-  "image": "{{ site.url }}/bilder/vorschau-{{ include.programm.datei }}.png",
+  "description": {{ seite.beschreibung | jsonify }},
+  "url": "{{ adresse }}",
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "{{ adresse }}", "inLanguage": "{{ sprache }}" },
+  "image": "{{ bild }}",
   "applicationCategory": {{ include.programm.kategorie | jsonify }},
   {% if include.programm.laden -%}
   "operatingSystem": "{{ include.programm.betriebssysteme }}",
@@ -17,20 +18,20 @@
   "sameAs": "{{ include.programm.quelle }}",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
   {% endif -%}
-  "author": { "@type": "Person", "name": "Timo Mielek", "url": "{{ site.url }}/" }
+  "author": { "@type": "Person", "name": "Timo Mielek", "url": "{{ site.url }}{{ allgemein.start }}" }
 }
 {%- else %}
 {
   "@context": "https://schema.org",
   "@type": "WebSite",
   "name": "BitShiftDev",
-  "url": "{{ site.url }}/",
-  "inLanguage": "de",
+  "url": "{{ adresse }}",
+  "inLanguage": "{{ sprache }}",
   "author": {
     "@type": "Person",
     "name": "Timo Mielek",
-    "url": "{{ site.url }}/",
-    "jobTitle": "Softwareentwickler",
+    "url": "{{ adresse }}",
+    "jobTitle": {{ allgemein.beruf | jsonify }},
     "sameAs": ["https://github.com/BitShiftDev"]
   }
 }

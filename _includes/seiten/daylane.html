@@ -1,0 +1,51 @@
+{%- include sprache.html -%}
+{%- assign t = texte.daylane -%}
+{%- assign programm = site.data.programme | where: "id", "daylane" | first -%}
+{%- assign ordner = "/bilder/screenshots/daylane/" %}
+  {% include held.html ordner=ordner bild="mail" breite="930" hoehe="810" alt=t.held %}
+
+  {% include inhaltsliste.html liste=t.inhalt %}
+
+  <section class="teil" id="funktionen">
+    <h2>{{ t.funktionen.titel }}</h2>
+    <p class="einleitung">{{ t.funktionen.einleitung }}</p>
+    {% include reihe.html text=t.funktionen.lesen ordner=ordner bild="lesen" modi=true breite="1440" hoehe="1024" %}
+    {% include reihe.html text=t.funktionen.kalender ordner=ordner bild="kalender" gross="kalender-ganz" modi=true breite="1300" hoehe="705" %}
+    {% include reihe.html text=t.funktionen.konten ordner=ordner bild="konten" gross="konten-ganz" modi=true breite="960" hoehe="760" %}
+    {% include reihe.html text=t.funktionen.regeln ordner=ordner bild="regeln" gross="regeln-ganz" modi=true breite="1040" hoehe="670" %}
+    {% include mehr.html liste=t.funktionen.mehr %}
+  </section>
+
+  <section class="teil" id="daten">
+    <h2>{{ t.daten.titel }}</h2>
+    {% include mehr.html liste=t.daten.mehr %}
+    {% include punkte.html liste=t.daten.punkte %}
+  </section>
+
+  <section class="teil" id="installieren">
+    <h2>{{ t.installieren.titel }}</h2>
+    <p class="einleitung">{{ t.installieren.einleitung }}</p>
+    <pre class="code" tabindex="0" role="region" aria-label="{{ t.installieren.befehle }}"><code># Debian, Ubuntu
+sudo apt install ./Daylane_{{ programm.version }}_amd64.deb
+
+# Fedora
+sudo dnf install ./Daylane-{{ programm.version }}-1.x86_64.rpm
+
+# AppImage
+chmod +x Daylane_{{ programm.version }}_amd64.AppImage
+./Daylane_{{ programm.version }}_amd64.AppImage</code></pre>
+    <div class="links"><a href="{{ programm.laden.ziel }}">{{ allgemein.downloads }}</a></div>
+    <h3>{{ t.installieren.konto_titel }}</h3>
+    <p class="einleitung">{{ t.installieren.konto }}</p>
+  </section>
+
+  <section class="teil" id="technik">
+    <h2>{{ t.technik.titel }}</h2>
+    {% include mehr.html liste=t.technik.mehr zwei=true %}
+  </section>
+
+  <section class="teil" id="grenzen">
+    <h2>{{ t.grenzen.titel }}</h2>
+    {% include mehr.html liste=t.grenzen.mehr zwei=true %}
+    {% include punkte.html liste=t.grenzen.punkte %}
+  </section>

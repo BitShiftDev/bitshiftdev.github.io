@@ -1,0 +1,234 @@
+{%- include sprache.html -%}
+{%- assign t = texte.start -%}
+<main id="inhalt">
+  <div class="start">
+    <div class="vorstellung">
+      <h1>{{ t.ueberschrift }}</h1>
+      <p>{{ t.vorstellung }}</p>
+    </div>
+    <ul class="karten" id="programme">
+      {% for programm in site.data.programme -%}
+      {% capture ziel %}#{{ programm.id }}{% endcapture -%}
+      {% include karte.html programm=programm ziel=ziel %}
+      {% endfor -%}
+    </ul>
+  </div>
+
+  <section class="projekt maven" id="maven">
+    {% include schild.html id="maven" %}
+    <div class="probe">
+    <h3>{{ t.maven.aufgabe }}</h3>
+
+    <div class="arbeitsplatz">
+      <div class="log">
+        <textarea id="log" aria-label="{{ t.maven.log }}" spellcheck="false" autocomplete="off" autocapitalize="none" placeholder="{{ t.maven.platzhalter }}"></textarea>
+        <div class="beispiele">
+          {% for beispiel in t.maven.beispiele -%}
+          <button type="button" class="taste" data-beispiel="{{ beispiel.id }}">{{ beispiel.text }}</button>
+          {% endfor -%}
+          <button type="button" class="taste" id="leeren">{{ t.maven.leeren }}</button>
+        </div>
+      </div>
+
+      <div class="befund" aria-live="polite">
+        <p id="befund-leer">{{ t.maven.leer }}</p>
+        <article id="befund-karte" hidden>
+          <header>
+            <h4 id="befund"></h4>
+            <p><span id="sicherheit" class="etikett"></span> <span id="befund-zeit"></span></p>
+          </header>
+          <p id="ursache"></p>
+          <div data-teil>
+            <h5>{{ t.maven.von_hand }}</h5>
+            <ul><li id="loesung"></li></ul>
+          </div>
+          <details id="belege" data-teil>
+            <summary></summary>
+            <div></div>
+          </details>
+          <p id="befund-fuss">
+            <button type="button" id="kopieren">{{ t.maven.kopieren }}</button>
+            <span aria-hidden="true">·</span>
+            <a href="https://github.com/BitShiftDev/maven-detective/issues/new?template=misdiagnosis.yml">{{ t.maven.falsch }}</a>
+          </p>
+        </article>
+      </div>
+    </div>
+
+    <div class="kleingedruckt">
+      {% for absatz in t.maven.erklaerung -%}
+      <p>{{ absatz }}</p>
+      {% endfor -%}
+    </div>
+    <div class="links">
+      <a href="{{ allgemein.start }}maven-detective.html">{{ t.maven.mehr }}</a>
+      <span>{{ t.maven.lizenz }}</span>
+    </div>
+    </div>
+  </section>
+
+  <section class="projekt mycel" id="mycel">
+    {% include schild.html id="mycel" %}
+    <div class="probe">
+    <h3>{{ t.mycel.aufgabe }}</h3>
+    {% assign mycel = site.data.programme | where: "id", "mycel" | first -%}
+    <div class="vault" data-version="{{ mycel.version }}">
+      <nav class="seite" aria-label="{{ t.mycel.notizen }}">
+        <p class="vaultname">{{ t.mycel.vault }}</p>
+        <div class="suchzeile">
+          <input type="search" id="myc-suche" aria-label="{{ t.mycel.suche }}" placeholder="{{ t.mycel.suchen }}" autocomplete="off">
+          <button type="button" id="myc-neu">{{ t.mycel.neu }}</button>
+        </div>
+        <details id="myc-dateien" open>
+          <summary>{{ t.mycel.dateien }}</summary>
+          <div id="myc-baum"></div>
+        </details>
+      </nav>
+      <article class="notiz">
+        <p class="reiter"><span id="notiz-tab">Timo</span></p>
+        <header>
+          <p id="notiz-pfad"><b>Timo</b></p>
+          <button type="button" id="bearbeiten">{{ t.mycel.bearbeiten }}</button>
+        </header>
+        <div id="notiz-text" tabindex="0" role="region" aria-label="{{ t.mycel.notiz }}">
+          <p>{{ t.mycel.anfang }}</p>
+        </div>
+        <textarea id="notiz-feld" aria-label="{{ t.mycel.notiz_bearbeiten }}" hidden></textarea>
+      </article>
+      <aside class="umfeld" aria-label="{{ t.mycel.umfeld_notiz }}">
+        <p class="reiter"><span>{{ t.mycel.umfeld }}</span></p>
+        <div class="umfeld-inhalt" tabindex="0" role="region" aria-label="{{ t.mycel.umfeld }}">
+          <section id="myc-verbunden">
+            <h4>{{ t.mycel.verbunden }} <span class="menge" id="myc-anzahl"></span></h4>
+            <div id="karte"></div>
+            <p id="myc-rest"></p>
+          </section>
+          <section id="myc-gliederung"><h4>{{ t.mycel.gliederung }}</h4><div></div></section>
+          <section id="myc-erwaehnt"><h4>{{ t.mycel.erwaehnt }} <span class="menge"></span></h4><div></div></section>
+          <section id="myc-links"><h4>{{ t.mycel.links }} <span class="menge"></span></h4><div></div></section>
+        </div>
+      </aside>
+      <p class="stand" id="myc-stand"></p>
+    </div>
+    <div class="unter-vault">
+      <p>{{ t.mycel.erklaerung }}</p>
+      <button type="button" class="taste" id="notizen-neu">{{ t.mycel.zuruecksetzen }}</button>
+    </div>
+    <div class="links">
+      <a href="{{ allgemein.start }}mycel.html">{{ t.mycel.mehr }}</a>
+      <span>{{ t.mycel.lizenz }}</span>
+    </div>
+    </div>
+  </section>
+
+  <section class="projekt daylane" id="daylane">
+    {% include schild.html id="daylane" %}
+    <div class="probe">
+    <h3>{{ t.daylane.aufgabe }}</h3>
+    <div class="fenster" id="daylane-fenster">
+      <p class="datum" id="datum">{{ t.daylane.heute }}</p>
+      <div id="spur" tabindex="0" role="group" aria-label="{{ t.daylane.heute }}"></div>
+      <div id="tag-unten"><p>{{ t.daylane.ohne_js }}</p></div>
+      <div id="tag-meldung" role="status"></div>
+    </div>
+    <div class="kleingedruckt">
+      {% for absatz in t.daylane.erklaerung -%}
+      <p>{{ absatz }}</p>
+      {% endfor -%}
+    </div>
+    <div class="links">
+      <a href="{{ allgemein.start }}daylane.html">{{ t.daylane.mehr }}</a>
+      <span>{{ t.daylane.lizenz }}</span>
+    </div>
+    </div>
+  </section>
+
+  <section class="projekt slidehtml" id="slidehtml">
+    {% include schild.html id="slidehtml" %}
+    <div class="probe">
+    <h3>{{ t.slidehtml.aufgabe }}</h3>
+    <div class="editor" id="editor">
+      <div class="leiste">
+        <p>{{ t.slidehtml.datei }}</p>
+        <button type="button" id="vorschau">{{ t.slidehtml.vorschau }}</button>
+        <button type="button" id="praesentieren" class="blau" hidden>{{ t.slidehtml.praesentieren }}</button>
+      </div>
+      <div class="folienliste">
+        <h4>{{ t.slidehtml.folien }}</h4>
+        <ol id="folien-klein"></ol>
+      </div>
+      <div class="flaeche">
+        <div class="blatt-rahmen">
+          <div class="folien" id="folien">
+            <section class="slide" data-layout="title">
+              <div class="el" data-id="e1" data-placeholder="title" style="left:80px; top:150px; width:800px; height:130px"><h1>{{ t.slidehtml.folie1.titel }}</h1></div>
+              <div class="el" data-id="e2" data-placeholder="subtitle" style="left:80px; top:300px; width:800px; height:110px"><p>{{ t.slidehtml.folie1.text }}</p></div>
+            </section>
+            <section class="slide" data-layout="title-content" data-transition="fade">
+              <div class="el" data-id="e3" data-placeholder="title" style="left:60px; top:50px; width:840px; height:90px"><h2>{{ t.slidehtml.folie2.titel }}</h2></div>
+              <div class="el" data-id="e4" data-placeholder="body" data-anim="fade-in" style="left:60px; top:190px; width:840px; height:60px"><ul><li>{{ t.slidehtml.folie2.punkte[0] }}</li></ul></div>
+              <div class="el" data-id="e5" data-anim="fade-in" style="left:60px; top:275px; width:840px; height:60px"><ul><li>{{ t.slidehtml.folie2.punkte[1] }}</li></ul></div>
+              <div class="el" data-id="e6" data-anim="fly-in" style="left:60px; top:360px; width:840px; height:60px"><ul><li>{{ t.slidehtml.folie2.punkte[2] }}</li></ul></div>
+            </section>
+            <section class="slide" data-layout="title-content" data-transition="slide">
+              <div class="el" data-id="e7" data-placeholder="title" style="left:60px; top:50px; width:840px; height:90px"><h2>{{ t.slidehtml.folie3.titel }}</h2></div>
+              <div class="el" data-id="e8" data-placeholder="body" style="left:60px; top:190px; width:840px; height:180px"><p>{{ t.slidehtml.folie3.text }}</p></div>
+            </section>
+            <section class="slide" data-layout="section" data-transition="zoom">
+              <div class="el" data-id="e9" data-placeholder="title" style="left:80px; top:170px; width:800px; height:90px"><h2>{{ t.slidehtml.folie4.titel }}</h2></div>
+              <div class="el" data-id="e10" data-anim="zoom-in" style="left:80px; top:290px; width:800px; height:110px"><p>{{ t.slidehtml.folie4.text }}</p></div>
+            </section>
+          </div>
+        </div>
+      </div>
+      <div class="inspektor" id="inspektor" aria-live="off"></div>
+      <p class="stand" id="folien-stand"></p>
+      <div class="abspielen" id="abspielen" hidden>
+        <div class="schirm" id="schirm" tabindex="0" role="group" aria-label="{{ t.slidehtml.praesentation }}"></div>
+        <div class="steuerung">
+          <button type="button" id="folie-zurueck" aria-label="{{ t.slidehtml.zurueck }}">&larr;</button>
+          <output id="folie-stand"></output>
+          <button type="button" id="folie-weiter" aria-label="{{ t.slidehtml.weiter }}">&rarr;</button>
+          <button type="button" id="folie-ende">{{ t.slidehtml.beenden }}</button>
+        </div>
+      </div>
+    </div>
+    <div class="kleingedruckt">
+      {% for absatz in t.slidehtml.erklaerung -%}
+      <p>{{ absatz }}</p>
+      {% endfor -%}
+    </div>
+    <div class="links">
+      <a href="{{ allgemein.start }}slidehtml.html">{{ t.slidehtml.mehr }}</a>
+    </div>
+    </div>
+  </section>
+
+  <section class="kontakt">
+    <div class="frisch">
+      <h2>{{ t.zuletzt }}</h2>
+      <dl class="mehr">
+        {% for programm in site.data.programme -%}
+        {% if programm.neues -%}
+        {% assign eintrag = programm.neues | first -%}
+        <div>
+          <dt><a href="{{ allgemein.start }}{{ programm.datei }}.html#neues">{{ programm.name }} {{ eintrag.version }}</a></dt>
+          <dd><time datetime="{{ eintrag.datum | date: "%Y-%m-%d" }}">{{ eintrag.datum | date: allgemein.datum }}</time></dd>
+          <dd>{{ eintrag[sprache] }}</dd>
+        </div>
+        {% endif -%}
+        {% endfor -%}
+      </dl>
+    </div>
+    <div class="ueber" id="ueber-mich">
+      <h2>{{ t.ueber.titel }}</h2>
+      <p>{{ t.ueber.text }}</p>
+      {% include mehr.html liste=t.ueber.mehr %}
+      <p>{{ t.ueber.ausserdem }}</p>
+    </div>
+    <h2>{{ t.kontakt.titel }}</h2>
+    <a class="gross" href="mailto:timomielek@bitshiftdev.de">timomielek@bitshiftdev.de</a>
+    <p>{{ t.kontakt.text }}</p>
+    <div class="links"><a href="https://github.com/BitShiftDev">{{ t.kontakt.github }}</a></div>
+  </section>
+</main>

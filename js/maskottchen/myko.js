@@ -5,6 +5,7 @@
 // in der Kante, und nur die Fadenspitze wächst weiter, bis er an der nächsten Kante wieder auftaucht.
 // Eine Stelle, an der er Text oder Links verdecken würde, lässt er aus.
 
+import { figur as texte, fuelle } from "../texte.js";
 import { freiesStueck, hindernisse, kasten } from "./platz.js";
 
 const BILD = { breite: 22, hoehe: 23 };
@@ -49,7 +50,7 @@ ebene.append(zeichnung, fenster);
 const knopf = document.createElement("button");
 knopf.type = "button";
 knopf.className = "anhalten";
-knopf.textContent = "Myko anhalten";
+knopf.textContent = fuelle(texte.anhalten, { name: "Myko" });
 
 let weg = null;
 let ort = 0; // zurückgelegte Strecke auf dem Weg
@@ -438,7 +439,7 @@ fenster.addEventListener("click", huepfe);
 
 knopf.addEventListener("click", () => {
   angehalten = !angehalten;
-  knopf.textContent = angehalten ? "Myko weiterlaufen lassen" : "Myko anhalten";
+  knopf.textContent = fuelle(angehalten ? texte.weiterlaufen : texte.anhalten, { name: "Myko" });
   if (!angehalten) los();
   else if (!laeuft) pose();
 });

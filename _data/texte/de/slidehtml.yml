@@ -1,0 +1,61 @@
+beschreibung: "SlideHTML ist ein Editor für Präsentationen, die aus einer einzigen HTML-Datei bestehen und in jedem Browser laufen."
+einleitung: "SlideHTML ist ein Editor für Präsentationen. Gespeichert wird eine einzige HTML-Datei: Ein Doppelklick öffnet sie im Browser als Vortrag, und der Editor liest dieselbe Datei wieder ein."
+fakten:
+  - name: "Stand"
+    text: "In Arbeit, noch nicht öffentlich"
+  - name: "Geplant für"
+    text: "Windows, macOS und Linux"
+  - name: "Zum Ansehen reicht"
+    text: "ein aktueller Browser"
+held: "Der Editor von SlideHTML: links die Folien, in der Mitte die Arbeitsfläche mit einer ausgewählten Form, rechts ihre Eigenschaften."
+inhalt:
+  - { ziel: "im-editor", text: "Bearbeiten" }
+  - { ziel: "vorfuehren", text: "Vorführen" }
+  - { ziel: "datei", text: "Die Datei" }
+  - { ziel: "technik", text: "Technik" }
+
+bearbeiten:
+  titel: "Bearbeiten"
+  mehr:
+    - name: "Auf der Folie"
+      text: "Texte, Formen und Bilder einfügen, verschieben, skalieren und drehen, auch mehrere zugleich. Bilder werden beim Einfügen verkleinert."
+    - name: "Folien ordnen"
+      text: "Kleine Vorschauen zeigen jede Folie, wie sie ist. Du ziehst sie in die richtige Reihenfolge und wählst Layout und Übergang."
+    - name: "Automatisch gesichert"
+      text: "Der Editor sichert deine Arbeit automatisch und stellt sie nach einem Absturz wieder her. Jeden Schritt kannst du rückgängig machen."
+
+vorfuehren:
+  titel: "Vorführen"
+  referent:
+    titel: "Mit Notizen und Uhr"
+    absaetze:
+      - "Die Taste S öffnet die Referentenansicht: aktuelle und nächste Folie, deine Notizen, Laufzeit und Uhrzeit. Das Publikum sieht nur die Folie."
+    alt: "Referentenansicht mit der aktuellen Folie „Bedienung“, der nächsten Folie, einer Notiz, Laufzeit und Uhrzeit."
+  mehr:
+    - name: "Steuern"
+      text: "Tastatur, Klick, Wischen oder Fernbedienung. B macht den Bildschirm schwarz, F schaltet auf Vollbild."
+    - name: "Bewegung"
+      text: "Elemente blenden nacheinander ein, und Folien wechseln mit einem Übergang."
+    - name: "Drucken"
+      text: "Über den Druckdialog wird daraus ein PDF mit einer Folie je Seite."
+
+datei:
+  titel: "Die Datei"
+  einleitung: "Es gibt kein verstecktes Format. Jede Folie ist ein Abschnitt in normalem HTML, hier etwas vereinfacht:"
+  aufbau: "Vereinfachter Aufbau einer Präsentation"
+  willkommen: "Willkommen bei SlideHTML"
+  punkte:
+    - "Bilder und der Abspieler stecken in der Datei. Zum Vorführen braucht sie kein Internet."
+    - "Der Abspieler ist rund 20 KB groß."
+    - "Was der Editor nicht kennt, lässt er beim Speichern stehen."
+    - "Weil alles Text ist, zeigt Git, was sich zwischen zwei Fassungen geändert hat."
+
+technik:
+  titel: "So ist es gebaut"
+  mehr:
+    - name: "Das Problem"
+      text: "Wer eine Präsentation weitergibt, hofft, dass beim Empfänger das passende Programm samt Schriften installiert ist. Einen Browser hat jeder."
+    - name: "Die wichtigste Entscheidung"
+      text: "Die Datei ist Dokument und Abspieler zugleich. Was du speicherst, kannst du ohne weiteren Schritt vorführen."
+    - name: "Technik"
+      text: "Tauri mit Rust, die Oberfläche in Angular. Der Abspieler in der Datei kommt ohne beides aus."

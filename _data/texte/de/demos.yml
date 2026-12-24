@@ -1,0 +1,238 @@
+# Texte, die die kleinen Programme der Startseite beim Benutzen zeigen. Das Grundgerüst legt sie als
+# JSON in die Seite, js/texte.js liest sie dort. {name} und andere Wörter in Klammern setzt das Skript ein.
+# Die Regeln von Maven Detective stehen mit beiden Sprachen in js/demos/maven-regeln.js.
+maven:
+  sicher: "sicher"
+  wahrscheinlich: "wahrscheinlich"
+  zeit: "Zwischenablage · {uhrzeit}"
+  belege: "Belege ({anzahl})"
+  gruen:
+    titel: "Build grün"
+    etikett: "Referenz"
+    text: "Der Maven-Lauf war erfolgreich. Scheitert ein späterer Lauf, zeigt die Karte im Plugin, was sich seitdem geändert hat."
+  leer: "Noch keine Diagnose. Füg ein Log ein oder nimm ein Beispiel."
+  kein_log: "Das ist kein Maven-Log mit Fehlerzeilen ([ERROR]). Kopier das Log am besten ganz, mit den letzten Zeilen."
+  unbekannt:
+    titel: "Unbekannter Fehler"
+    ursache: "Kein Eintrag im Fehlerkatalog passt. Erste Fehlermeldung: {meldung}"
+    loesung: "Als Testfall melden („Falsch erkannt“), damit der Katalog wächst"
+  jdk_loesung: "Maven mit JDK {required} starten (JAVA_HOME oder Runner-JDK)"
+  kopieren: "Bericht kopieren"
+  kopiert: "Bericht liegt in der Zwischenablage."
+  nicht_kopiert: "Kopieren hat der Browser nicht erlaubt."
+  bericht:
+    titel: "Maven-Build fehlgeschlagen: {fehler}"
+    ursache: "Ursache"
+    belege: "Belege"
+    loesung: "Vorgeschlagene Behebung:"
+    umgebung: "Umgebung"
+    fuss: "Erstellt mit Maven Detective"
+
+mycel:
+  start: "Timo" # Notiz, die zuerst offen ist
+  eigenschaften: "Eigenschaften"
+  bild: "Myko, ein Pilz aus Pixeln"
+  nichts: "Dazu findet Mycel nichts."
+  anders: "Eine andere Schreibweise, weniger Wörter oder ein Teilwort finden oft mehr."
+  weitere: "{anzahl} weitere"
+  nicht_angelegt: "Noch nicht angelegt"
+  eigenschaft: "Eigenschaft „{name}“"
+  wort: "Wort"
+  woerter: "Wörter"
+  zeichen_eins: "Zeichen"
+  zeichen: "Zeichen"
+  lesen: "Leseansicht"
+  bearbeiten: "Bearbeiten"
+  unbenannt: "Unbenannt"
+  notizen:
+    "Programme/Daylane": |-
+      ---
+      lizenz: GPL-3.0
+      technik: ["[[Rust]]", "[[Angular]]"]
+      tags: [programm]
+      ---
+      # Daylane
+
+      Mail und Kalender in einer Spur. Kommt gleich weiter unten.
+
+      Unten [[Rust]], oben [[Angular]].
+    "Programme/Maven Detective": |-
+      ---
+      lizenz: Apache-2.0
+      technik: ["[[Java]]"]
+      tags: [programm]
+      ---
+      # Maven Detective
+
+      Liest fehlgeschlagene Maven-Builds. Du hast es oben schon benutzt.
+
+      Geschrieben in [[Java]], zu haben im JetBrains Marketplace.
+    "Programme/Mycel": |-
+      ---
+      version: {version}
+      lizenz: MPL-2.0
+      technik: ["[[Angular]]"]
+      tags: [programm]
+      ---
+      # Mycel
+
+      Das hier ist ein Nachbau mit zehn Notizen. Das echte Mycel öffnet deinen Obsidian-Vault, wie er ist.
+
+      ## Plugins
+
+      Deine Plugins laufen weiter: **84 der 100** meistgeladenen bestehen den Test sogar ohne Internet.
+
+      ## Vorsicht
+
+      Mycel schreibt in deine Dateien. Mach vorher ein Backup.
+
+      Maskottchen: [[Myko]]
+    "Programme/SlideHTML": |-
+      ---
+      status: in Arbeit
+      technik: ["[[Rust]]", "[[Angular]]"]
+      tags: [programm]
+      ---
+      # SlideHTML
+
+      Präsentationen, die aus einer einzigen HTML-Datei bestehen. Noch in Arbeit, ein Stück davon läuft ganz unten.
+
+      Unten [[Rust]], oben [[Angular]].
+    "Technik/Angular": |-
+      ---
+      tags: [technik]
+      ---
+      # Angular
+
+      Damit sind die Oberflächen von [[Mycel]], [[Daylane]] und [[SlideHTML]] gebaut.
+    "Technik/Java": |-
+      ---
+      tags: [technik]
+      ---
+      # Java
+
+      Der Kern von [[Maven Detective]] läuft ab Java 8 und braucht keine einzige Dependency. Deshalb passt er ins Plugin, ins Terminal und in die CI.
+    "Technik/Rust": |-
+      ---
+      tags: [technik]
+      ---
+      # Rust
+
+      Steckt mit Tauri unter [[Daylane]] und [[SlideHTML]].
+    "BitShiftDev": |-
+      # BitShiftDev
+
+      `1 << 5` ist 32: eine Eins, fünf Stellen nach links geschoben. So etwas heißt Bitshift, daher der Name.
+
+      Kleine Commits, lesbarer Code, Tests, wo sie zählen. Dahinter steckt nur [[Timo]].
+    "Myko": |-
+      # Myko
+
+      ![[myko-ruhig.svg]]
+
+      Ein Zeichen je Pixel, gezeichnet von einem Skript.
+
+      Myko spricht nicht. Bei einem Fehler ist er traurig, aber nie schuldbewusst. Er wohnt in [[Mycel]].
+    "Timo": |-
+      ---
+      github: BitShiftDev
+      tags: [person]
+      ---
+      # Timo Mielek
+
+      Ich bin Softwareentwickler im dualen Studium der Wirtschaftsinformatik. Auf GitHub heiße ich [[BitShiftDev]].
+
+      Ich will wissen, wie etwas ganz unten funktioniert, bevor ich obendrauf baue.
+
+      ## Womit ich arbeite
+
+      - zuhause in [[Java]]
+      - Oberflächen in [[Angular]]
+      - darunter gern [[Rust]]
+
+      ## Was du hier siehst
+
+      Dieses Fenster ist ein kleines [[Mycel]]. Der Pilz heißt [[Myko]].
+
+# \u00ad ist eine weiche Trennstelle, damit lange Titel in schmale Blöcke passen.
+daylane:
+  termine:
+    standup: "Stand-up"
+    kunde: "Kunden\u00adtermin"
+    arzt: "Arzt\u00adtermin"
+    abstimmung: "Abstimmung Projektplan"
+  mails:
+    ben: { von: "Ben Hoff", betreff: "Abstimmung Projektplan Q1", text: "Dienstag passt mir auch, ich buche den Raum." }
+    jana: { von: "Jana Köhler", betreff: "Freigabe für den Nordlicht-Vertrag", text: "Der Vertrag ist von der Rechtsabteilung zurück, zwei Stellen sind geändert. Schaust du vor dem Kundentermin kurz drüber?" }
+    carla: { von: "Carla Weiß", betreff: "Mittagessen morgen?", text: "Wollen wir morgen zusammen essen gehen? Die Kantine hat Linsensuppe." }
+    buchhaltung: { von: "Buchhaltung", adresse: "buchhaltung@example.org", betreff: "Rechnung Dezember", text: "Im Anhang die Rechnung für Dezember. Bitte bis zum 20. prüfen." }
+    tickets: { von: "Ticketsystem", betreff: "3 Tickets warten auf Rückmeldung", text: "Dir sind drei offene Tickets zugewiesen, das älteste seit vier Tagen." }
+  heute: "Heute"
+  morgen: "Morgen"
+  # {wann} ist einer der drei Texte darunter
+  am_tag: "{wann} um {uhrzeit}"
+  wann_heute: "heute"
+  wann_morgen: "morgen"
+  wann_sonst: "am {tag}"
+  stunden: "Std."
+  minuten: "Min."
+  nach_termin: "nach „{titel}“"
+  nach_mail: "nach der Mail von {von}"
+  vor_erstem: "vor dem ersten Termin"
+  gleich_jetzt: "gleich jetzt"
+  frei: "{anschluss}, {dauer} frei"
+  eingeplant: "Mail von {von}: {betreff}, eingeplant für {uhrzeit} Uhr"
+  ungelesen: "Ungelesen: "
+  konversation: "{anzahl} Mails in dieser Konversation"
+  angekommen: "Angekommen"
+  menschen: "Von Menschen"
+  automatisch: "Automatisch"
+  alle_erledigt: "Alle {anzahl} erledigt"
+  erledigt: "Erledigt"
+  leer: "Alles erledigt"
+  zurueck: "Zurück"
+  aktionen: "Aktionen zur geöffneten Mail"
+  hat_platz: "Hat einen Platz"
+  wann: "Wann kümmerst du dich darum?"
+  liegt: "Liegt {platz}."
+  zuruecklegen: "Zurück zu „Angekommen“"
+  verlegen: "Verlegen auf"
+  tag_uhrzeit: "{tag}, {uhrzeit}"
+  meldung_platz: "„{betreff}“ liegt {platz}"
+  meldung_zurueck: "„{betreff}“ liegt wieder bei „Angekommen“"
+  meldung_erledigt: "„{betreff}“ erledigt"
+  meldung_alle: "{anzahl} Mails erledigt"
+  rueckgaengig: "Rückgängig"
+  schliessen: "Meldung schließen"
+
+slidehtml:
+  farben:
+    "--color-background": "Hintergrund"
+    "--color-text": "Text"
+    "--color-muted": "Text gedämpft"
+    "--color-surface": "Fläche"
+    "--color-accent": "Akzent"
+    "--color-accent-2": "Akzent 2"
+  effekte:
+    appear: "Erscheinen"
+    fade-in: "Einblenden"
+    fly-in: "Hereinfliegen"
+    zoom-in: "Hineinzoomen"
+  kein_effekt: "Keine Animation"
+  rahmen: # Kürzel und voller Name
+    left: ["X", "X-Position"]
+    top: ["Y", "Y-Position"]
+    width: ["B", "Breite"]
+    height: ["H", "Höhe"]
+  masse: "B {breite} · H {hoehe}"
+  folie: "Folie {nummer}"
+  stand: "Folie {nummer} von {anzahl} · {masse} · Zoom {zoom} %"
+  nichts_gewaehlt: "Kein Element ausgewählt. Tipp ein Element auf der Folie an."
+  folgt_theme: "{farbe} · ändert sich mit dem Theme"
+  aus_layout: "Farbe aus dem Layout"
+  textfeld: "Textfeld"
+  anordnen: "Anordnen"
+  farbe: "Farbe aus Theme"
+  animation: "Animation"
+  effekt: "Effekt"
+  inhalt: "Inhalt (HTML)"
