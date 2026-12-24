@@ -15,7 +15,26 @@ fakten:
     wert: "Apache 2.0, quelloffen"
 ---
 {%- assign programm = site.data.programme | where: "id", page.programm | first %}
-  <figure class="held"><picture><source media="(max-width: 760px)" srcset="/bilder/screenshots/maven-detective/karte.webp" width="800" height="296"><img src="/bilder/screenshots/maven-detective/karte-ganz.webp" alt="Diagnose-Karte in IntelliJ IDEA: Laufzeitkonflikt in Tests, sicher. Genannt sind das geladene JAR, die verdrängte Version und die nächsten Schritte." width="1516" height="296"></picture></figure>
+  <div class="held">
+    <div class="gegenueber">
+      <section>
+        <h2>Das sagt Maven</h2>
+        <pre tabindex="0" role="region" aria-label="Ausschnitt aus einem Maven-Log"><code>[INFO] Scanning for projects...
+[INFO] Building orders 2.3.0
+[INFO] BUILD FAILURE
+[ERROR] Failed to execute goal on project orders: Could not resolve dependencies for project com.acme:orders:jar:2.3.0: Failed to collect dependencies at com.acme:pricing:jar:1.8.0: Failed to read artifact descriptor for com.acme:pricing:jar:1.8.0: Could not transfer artifact com.acme:pricing:pom:1.8.0 from/to <b>maven-default-http-blocker</b> (http://0.0.0.0/): <b>Blocked mirror for repositories: [acme-nexus (http://nexus.acme.example/releases</b>, default, releases+snapshots)] -&gt; [Help 1]</code></pre>
+      </section>
+      <section>
+        <h2>Das sagt Maven Detective</h2>
+        <div class="diagnose">
+          <h3>#3 HTTP-Repository blockiert <span>sicher</span></h3>
+          <p>Das Repository „acme-nexus“ (http://nexus.acme.example/releases) nutzt http://; Maven blockiert unverschlüsselte Repositories seit 3.8.1.</p>
+          <h4>Behebung</h4>
+          <p>In settings.xml einen https-Mirror für das Repository eintragen.</p>
+        </div>
+      </section>
+    </div>
+  </div>
 
   <nav class="inhaltsliste" aria-label="Auf dieser Seite">
     <a href="#diagnose">Die Diagnose</a>
@@ -28,6 +47,8 @@ fakten:
   <section class="teil" id="diagnose">
     <h2>Die Diagnose</h2>
     <p class="einleitung">Maven Detective liest das Log, sucht nach bekannten Mustern und prüft den Verdacht dann an deinen Dateien: lokales Repository, settings.xml, JDK und POMs. „Sicher“ steht nur da, wenn das Muster eindeutig ist oder eine Prüfung die Ursache bestätigt hat.</p>
+    <h3>So sieht sie in IntelliJ IDEA aus, hier auf Englisch</h3>
+    <figure class="bild"><picture><source media="(max-width: 760px)" srcset="/bilder/screenshots/maven-detective/karte.webp" width="800" height="296"><img src="/bilder/screenshots/maven-detective/karte-ganz.webp" alt="Diagnose-Karte in IntelliJ IDEA: Laufzeitkonflikt in Tests, sicher. Genannt sind das geladene JAR, die verdrängte Version und die nächsten Schritte." width="1516" height="296"></picture></figure>
     <h3>So sieht sie im Terminal aus, leicht gekürzt</h3>
     <pre class="code" tabindex="0" role="region" aria-label="Diagnose im Terminal"><code>+-- Maven Detective · Build Doctor -----------------------------
 | #5 JDK passt nicht · sicher

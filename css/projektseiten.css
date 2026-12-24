@@ -74,6 +74,94 @@ figure {
   margin-top: 48px;
 }
 
+/* Maven Detective: links das Log, rechts die Diagnose dazu. Farben der Karte wie in css/demos.css */
+.gegenueber {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.gegenueber > section {
+  display: flex;
+  flex-direction: column;
+}
+
+.gegenueber h2 {
+  margin-bottom: 10px;
+  font-size: 18px;
+}
+
+.gegenueber pre,
+.diagnose {
+  flex: 1;
+  padding: 20px;
+  border: 1px solid var(--linie);
+  border-radius: 10px;
+  background: var(--blatt);
+}
+
+.gegenueber code {
+  color: var(--leise);
+  font-size: 14px;
+  font-variant-ligatures: none;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.gegenueber b {
+  color: var(--tinte);
+}
+
+.diagnose h3 {
+  position: relative;
+  padding-left: 32px;
+}
+
+.diagnose h3::before {
+  content: "!";
+  position: absolute;
+  top: 0.12em;
+  left: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #d64550;
+  color: #fff;
+  font: 700 15px/22px "Schibsted Grotesk", sans-serif;
+  text-align: center;
+}
+
+.diagnose h3 span {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 2px 10px;
+  border-radius: 99px;
+  background: light-dark(#ddf3e2, #2d4733);
+  color: var(--tinte);
+  font-size: 14px;
+  vertical-align: middle;
+}
+
+.diagnose h4 {
+  margin-top: 20px;
+  font-size: 17px;
+}
+
+.diagnose p {
+  margin-top: 8px;
+  overflow-wrap: anywhere;
+}
+
+.diagnose h3 + p {
+  margin-top: 14px;
+  font-size: 19px;
+  line-height: 1.45;
+}
+
+.bild {
+  margin-top: 20px;
+}
+
 .inhaltsliste {
   display: flex;
   flex-wrap: wrap;
@@ -231,6 +319,7 @@ figure {
 }
 
 @media (max-width: 760px) {
+  .gegenueber,
   .reihe,
   .fehler,
   .weitere .karten {
