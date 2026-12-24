@@ -1,5 +1,8 @@
 # Vergleicht die Versionen in _data/programme.yml täglich mit den neuesten Releases auf GitHub.
-# Ist eine veraltet, entsteht ein Issue, je Version nur einmal.
+# Ist eine veraltet, entsteht ein Pull Request mit Version, Datum und Neuigkeiten, bei Daylane auch
+# mit der neu gebauten Demo. Je Version nur einmal; live geht er erst mit dem Merge.
+#
+# Braucht unter Settings → Actions → General „Allow GitHub Actions to create and approve pull requests“.
 name: Versionen
 
 on:
@@ -9,36 +12,97 @@ on:
 
 permissions:
   contents: read
-  issues: write
+
+concurrency:
+  group: versionen
 
 jobs:
   vergleichen:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      veraltet: ${{ steps.pruefen.outputs.veraltet }}
+      daylane: ${{ steps.pruefen.outputs.daylane }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - name: Mit den Releases vergleichen
-        shell: bash
+        id: pruefen
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          # Je Programm eine Zeile: Version und Repository
-          awk '
-            /^- id:/      { version = "" }
-            /^  version:/ { gsub(/"/, "", $2); version = $2 }
-            /^  quelle:/  { sub("https://github.com/", "", $2); print version, $2 }
-          ' _data/programme.yml > versionen.txt
-          cat versionen.txt
-          [ -s versionen.txt ]
+          veraltet=$(ruby werkzeuge/neue-version.rb pruefen)
+          echo "$veraltet"
+          {
+            echo "veraltet=$veraltet"
+            echo "daylane=$(jq -r '.[] | select(.id == "daylane") | .version' <<< "$veraltet")"
+          } >> "$GITHUB_OUTPUT"
 
-          while read -r hier repo; do
-            neu=$(gh api "repos/$repo/releases/latest" --jq .tag_name)
-            neu=${neu#v}
-            [ "$neu" = "$hier" ] && continue
-            titel="Neue Version: ${repo#*/} $neu"
-            if gh issue list --state all --limit 200 --json title --jq '.[].title' | grep -xF "$titel" > /dev/null; then
-              echo "Schon gemeldet: $titel"
-              continue
-            fi
-            gh issue create --title "$titel" --body "Auf der Website steht noch $hier. Bitte in \`_data/programme.yml\` \`version\` ändern, unter \`neues\` einen Eintrag auf Deutsch und Englisch ergänzen und prüfen, ob die Texte der Projektseite in \`_data/texte/\` noch stimmen. Bei Daylane danach \`werkzeuge/daylane-demo.sh\` ausführen, damit auch die Demo die neue Version zeigt: https://github.com/$repo/releases/tag/v$neu"
-          done < versionen.txt
+  # Eigener Job ohne Schreibrechte, weil hier Code aus npm läuft.
+  demo:
+    needs: vergleichen
+    if: needs.vergleichen.outputs.daylane != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - name: Demo von Daylane bauen
+        env:
+          VERSION: ${{ needs.vergleichen.outputs.daylane }}
+        run: werkzeuge/daylane-demo.sh "$VERSION"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: daylane-demo
+          path: daylane-demo/
+          if-no-files-found: error
+          retention-days: 1
+
+  pull-request:
+    name: Pull Request (${{ matrix.programm.name }})
+    needs: [vergleichen, demo]
+    # Ohne neues Daylane fällt der Job demo aus, das soll die anderen Programme nicht aufhalten.
+    if: ${{ !cancelled() && needs.vergleichen.result == 'success' && needs.vergleichen.outputs.veraltet != '[]' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    strategy:
+      fail-fast: false
+      matrix:
+        programm: ${{ fromJSON(needs.vergleichen.outputs.veraltet) }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Alte Demo entfernen
+        if: matrix.programm.id == 'daylane'
+        run: rm -r daylane-demo
+      - uses: actions/download-artifact@v8
+        if: matrix.programm.id == 'daylane'
+        with:
+          name: daylane-demo
+          path: daylane-demo
+      - name: Eintragen und Pull Request öffnen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ID: ${{ matrix.programm.id }}
+          TITEL: ${{ matrix.programm.name }} ${{ matrix.programm.version }}
+          BRANCH: ${{ matrix.programm.branch }}
+        run: |
+          ruby werkzeuge/neue-version.rb eintragen "$ID" > "$RUNNER_TEMP/text.md"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$BRANCH"
+          git add _data/programme.yml js/demos/maven-regeln.js daylane-demo
+          git commit -m "$TITEL"
+          # Der Branch gehört nur diesem Workflow. Es gibt ihn schon, wenn beim letzten Mal der Pull Request scheiterte.
+          git push --force origin "$BRANCH"
+          gh pr create --head "$BRANCH" --title "$TITEL" --body-file "$RUNNER_TEMP/text.md"

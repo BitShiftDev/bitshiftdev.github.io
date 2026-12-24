@@ -17,10 +17,12 @@ Die Website gibt es auf Deutsch und unter `/en/` auf Englisch. Der Link in der K
 | `_includes/` | Bausteine: Karte und Überschrift eines Programms, Text mit Bild, Listen, Daten für Suchmaschinen |
 | `_data/programme.yml` | Name, Satz, Version, Neuigkeiten, Links, Farben und Figur der vier Programme, steht nur hier, Texte auf Deutsch und Englisch nebeneinander |
 | `_data/texte/de/`, `_data/texte/en/` | Alle übrigen Texte, je Sprache dieselben Dateien und Schlüssel, siehe unten |
-| `.github/workflows/versionen.yml` | Vergleicht die Versionen täglich mit den Releases auf GitHub und legt bei einer neuen ein Issue an |
+| `.github/workflows/versionen.yml` | Vergleicht die Versionen täglich mit den Releases auf GitHub und öffnet bei einer neuen einen Pull Request, siehe unten |
 | `_config.yml` | Einstellungen für Jekyll |
 | `daylane-demo/` | Demo-Modus von Daylane, gebaut aus dem Release, nicht von Hand ändern |
-| `werkzeuge/daylane-demo.sh` | Baut `daylane-demo/` neu, nach jedem Release von Daylane, siehe unten |
+| `werkzeuge/neue-version.rb` | Trägt ein neues Release in `_data/programme.yml` ein, siehe unten |
+| `werkzeuge/daylane-demo.sh` | Baut `daylane-demo/` neu |
+| `werkzeuge/maven-katalog.rb` | Schreibt `js/demos/maven-regeln.js` aus dem Fehlerkatalog von Maven Detective |
 | `css/basis.css` | Gilt überall: Schriften, Farben (hell und dunkel nach Systemeinstellung), Kopf, Karten, Fuß |
 | `css/demos.css`, `css/projektseiten.css`, `css/maskottchen.css` | Kleine Programme der Startseite, Projektseiten, Figuren |
 | `js/demos/` | Die kleinen Programme der Startseite, siehe unten |
@@ -49,7 +51,7 @@ Wer einen Text ändert, ändert ihn in beiden Sprachen. Die Texte dürfen HTML e
 
 | Datei | Inhalt |
 | --- | --- |
-| `maven-detective.js` | Diagnose-Karte, dazu `maven-diagnose.js` (Diagnose) und `maven-regeln.js` (Regelkatalog mit Texten in beiden Sprachen) |
+| `maven-detective.js` | Diagnose-Karte, dazu `maven-diagnose.js` (Diagnose) und `maven-regeln.js` (Regelkatalog mit Texten in beiden Sprachen, erzeugt, nicht von Hand ändern) |
 | `mycel.js` | Dateibaum, Notizen, Suche und Umfeld mit kleiner Karte |
 | `daylane.js` | Zeitspur, „Angekommen“ und freie Lücken |
 | `slidehtml.js` | Editor und Wiedergabe |
@@ -68,9 +70,18 @@ Die Adresse einer Seite steht als `permalink` in ihrem Kopf, der Ordner spielt d
 
 Ein neues Programm braucht einen Eintrag in `_data/programme.yml`, je Sprache eine Datei in `_data/texte/`, den Aufbau in `_includes/seiten/`, eine Seite in `seiten/projekte/` und in `seiten/en/projekte/`, ein Logo in `bilder/`, ein Vorschaubild je Sprache, eine Figur in `js/maskottchen/` und Farben in `css/basis.css`.
 
-Nach einem Release von Daylane zuerst `version` in `_data/programme.yml` ändern, dann die Demo neu bauen (mit Node.js):
+Nach einem Release öffnet der Workflow „Versionen“ einen Pull Request, spätestens am nächsten Morgen. Unter „Actions“ lässt er sich auch sofort starten. Er übernimmt:
+
+- Version und Datum aus dem Release
+- die Neuigkeiten auf Deutsch und Englisch aus `.github/neues.yml` im Repository des Programms
+- bei Maven Detective den Fehlerkatalog, bei Daylane die neu gebaute Demo
+
+Die Texte der Projektseiten prüfst du selbst, der Pull Request erinnert daran. Er erscheint nur, wenn unter Settings → Actions → General „Allow GitHub Actions to create and approve pull requests“ eingeschaltet ist.
+
+Von Hand geht es genauso, mit Ruby, der [GitHub CLI](https://cli.github.com/) und für die Demo Node.js:
 
 ```bash
+ruby werkzeuge/neue-version.rb eintragen daylane
 werkzeuge/daylane-demo.sh
 ```
 
