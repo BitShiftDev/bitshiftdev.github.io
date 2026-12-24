@@ -16,6 +16,28 @@
     {% include mehr.html liste=t.funktionen.mehr %}
   </section>
 
+  <section class="teil" id="demo">
+    <h2>{{ t.demo.titel }}</h2>
+    <div class="reihe breit">
+      <div>
+        {% for absatz in t.demo.absaetze -%}
+        <p>{{ absatz }}</p>
+        {% endfor -%}
+        <p class="aktionen">
+          <a class="hauptknopf" href="{{ programm.demo }}">{{ t.demo.starten }}</a>
+          <a href="{{ programm.quelle }}/tree/v{{ programm.version }}">{{ allgemein.quellcode }}</a>
+          <a href="{{ programm.demo }}lizenzen.txt">{{ t.demo.lizenzen }}</a>
+        </p>
+      </div>
+      {% comment %} Wer im System weniger Bewegung eingestellt hat, sieht das letzte Bild. {% endcomment -%}
+      <figure><picture>
+        <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="{{ ordner }}einplanen-still-dunkel.webp">
+        <source media="(prefers-reduced-motion: reduce)" srcset="{{ ordner }}einplanen-still-hell.webp">
+        <source media="(prefers-color-scheme: dark)" srcset="{{ ordner }}einplanen-dunkel.gif">
+        <img src="{{ ordner }}einplanen-hell.gif" alt="{{ t.demo.alt }}" width="1200" height="640" loading="lazy"></picture></figure>
+    </div>
+  </section>
+
   <section class="teil" id="daten">
     <h2>{{ t.daten.titel }}</h2>
     {% include mehr.html liste=t.daten.mehr %}
@@ -39,9 +61,36 @@ chmod +x Daylane_{{ programm.version }}_amd64.AppImage
     <p class="einleitung">{{ t.installieren.konto }}</p>
   </section>
 
+  <section class="teil" id="vergleich">
+    <h2>{{ t.vergleich.titel }}</h2>
+    <p class="einleitung">{{ t.vergleich.einleitung }}</p>
+    <div class="tabelle drei" tabindex="0" role="region" aria-label="{{ t.vergleich.tabelle }}">
+      <table>
+        <thead><tr><td></td><th scope="col">Daylane</th><th scope="col">Thunderbird</th><th scope="col">Evolution</th></tr></thead>
+        <tbody>
+          {% for zeile in t.vergleich.zeilen -%}
+          <tr><th scope="row">{{ zeile.name }}</th><td>{{ zeile.daylane }}</td><td>{{ zeile.thunderbird }}</td><td>{{ zeile.evolution }}</td></tr>
+          {% endfor -%}
+        </tbody>
+      </table>
+    </div>
+    {% include mehr.html liste=t.vergleich.wahl %}
+    <p class="einleitung">{{ t.vergleich.hinweis }}</p>
+  </section>
+
   <section class="teil" id="technik">
     <h2>{{ t.technik.titel }}</h2>
     {% include mehr.html liste=t.technik.mehr zwei=true %}
+  </section>
+
+  <section class="teil" id="roadmap">
+    <h2>{{ t.roadmap.titel }}</h2>
+    <p class="einleitung">{{ t.roadmap.einleitung }}</p>
+    {% include mehr.html liste=t.roadmap.mehr zwei=true %}
+    <div class="links">
+      <a href="{{ programm.quelle }}/blob/main/ROADMAP.md">{{ t.roadmap.ganz }}</a>
+      <a href="{{ programm.quelle }}/issues">{{ t.roadmap.wunsch }}</a>
+    </div>
   </section>
 
   <section class="teil" id="grenzen">

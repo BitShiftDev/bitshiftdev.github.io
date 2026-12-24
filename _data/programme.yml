@@ -10,6 +10,8 @@
 # täglich mit GitHub und legt ein Issue an, wenn sie veraltet ist. Ohne `laden` gibt es noch nichts
 # herunterzuladen, der Hauptknopf führt dann zur kleinen Version auf der Startseite. `neues` nennt die
 # letzten Releases, das neueste zuerst. Die Startseite zeigt je Programm den ersten Eintrag.
+# `demo` ist die Adresse, unter der das ganze Programm im Browser läuft, sonst führt „Im Browser
+# ausprobieren“ zur kleinen Version auf der Startseite.
 # `lizenz`, `kategorie` und `betriebssysteme` lesen nur Suchmaschinen, siehe _includes/daten.html.
 - id: maven
   datei: maven-detective
@@ -108,6 +110,7 @@
       de: Für Linux herunterladen
       en: Download for Linux
     ziel: https://github.com/BitShiftDev/daylane/releases/latest
+  demo: /daylane-demo/ # gebaut mit werkzeuge/daylane-demo.sh, nach jedem Release neu
   quelle: https://github.com/BitShiftDev/daylane
   lizenz: https://spdx.org/licenses/GPL-3.0-or-later
   kategorie: BusinessApplication

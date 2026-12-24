@@ -40,5 +40,5 @@ jobs:
               echo "Schon gemeldet: $titel"
               continue
             fi
-            gh issue create --title "$titel" --body "Auf der Website steht noch $hier. Bitte in \`_data/programme.yml\` \`version\` ändern, unter \`neues\` einen Eintrag auf Deutsch und Englisch ergänzen und prüfen, ob die Texte der Projektseite in \`_data/texte/\` noch stimmen: https://github.com/$repo/releases/tag/v$neu"
+            gh issue create --title "$titel" --body "Auf der Website steht noch $hier. Bitte in \`_data/programme.yml\` \`version\` ändern, unter \`neues\` einen Eintrag auf Deutsch und Englisch ergänzen und prüfen, ob die Texte der Projektseite in \`_data/texte/\` noch stimmen. Bei Daylane danach \`werkzeuge/daylane-demo.sh\` ausführen, damit auch die Demo die neue Version zeigt: https://github.com/$repo/releases/tag/v$neu"
           done < versionen.txt

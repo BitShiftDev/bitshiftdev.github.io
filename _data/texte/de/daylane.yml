@@ -10,9 +10,12 @@ fakten:
 held: "Daylane mit dem Dienstag als Zeitspur und den offenen Mails darunter, getrennt nach „Von Menschen“ und „Automatisch“."
 inhalt:
   - { ziel: "funktionen", text: "Funktionen" }
+  - { ziel: "demo", text: "Ausprobieren" }
   - { ziel: "daten", text: "Daten" }
   - { ziel: "installieren", text: "Installieren" }
+  - { ziel: "vergleich", text: "Vergleich" }
   - { ziel: "technik", text: "Technik" }
+  - { ziel: "roadmap", text: "Roadmap" }
   - { ziel: "grenzen", text: "Gut zu wissen" }
   - { ziel: "neues", text: "Neuigkeiten" }
 
@@ -51,6 +54,15 @@ funktionen:
     - name: "Ansicht und Farben"
       text: "Wer Ordner, Liste und Lesebereich gewohnt ist, schaltet in den Einstellungen um. Auch die Farben änderst du dort, getrennt für hell und dunkel."
 
+demo:
+  titel: "Im Browser ausprobieren"
+  absaetze:
+    - "Die Demo ist die ganze Oberfläche mit erfundenen Daten: Kalender, Personen, Suche, Regeln und Einstellungen. Zieh eine Mail in eine freie Lücke, und sie hat ihren Platz im Tag."
+    - "Du brauchst kein Konto, und was du eintippst, bleibt in deinem Browser. Beim Neuladen beginnt alles von vorn, nur die Einstellungen bleiben. Am besten geht es am Computer, denn Daylane ist für große Fenster gemacht."
+  starten: "Demo starten"
+  lizenzen: "Lizenzen"
+  alt: "Eine Mail von Jana Köhler wird aus „Angekommen“ in die freie Lücke um 10:30 Uhr gezogen und hängt dann als Zettel unter den Terminen des Tages."
+
 daten:
   titel: "Was mit deinen Daten passiert"
   mehr:
@@ -71,6 +83,30 @@ installieren:
   konto_titel: "Mit einem Konto aus Firma oder Hochschule"
   konto: 'Viele Organisationen lassen neue Programme erst nach einer Freigabe zu. Daylane zeigt dann den Link für die IT, die es einmal für alle freigibt. Alternativ nutzt sie eine eigene App-Registrierung. Alle Berechtigungen und Schritte stehen in der <a href="https://github.com/BitShiftDev/daylane/blob/main/docs/betrieb.md">Anleitung für den Betrieb</a>.'
 
+vergleich:
+  titel: "Daylane, Thunderbird oder Evolution?"
+  einleitung: "Alle drei sind kostenlos und quelloffen. Hier geht es um Postfächer bei Microsoft 365 unter Linux, verglichen mit Thunderbird 162 und Evolution 3.60, Stand Dezember 2026:"
+  tabelle: "Vergleich von Daylane, Thunderbird und Evolution"
+  zeilen:
+    - { name: "Mail aus Microsoft 365", daylane: "Ja", thunderbird: "Ja", evolution: "Ja, mit evolution-ews" }
+    - { name: "Kalender aus Microsoft 365", daylane: "Ja", thunderbird: "Ohne Add-on noch nicht, ist in Arbeit", evolution: "Ja, mit evolution-ews" }
+    - { name: "Kontakte aus Microsoft 365", daylane: "Ja", thunderbird: "Ohne Add-on noch nicht, ist geplant", evolution: "Ja, mit evolution-ews" }
+    - { name: "Mails und Termine", daylane: "In einer gemeinsamen Zeitspur", thunderbird: "Getrennt, Termine auf Wunsch am Rand", evolution: "Getrennt, Termine auf Wunsch am Rand" }
+    - { name: "Andere Anbieter", daylane: "Nein", thunderbird: "Ja, etwa über IMAP und CalDAV", evolution: "Ja, etwa über IMAP und CalDAV" }
+    - { name: "Verschlüsselte Mails", daylane: "Nein", thunderbird: "OpenPGP und S/MIME", evolution: "OpenPGP und S/MIME" }
+    - { name: "Kopie auf deinem Rechner", daylane: "Verschlüsselt", thunderbird: "Nicht verschlüsselt", evolution: "Nicht verschlüsselt" }
+    - { name: "Telemetrie", daylane: "Keine", thunderbird: "An, lässt sich abschalten", evolution: "Keine bekannt" }
+    - { name: "Sprache", daylane: "Deutsch", thunderbird: "Viele Sprachen", evolution: "Viele Sprachen" }
+    - { name: "Reife", daylane: "Erste Version im Dezember 2026", thunderbird: "Seit über 20 Jahren im Einsatz", evolution: "Seit über 20 Jahren im Einsatz" }
+  wahl:
+    - name: "Nimm Thunderbird, wenn …"
+      text: "du Postfächer bei mehreren Anbietern hast, Add-ons brauchst oder auch unter Windows und macOS arbeitest."
+    - name: "Nimm Evolution, wenn …"
+      text: "du Mail, Kalender und Kontakte aus Microsoft 365 in einem erprobten Programm mit klassischer Ansicht willst."
+    - name: "Nimm Daylane, wenn …"
+      text: "deine Mails Zeit brauchen und du sie zusammen mit deinen Terminen planen willst."
+  hinweis: 'Quellen: Thunderbird zu <a href="https://blog.thunderbird.net/2026/09/thunderbird-desktop-new-protocol-support-microsoft-graph-api/" hreflang="en">Microsoft 365</a>, zum <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=2088164" hreflang="en">Kalender</a> und zur <a href="https://support.mozilla.org/en-US/kb/thunderbird-telemetry" hreflang="en">Telemetrie</a>, Evolution zu <a href="https://discourse.gnome.org/t/is-microsoft-365-graph-api-expected-to-be-available-in-evolution-3-60-x/36019" hreflang="en">Microsoft 365</a> und zum <a href="https://wiki.gnome.org/Apps/Evolution/PrivacyPolicy" hreflang="en">Datenschutz</a>. Stimmt etwas nicht mehr, schreib mir ein <a href="https://github.com/BitShiftDev/daylane/issues">Issue</a>.'
+
 technik:
   titel: "So ist es gebaut"
   mehr:
@@ -82,6 +118,21 @@ technik:
       text: "Tauri 2 mit Rust, die Oberfläche in Angular. Mails und Termine liegen in SQLCipher, einem verschlüsselten SQLite mit Volltextsuche."
     - name: "Tests"
       text: "Abgleich, Regeln und Kalender prüft der Rust-Kern gegen feste Testdaten, auch Sommerzeit, Serien und verlorene Antworten. Die Oberfläche testet Vitest."
+
+roadmap:
+  titel: "Roadmap"
+  einleitung: "Woran ich arbeite, was danach kommt und was nicht. Termine nenne ich bewusst keine."
+  mehr:
+    - name: "In Arbeit: englische Oberfläche"
+      text: "Anmeldung, Navigation, Einstellungen, Suche und Mail sind übersetzt, aber noch in keinem Release. Es fehlen Kalender, Kontakte, Zeitspur, Regeln und Meldungen."
+    - name: "Danach: Postfächer über IMAP"
+      text: "Damit kommen auch Postfächer anderer Anbieter in Zeitspur, Suche und den gemeinsamen Posteingang, zunächst nur mit Mail."
+    - name: "Später"
+      text: "Gmail mit Google Kalender, dazu Kalender und Kontakte anderer Anbieter über CalDAV und CardDAV."
+    - name: "Nicht geplant"
+      text: "Exchange-Server im eigenen Haus, Import von PST-Dateien und Add-ins aus Outlook."
+  ganz: "Ganze Roadmap auf GitHub"
+  wunsch: "Etwas vorschlagen"
 
 grenzen:
   titel: "Gut zu wissen"

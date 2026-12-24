@@ -54,7 +54,8 @@ daylane:
   ohne_js: "Zum Ausprobieren braucht dieser Teil JavaScript."
   erklaerung:
     - "Das ist die Startansicht von Daylane im Kleinen, mit den erfundenen Mails aus seinem Demo-Modus. Der rote Strich zeigt deine Uhrzeit, und die freien Lücken entstehen nach denselben Regeln."
-    - "Am Computer kannst du Mails auch auf die Spur ziehen. Kalender, Personen, Suche und das Schreiben von Mails gibt es nur im Programm selbst."
+    - "Am Computer kannst du Mails auch auf die Spur ziehen. Kalender, Personen, Suche und das Schreiben von Mails zeigt die ganze Demo."
+  demo: "Ganze Demo öffnen"
   mehr: "Mehr über Daylane"
   lizenz: "Als .deb, .rpm und AppImage, quelloffen unter GPL 3.0"
 
