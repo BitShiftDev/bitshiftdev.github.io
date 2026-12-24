@@ -2568,13 +2568,33 @@ figure {
   border-color: var(--akzent);
 }
 
-/* Mycel: Myko läuft über die Seite, siehe js/myko.js. Die Abstände lassen ihm Platz. */
+/* Projektseiten: Das Maskottchen wandert mit, siehe js/wandern.js. Die Abstände lassen ihm Platz. */
 
-body.mycel {
+body.wandern {
   position: relative;
+  --bilder: url("bilder/myko-laeuft.png");
+  --spur: #a8946a;
+  --marke: #f1e9d2;
 }
 
-.myko-weg {
+body.wandern.maven {
+  --bilder: url("bilder/pom-laeuft.png");
+  --spur: #c08a45;
+}
+
+body.wandern.daylane {
+  --bilder: url("bilder/dayli-laeuft.png");
+  --spur: #8a74c9;
+  --marke: #fff;
+}
+
+body.wandern.slidehtml {
+  --bilder: url("bilder/flip-laeuft.png");
+  --spur: #5b8fe8;
+  --marke: #fff;
+}
+
+.wander-weg {
   position: absolute;
   top: 0;
   left: 0;
@@ -2583,25 +2603,73 @@ body.mycel {
   pointer-events: none;
 }
 
-.myko-weg svg {
+.wander-weg svg {
   position: absolute;
   top: 0;
   left: 0;
 }
 
-.myko-weg path {
+.wander-weg .linie {
   fill: none;
-  stroke: #a8946a;
+  stroke: var(--spur);
   stroke-width: 1.5;
 }
 
-.myko-weg circle {
-  fill: #f1e9d2;
-  stroke: #a8946a;
+.wander-weg :is(circle, rect) {
+  fill: var(--marke);
+  stroke: var(--spur);
   stroke-width: 1.5;
 }
 
-.myko {
+.wander-weg .pfoten > g {
+  fill: var(--spur);
+  opacity: 0;
+}
+
+.wander-weg .pfoten > .da {
+  opacity: 0.75;
+}
+
+.wander-weg .pfoten circle {
+  fill: inherit;
+  stroke: none;
+}
+
+.daylane .wander-weg .linie {
+  stroke: url("#tagesverlauf");
+  stroke-width: 3;
+}
+
+.daylane .wander-weg .spitze {
+  fill: #ff5c45;
+  stroke: #ff5c45;
+}
+
+.stunde-0 {
+  stop-color: #f0a184;
+}
+
+.stunde-1 {
+  stop-color: #ecbd7c;
+}
+
+.stunde-2 {
+  stop-color: #74b6e8;
+}
+
+.stunde-3 {
+  stop-color: #a08ce0;
+}
+
+.stunde-4 {
+  stop-color: #a85fc0;
+}
+
+.slidehtml .wander-weg .linie {
+  stroke-dasharray: 6 5;
+}
+
+.wanderer {
   position: absolute;
   top: 0;
   left: 0;
@@ -2610,12 +2678,12 @@ body.mycel {
   pointer-events: auto;
 }
 
-.myko div {
-  background: url("bilder/myko-laeuft.png") 0 0 no-repeat;
+.wanderer div {
+  background: var(--bilder) 0 0 no-repeat;
   image-rendering: pixelated;
 }
 
-.myko-knopf {
+.wander-knopf {
   min-height: 44px;
   padding: 0;
   border: 0;
@@ -2628,20 +2696,20 @@ body.mycel {
 }
 
 @media (min-width: 1100px) {
-  .mycel .held {
+  .wandern .held {
     margin-top: 80px;
   }
 
-  .mycel .reihe {
+  .wandern .reihe {
     column-gap: 96px;
     margin-top: 88px;
   }
 
-  .mycel .teil > .reihe + .mehr {
+  .wandern .teil > .reihe + .mehr {
     margin-top: 96px;
   }
 
-  .mycel .weitere {
+  .wandern .weitere {
     padding-bottom: 88px;
   }
 }
@@ -2838,16 +2906,16 @@ body.mycel {
     padding: 16px;
   }
 
-  .mycel .held {
+  .wandern .held {
     margin-top: 60px;
   }
 
-  .mycel .reihe {
+  .wandern .reihe {
     row-gap: 56px;
     margin-top: 72px;
   }
 
-  .mycel .teil > h3 {
+  .wandern .teil > h3 {
     margin-top: 60px;
   }
 }
