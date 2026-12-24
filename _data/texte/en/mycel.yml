@@ -166,16 +166,7 @@ technik:
 
 roadmap:
   titel: "Roadmap"
-  einleitung: "What I am working on and what comes next. I deliberately give no dates, and the order may change."
-  mehr:
-    - name: "Now: the way to version 1.0"
-      text: "Checking the top 20 plugins by hand and getting more of them through the automated test. Editing cells in Bases, plus the card and list views. Checking all features on Windows and macOS too."
-    - name: "Next"
-      text: "A directory to browse for plugins, spell checking in tables, canvas and properties too, in-app updates on macOS, more speed with very large vaults and guides in English."
-    - name: "Later, still open"
-      text: "Publishing notes, a command line and a mobile app."
-    - name: "Not planned"
-      text: "An account, a cloud of its own or code from Obsidian."
+  einleitung: "The next big step is version 1.0. What is still missing for it, what comes after and what is not planned is on GitHub."
   datei: "ROADMAP.md"
   ganz: "Full roadmap on GitHub"
   wunsch: "Suggest something"

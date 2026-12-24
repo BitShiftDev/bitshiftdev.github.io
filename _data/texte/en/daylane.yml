@@ -123,16 +123,7 @@ technik:
 
 roadmap:
   titel: "Roadmap"
-  einleitung: "What I’m working on, what comes next and what won’t come. I deliberately don’t give any dates."
-  mehr:
-    - name: "In progress: English interface"
-      text: "Sign-in, navigation, settings, search and mail are translated but not in a release yet. Calendar, contacts, the time lane, rules and messages are still missing."
-    - name: "Next: mailboxes through IMAP"
-      text: "This brings mailboxes from other providers into the time lane, the search and the shared inbox, with mail only at first."
-    - name: "Later"
-      text: "Gmail with Google Calendar, plus calendars and contacts from other providers through CalDAV and CardDAV."
-    - name: "Not planned"
-      text: "Exchange servers on your own premises, importing PST files and Outlook add-ins."
+  einleitung: "The English interface comes first, then mailboxes through IMAP, later Gmail and CalDAV. You can follow the progress on GitHub."
   ganz: "Full roadmap on GitHub (in German)"
   wunsch: "Suggest something"
 

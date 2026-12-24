@@ -121,16 +121,7 @@ technik:
 
 roadmap:
   titel: "Roadmap"
-  einleitung: "Woran ich arbeite, was danach kommt und was nicht. Termine nenne ich bewusst keine."
-  mehr:
-    - name: "In Arbeit: englische Oberfläche"
-      text: "Anmeldung, Navigation, Einstellungen, Suche und Mail sind übersetzt, aber noch in keinem Release. Es fehlen Kalender, Kontakte, Zeitspur, Regeln und Meldungen."
-    - name: "Danach: Postfächer über IMAP"
-      text: "Damit kommen auch Postfächer anderer Anbieter in Zeitspur, Suche und den gemeinsamen Posteingang, zunächst nur mit Mail."
-    - name: "Später"
-      text: "Gmail mit Google Kalender, dazu Kalender und Kontakte anderer Anbieter über CalDAV und CardDAV."
-    - name: "Nicht geplant"
-      text: "Exchange-Server im eigenen Haus, Import von PST-Dateien und Add-ins aus Outlook."
+  einleitung: "Zuerst kommt die englische Oberfläche, danach Postfächer über IMAP, später Gmail und CalDAV. Den Stand siehst du auf GitHub."
   ganz: "Ganze Roadmap auf GitHub"
   wunsch: "Etwas vorschlagen"
 

@@ -165,16 +165,7 @@ technik:
 
 roadmap:
   titel: "Roadmap"
-  einleitung: "Woran ich arbeite und was danach kommt. Termine nenne ich bewusst keine, und die Reihenfolge kann sich ändern."
-  mehr:
-    - name: "Jetzt: der Weg zu Version 1.0"
-      text: "Die 20 wichtigsten Plugins von Hand prüfen und mehr davon durch den automatischen Test bringen. In Bases Zellen bearbeiten, dazu Karten- und Listenansicht. Alle Funktionen auch unter Windows und macOS prüfen."
-    - name: "Als Nächstes"
-      text: "Ein Verzeichnis zum Stöbern nach Plugins, Rechtschreibung auch in Tabellen, Canvas und Eigenschaften, Updates in der App unter macOS, mehr Tempo bei sehr großen Vaults und Anleitungen auf Englisch."
-    - name: "Später, noch offen"
-      text: "Notizen veröffentlichen, eine Kommandozeile und eine App fürs Handy."
-    - name: "Nicht geplant"
-      text: "Ein Konto, eine eigene Cloud oder Code aus Obsidian."
+  einleitung: "Der nächste große Schritt ist Version 1.0. Was dafür noch fehlt, was danach kommt und was nicht geplant ist, steht auf GitHub."
   datei: "ROADMAP.de.md"
   ganz: "Ganze Roadmap auf GitHub"
   wunsch: "Etwas vorschlagen"

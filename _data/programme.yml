@@ -7,7 +7,7 @@
 # einen Eintrag braucht. Alle übrigen Texte liegen je Sprache in _data/texte/.
 #
 # `version` ist das neueste Release und steht nur hier. .github/workflows/versionen.yml vergleicht sie
-# täglich mit GitHub und legt ein Issue an, wenn sie veraltet ist. Ohne `laden` gibt es noch nichts
+# täglich mit GitHub und öffnet bei einem neuen Release einen Pull Request. Ohne `laden` gibt es noch nichts
 # herunterzuladen, der Hauptknopf führt dann zur kleinen Version auf der Startseite. `neues` nennt die
 # letzten Releases, das neueste zuerst. Die Startseite zeigt je Programm den ersten Eintrag.
 # `demo` ist die Adresse, unter der das ganze Programm im Browser läuft, sonst führt „Im Browser
@@ -110,7 +110,7 @@
       de: Für Linux herunterladen
       en: Download for Linux
     ziel: https://github.com/BitShiftDev/daylane/releases/latest
-  demo: /daylane-demo/ # gebaut mit werkzeuge/daylane-demo.sh, nach jedem Release neu
+  demo: /daylane-demo/ # gebaut mit werkzeuge/daylane-demo.sh
   quelle: https://github.com/BitShiftDev/daylane
   lizenz: https://spdx.org/licenses/GPL-3.0-or-later
   kategorie: BusinessApplication
