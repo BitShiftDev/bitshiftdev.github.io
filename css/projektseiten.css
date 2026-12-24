@@ -223,6 +223,10 @@ figure {
   max-width: 40em;
 }
 
+.reihe .aktionen {
+  margin-top: 20px;
+}
+
 .punkte {
   max-width: 44em;
   margin-top: 20px;
@@ -333,6 +337,23 @@ figure {
 
 .tabelle tbody td {
   width: 37%;
+}
+
+/* Drei Programme nebeneinander */
+.tabelle.drei table {
+  min-width: 580px; /* auf dem Handy ragt die dritte Spalte ins Bild */
+}
+
+.tabelle.drei tbody :is(th, td) {
+  width: 25%;
+}
+
+.tabelle + .mehr {
+  margin-top: 40px;
+}
+
+.tabelle + .mehr + .einleitung {
+  margin-top: 32px;
 }
 
 .neues {

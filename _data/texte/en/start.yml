@@ -54,7 +54,8 @@ daylane:
   ohne_js: "This part needs JavaScript to try it out."
   erklaerung:
     - "This is Daylane’s start view in miniature, with the made-up mails from its demo mode. The red line shows your time, and the free gaps follow the same rules. The program itself is only available in German so far."
-    - "On a computer you can also drag mails onto the lane. Calendar, people, search and writing mails are only in the program itself."
+    - "On a computer you can also drag mails onto the lane. Calendar, people, search and writing mails are in the full demo, which is in German."
+  demo: "Open the full demo"
   mehr: "More about Daylane"
   lizenz: "As .deb, .rpm and AppImage, open source under GPL 3.0"
 

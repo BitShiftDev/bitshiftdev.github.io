@@ -4,3 +4,4 @@ lang: de # gilt für jede Seite ohne eigenes `lang`
 sprachen: [de, en] # je Sprache ein Ordner in _data/texte/
 exclude:
   - README.md
+  - werkzeuge

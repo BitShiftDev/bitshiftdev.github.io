@@ -12,9 +12,12 @@ fakten:
 held: "Daylane, shown in German: Tuesday as a time lane with the open mails below it, separated into mails from people and automatic ones."
 inhalt:
   - { ziel: "funktionen", text: "Features" }
+  - { ziel: "demo", text: "Try it" }
   - { ziel: "daten", text: "Data" }
   - { ziel: "installieren", text: "Install" }
+  - { ziel: "vergleich", text: "Comparison" }
   - { ziel: "technik", text: "How it’s built" }
+  - { ziel: "roadmap", text: "Roadmap" }
   - { ziel: "grenzen", text: "Good to know" }
   - { ziel: "neues", text: "What’s new" }
 
@@ -53,6 +56,15 @@ funktionen:
     - name: "View and colors"
       text: "If you are used to folders, a list and a reading pane, switch to them in the settings. You can change the colors there too, separately for light and dark."
 
+demo:
+  titel: "Try it in your browser"
+  absaetze:
+    - "The demo is the whole interface with made-up data: calendar, people, search, rules and settings. Drag a mail into a free gap, and it has its place in your day. The demo is in German, like the program itself."
+    - "You don’t need an account, and what you type stays in your browser. Reloading starts everything over, only the settings remain. It works best on a computer, because Daylane is made for large windows."
+  starten: "Start the demo"
+  lizenzen: "Licenses"
+  alt: "A mail from Jana Köhler is dragged from the arrivals into the free gap at 10:30 and then hangs as a slip below the events of the day."
+
 daten:
   titel: "What happens to your data"
   mehr:
@@ -73,6 +85,30 @@ installieren:
   konto_titel: "With an account from work or university"
   konto: 'Many organizations only admit new programs after approval. Daylane then shows the link for your IT department, which approves it once for everyone. Alternatively, they can use their own app registration. All permissions and steps are in the <a href="https://github.com/BitShiftDev/daylane/blob/main/docs/betrieb.md" hreflang="de">operations guide (in German)</a>.'
 
+vergleich:
+  titel: "Daylane, Thunderbird or Evolution?"
+  einleitung: "All three are free and open source. This is about Microsoft 365 mailboxes on Linux, compared with Thunderbird 162 and Evolution 3.60, as of December 2026:"
+  tabelle: "Comparison of Daylane, Thunderbird and Evolution"
+  zeilen:
+    - { name: "Mail from Microsoft 365", daylane: "Yes", thunderbird: "Yes", evolution: "Yes, with evolution-ews" }
+    - { name: "Calendar from Microsoft 365", daylane: "Yes", thunderbird: "Not yet without an add-on, in progress", evolution: "Yes, with evolution-ews" }
+    - { name: "Contacts from Microsoft 365", daylane: "Yes", thunderbird: "Not yet without an add-on, planned", evolution: "Yes, with evolution-ews" }
+    - { name: "Mail and events", daylane: "In one shared time lane", thunderbird: "Separate, with events at the side if you like", evolution: "Separate, with events at the side if you like" }
+    - { name: "Other providers", daylane: "No", thunderbird: "Yes, for example through IMAP and CalDAV", evolution: "Yes, for example through IMAP and CalDAV" }
+    - { name: "Encrypted mail", daylane: "No", thunderbird: "OpenPGP and S/MIME", evolution: "OpenPGP and S/MIME" }
+    - { name: "Copy on your computer", daylane: "Encrypted", thunderbird: "Not encrypted", evolution: "Not encrypted" }
+    - { name: "Telemetry", daylane: "None", thunderbird: "On, can be turned off", evolution: "None known" }
+    - { name: "Language", daylane: "German", thunderbird: "Many languages", evolution: "Many languages" }
+    - { name: "Maturity", daylane: "First version in December 2026", thunderbird: "In use for over 20 years", evolution: "In use for over 20 years" }
+  wahl:
+    - name: "Choose Thunderbird if …"
+      text: "you have mailboxes with several providers, need add-ons or also work on Windows and macOS."
+    - name: "Choose Evolution if …"
+      text: "you want mail, calendar and contacts from Microsoft 365 in a proven program with a classic view."
+    - name: "Choose Daylane if …"
+      text: "your mails take time and you want to plan them together with your appointments."
+  hinweis: 'Sources: Thunderbird on <a href="https://blog.thunderbird.net/2026/09/thunderbird-desktop-new-protocol-support-microsoft-graph-api/">Microsoft 365</a>, the <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=2088164">calendar</a> and <a href="https://support.mozilla.org/en-US/kb/thunderbird-telemetry">telemetry</a>, Evolution on <a href="https://discourse.gnome.org/t/is-microsoft-365-graph-api-expected-to-be-available-in-evolution-3-60-x/36019">Microsoft 365</a> and <a href="https://wiki.gnome.org/Apps/Evolution/PrivacyPolicy">privacy</a>. If something is out of date, open an <a href="https://github.com/BitShiftDev/daylane/issues">issue</a>.'
+
 technik:
   titel: "How it’s built"
   mehr:
@@ -84,6 +120,17 @@ technik:
       text: "Tauri 2 with Rust, the interface in Angular. Mails and events are stored in SQLCipher, an encrypted SQLite with full-text search."
     - name: "Tests"
       text: "The Rust core checks sync, rules and calendar against fixed test data, including daylight saving time, recurring events and lost responses. Vitest covers the interface."
+
+roadmap:
+  titel: "Roadmap"
+  einleitung: "What I’m working on and what won’t come. I deliberately don’t give any dates."
+  mehr:
+    - name: "In progress: English interface"
+      text: "Sign-in, navigation, settings, search and mail are translated but not in a release yet. Calendar, contacts, the time lane, rules and messages are still missing."
+    - name: "Not planned"
+      text: "Exchange servers on your own premises, importing PST files and Outlook add-ins."
+  ganz: "Full roadmap on GitHub (in German)"
+  wunsch: "Suggest something"
 
 grenzen:
   titel: "Good to know"
