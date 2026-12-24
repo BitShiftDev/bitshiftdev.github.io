@@ -64,7 +64,7 @@ Wer einen Text ändert, ändert ihn in beiden Sprachen. Die Texte dürfen HTML e
 | `startseite.js` | Startseite: die vier Maskottchen auf den Karten und Probierfeldern |
 | `figur.js`, `platz.js` | Bausteine dafür: eine Pixelfigur mit Posen und Gangarten, freie Stellen im Layout |
 
-Die Adresse einer Seite steht als `permalink` in ihrem Kopf, der Ordner spielt dafür keine Rolle. Deutsche Seiten liegen im Web auf der obersten Ebene, englische unter `/en/` mit demselben Dateinamen. Pfade im HTML und in den Skripten beginnen mit `/`. Sprungmarken wie `#ueber-mich` heißen in beiden Sprachen gleich.
+Die Adresse einer Seite steht als `permalink` in ihrem Kopf, der Ordner spielt dafür keine Rolle. Deutsche Seiten liegen im Web auf der obersten Ebene, englische unter `/en/` mit demselben Dateinamen. `redirect_from` leitet die Adresse mit Schrägstrich am Ende auf die Seite um, sonst käme dort die 404-Seite. Pfade im HTML und in den Skripten beginnen mit `/`. Sprungmarken wie `#ueber-mich` heißen in beiden Sprachen gleich.
 
 Ein neues Programm braucht einen Eintrag in `_data/programme.yml`, je Sprache eine Datei in `_data/texte/`, den Aufbau in `_includes/seiten/`, eine Seite in `seiten/projekte/` und in `seiten/en/projekte/`, ein Logo in `bilder/`, ein Vorschaubild je Sprache, eine Figur in `js/maskottchen/` und Farben in `css/basis.css`.
 

@@ -2,6 +2,8 @@
 url: https://bitshiftdev.de
 lang: de # gilt für jede Seite ohne eigenes `lang`
 sprachen: [de, en] # je Sprache ein Ordner in _data/texte/
+plugins:
+  - jekyll-redirect-from # `redirect_from` im Kopf einer Seite leitet weitere Adressen dorthin um
 exclude:
   - README.md
   - werkzeuge
