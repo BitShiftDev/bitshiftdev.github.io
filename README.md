@@ -15,9 +15,12 @@ Oben stehen alle vier Programme, darunter hat jedes einen Abschnitt mit eigener 
 | `js/tag.js` | Daylane: Zeitspur, „Angekommen“ und freie Lücken |
 | `js/folien.js` | SlideHTML: Editor und Wiedergabe |
 | `js/bilder.js` | Projektseiten: öffnet im dunklen Design das dunkle Bild |
-| `js/myko.js`, `js/pom.js`, `js/dayli.js`, `js/flip.js` | Projektseiten: Stationen des Maskottchens, `bilder/…-laeuft.png` enthält seine Einzelbilder |
-| `js/wandern.js`, `js/spuren.js` | Weg, Lauf und Spur der Maskottchen beim Scrollen |
-| `bilder/` | Logos der Programme, Maskottchen, Icons der Website und Vorschaubild für geteilte Links |
+| `js/myko.js` | Mycel-Seite: Myko wandert beim Scrollen mit und zieht einen Faden, `bilder/myko-laeuft.png` enthält seine Einzelbilder |
+| `js/pom.js`, `js/dayli.js`, `js/flip.js` | Übrige Projektseiten: Pom schnüffelt und markiert Funde, Dayli fliegt und stellt Briefe zu, Flip rutscht zu den Überschriften und zeigt auf sie |
+| `js/begleiter.js` | Projektseiten: findet die freien Stellen und meldet, bei welcher man gerade liest |
+| `js/startseite.js` | Startseite: die vier Maskottchen auf den Karten und Probierfeldern |
+| `js/figur.js`, `js/platz.js` | Bausteine dafür: eine Pixelfigur mit Posen und Gangarten, freie Stellen im Layout |
+| `bilder/` | Logos der Programme, die Maskottchen (`…-laeuft.png`), Icons der Website und Vorschaubild für geteilte Links |
 | `bilder/seiten/` | Screenshots aus den Programmen, `ganz-…` ist jeweils das ganze Fenster |
 | `favicon.ico`, `site.webmanifest` | Icon für ältere Browser und für den Startbildschirm |
 | `schriften/` | Schibsted Grotesk und JetBrains Mono (SIL Open Font License) |

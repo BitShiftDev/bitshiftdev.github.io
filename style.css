@@ -2568,33 +2568,13 @@ figure {
   border-color: var(--akzent);
 }
 
-/* Projektseiten: Das Maskottchen wandert mit, siehe js/wandern.js. Die Abstände lassen ihm Platz. */
+/* Mycel: Myko läuft über die Seite, siehe js/myko.js. */
 
-body.wandern {
+body.mit-figur {
   position: relative;
-  --bilder: url("bilder/myko-laeuft.png");
-  --spur: #a8946a;
-  --marke: #f1e9d2;
 }
 
-body.wandern.maven {
-  --bilder: url("bilder/pom-laeuft.png");
-  --spur: #c08a45;
-}
-
-body.wandern.daylane {
-  --bilder: url("bilder/dayli-laeuft.png");
-  --spur: #8a74c9;
-  --marke: #fff;
-}
-
-body.wandern.slidehtml {
-  --bilder: url("bilder/flip-laeuft.png");
-  --spur: #5b8fe8;
-  --marke: #fff;
-}
-
-.wander-weg {
+.myko-weg {
   position: absolute;
   top: 0;
   left: 0;
@@ -2603,73 +2583,25 @@ body.wandern.slidehtml {
   pointer-events: none;
 }
 
-.wander-weg svg {
+.myko-weg svg {
   position: absolute;
   top: 0;
   left: 0;
 }
 
-.wander-weg .linie {
+.myko-weg path {
   fill: none;
-  stroke: var(--spur);
+  stroke: #a8946a;
   stroke-width: 1.5;
 }
 
-.wander-weg :is(circle, rect) {
-  fill: var(--marke);
-  stroke: var(--spur);
+.myko-weg circle {
+  fill: #f1e9d2;
+  stroke: #a8946a;
   stroke-width: 1.5;
 }
 
-.wander-weg .pfoten > g {
-  fill: var(--spur);
-  opacity: 0;
-}
-
-.wander-weg .pfoten > .da {
-  opacity: 0.75;
-}
-
-.wander-weg .pfoten circle {
-  fill: inherit;
-  stroke: none;
-}
-
-.daylane .wander-weg .linie {
-  stroke: url("#tagesverlauf");
-  stroke-width: 3;
-}
-
-.daylane .wander-weg .spitze {
-  fill: #ff5c45;
-  stroke: #ff5c45;
-}
-
-.stunde-0 {
-  stop-color: #f0a184;
-}
-
-.stunde-1 {
-  stop-color: #ecbd7c;
-}
-
-.stunde-2 {
-  stop-color: #74b6e8;
-}
-
-.stunde-3 {
-  stop-color: #a08ce0;
-}
-
-.stunde-4 {
-  stop-color: #a85fc0;
-}
-
-.slidehtml .wander-weg .linie {
-  stroke-dasharray: 6 5;
-}
-
-.wanderer {
+.myko {
   position: absolute;
   top: 0;
   left: 0;
@@ -2678,12 +2610,12 @@ body.wandern.slidehtml {
   pointer-events: auto;
 }
 
-.wanderer div {
-  background: var(--bilder) 0 0 no-repeat;
+.myko div {
+  background: url("bilder/myko-laeuft.png") 0 0 no-repeat;
   image-rendering: pixelated;
 }
 
-.wander-knopf {
+.anhalten {
   min-height: 44px;
   padding: 0;
   border: 0;
@@ -2695,21 +2627,157 @@ body.wandern.slidehtml {
   cursor: pointer;
 }
 
+/* Maskottchen, siehe js/figur.js und js/begleiter.js. Die Abstände der Seiten lassen ihnen Platz. */
+
+.buehne {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.figur {
+  position: absolute;
+  top: 0;
+  left: 0;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.figur div,
+.brief {
+  background: 0 0 no-repeat;
+  background-size: auto 100%;
+  image-rendering: pixelated;
+}
+
+.figur.gespiegelt div {
+  scale: -1 1;
+}
+
+.figur.dreht div {
+  animation: drehen 0.7s ease-in-out;
+}
+
+@keyframes drehen {
+  50% {
+    translate: 0 -24px;
+  }
+
+  to {
+    rotate: 360deg;
+  }
+}
+
+.brief {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background-image: url("bilder/brief.png");
+}
+
+.pfote {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  fill: #b98236;
+  opacity: 0.8;
+}
+
+/* Pom markiert, was er gefunden hat. */
+.fund {
+  padding-block: 2px;
+  border-radius: 3px;
+  background: linear-gradient(#ffd34d, #ffd34d) 0 / 0 100% no-repeat;
+  color: inherit;
+  transition: background-size 0.7s;
+}
+
+.fund.da {
+  background-size: 100% 100%;
+}
+
+/* Flip unterstreicht die Überschrift, auf die er zeigt. */
+.slidehtml.mit-figur .teil > h2,
+.slidehtml.mit-figur .weitere > h2 {
+  width: fit-content;
+  background: linear-gradient(#f5a742, #f5a742) 0 100% / 0 4px no-repeat;
+  transition: background-size 0.5s;
+}
+
+.slidehtml.mit-figur h2.gezeigt {
+  background-size: 100% 4px;
+}
+
+/* Startseite: Auf jeder Karte und auf jedem Probierfeld steht eine Figur, siehe js/startseite.js. */
+.start .karten {
+  row-gap: 64px;
+  margin-top: 48px;
+}
+
+.start .anhalten {
+  margin: 14px var(--rand) 0;
+}
+
+.mitgebracht {
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+
+.mitgebracht.da {
+  opacity: 1;
+}
+
+.faden {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background: #a8946a;
+}
+
+.faden::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  right: -4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: inherit;
+}
+
+@media (prefers-color-scheme: dark) {
+  .fund {
+    background-image: linear-gradient(#6b5310, #6b5310);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fund,
+  .mit-figur h2,
+  .mitgebracht {
+    transition: none;
+  }
+}
+
 @media (min-width: 1100px) {
-  .wandern .held {
+  .mit-figur .held {
     margin-top: 80px;
   }
 
-  .wandern .reihe {
+  .mit-figur .reihe {
     column-gap: 96px;
     margin-top: 88px;
   }
 
-  .wandern .teil > .reihe + .mehr {
+  .mit-figur .teil > .reihe + .mehr {
     margin-top: 96px;
   }
 
-  .wandern .weitere {
+  .mit-figur .weitere {
     padding-bottom: 88px;
   }
 }
@@ -2906,16 +2974,26 @@ body.wandern.slidehtml {
     padding: 16px;
   }
 
-  .wandern .held {
+  .mit-figur .held {
     margin-top: 60px;
   }
 
-  .wandern .reihe {
+  .mit-figur .reihe {
     row-gap: 56px;
     margin-top: 72px;
   }
 
-  .wandern .teil > h3 {
+  .mit-figur .teil > h3 {
     margin-top: 60px;
+  }
+
+  /* Auf dem Handy stehen die Figuren rechts in der Karte. */
+  .start .karten {
+    row-gap: 8px;
+    margin-top: 0;
+  }
+
+  .start .karten a {
+    padding-right: 72px;
   }
 }
