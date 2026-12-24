@@ -8,9 +8,9 @@ const PFOTE = "M5 4.4C6.5 4.4 7.7 6 7.7 7.2C7.7 8.6 6.2 8.2 5 8.2S2.3 8.6 2.3 7.
 const SCHRITT = 22;
 
 const ORTE = [
-  { an: ".held img", breit: true },
+  { an: ".diagnose", breit: true },
   { an: "#diagnose > pre", fund: "Ursache: Das Projekt verlangt Java 17, Maven läuft aber mit JDK 11." },
-  { an: "#diagnose > h3:nth-of-type(2)", fund: "JDK passt nicht" },
+  { an: "#diagnose > h3:nth-of-type(3)", fund: "JDK passt nicht" },
   { an: "#gruen > pre", fund: "JDK 21.0.4 → 17.0.12" },
   { an: "#dependencies > h2" },
   { an: "#dependencies .reihe:nth-of-type(1) figure", breit: true, fund: "Zeile in der POM" },

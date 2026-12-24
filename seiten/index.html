@@ -21,7 +21,7 @@ js:
       <h1>Ich bin Timo Mielek und entwickle Desktop-Programme.</h1>
       <p>Ich studiere dual Wirtschaftsinformatik. Diese vier Programme kannst du hier direkt ausprobieren.</p>
     </div>
-    <ul class="karten">
+    <ul class="karten" id="programme">
       {% for programm in site.data.programme -%}
       {% capture ziel %}#{{ programm.id }}{% endcapture -%}
       {% include karte.html programm=programm ziel=ziel %}
@@ -75,16 +75,8 @@ js:
       <p>Das ist die Diagnose-Karte aus dem Plugin mit demselben Regelkatalog. Alles läuft in deinem Browser, dein Log bleibt bei dir. Meldest du eine falsche Diagnose, anonymisiere das Log bitte vorher.</p>
       <p>Das Plugin geht weiter: Es sieht in settings.xml, JDK und lokalem Repository nach, ob der Verdacht stimmt. Viele Fehler behebt es auf Klick.</p>
     </div>
-    <h3 class="mehr-titel">Was Maven Detective noch kann</h3>
-    <dl class="mehr">
-      <div><dt>Vergleich mit dem letzten grünen Build</dt><dd>Scheitert ein Build, siehst du, was sich seitdem geändert hat: JDK, Maven, Profile, Parent, Plugins oder Dependencies.</dd></div>
-      <div><dt>Dependencies durchleuchten</dt><dd>Warum genau diese Version? Dazu Konflikte zwischen Modulen, doppelte Klassen, ungenutzte Dependencies und ein Upgrade-Simulator.</dd></div>
-      <div><dt>Überall dieselbe Diagnose</dt><dd>In der IDE, im Terminal und in der CI, auf Deutsch und Englisch. Änderungen an der pom.xml siehst du vorher als Diff.</dd></div>
-    </dl>
     <div class="links">
       <a href="/maven-detective.html">Mehr über Maven Detective</a>
-      <a href="https://plugins.jetbrains.com/plugin/36131">Plugin installieren</a>
-      <a href="https://github.com/BitShiftDev/maven-detective">Quellcode</a>
       <span>Kostenlos und quelloffen, Apache 2.0</span>
     </div>
     </div>
@@ -94,7 +86,8 @@ js:
     {% include schild.html id="mycel" %}
     <div class="probe">
     <h3>Meine Notizen über mich. Du kannst sie bearbeiten.</h3>
-    <div class="vault">
+    {% assign mycel = site.data.programme | where: "id", "mycel" | first -%}
+    <div class="vault" data-version="{{ mycel.version }}">
       <nav class="seite" aria-label="Notizen">
         <p class="vaultname">Über mich</p>
         <div class="suchzeile">
@@ -136,16 +129,8 @@ js:
       <p>Das ist Mycel im Kleinen. Heute, Kalender, Eingang, die große Karte und Plugins gibt es nur im Programm selbst, und dort schreibst du direkt in der formatierten Notiz. Was du hier änderst, ist beim Neuladen wieder weg. In Mycel liegt es als Textdatei auf deinem Rechner.</p>
       <button type="button" class="taste" id="notizen-neu">Zurücksetzen</button>
     </div>
-    <h3 class="mehr-titel">Was Mycel noch kann</h3>
-    <dl class="mehr">
-      <div><dt>Alles bleibt bei dir</dt><dd>Mycel braucht kein Konto, keine Cloud und kein Netz.</dd></div>
-      <div><dt>Deine Plugins laufen weiter</dt><dd>Die 100 meistgeladenen Community-Plugins laden alle, 84 bestehen den Test auch ohne Internet.</dd></div>
-      <div><dt>Mehr als Text</dt><dd>Graph, Canvas, Bases, PDF, Formeln und Diagramme sind schon eingebaut.</dd></div>
-    </dl>
     <div class="links">
       <a href="/mycel.html">Mehr über Mycel</a>
-      <a href="https://github.com/BitShiftDev/mycel/releases">Beta herunterladen</a>
-      <a href="https://github.com/BitShiftDev/mycel">Quellcode</a>
       <span>Kostenlos und quelloffen, MPL 2.0</span>
     </div>
     </div>
@@ -165,16 +150,8 @@ js:
       <p>Das ist die Startansicht von Daylane im Kleinen, mit den erfundenen Mails aus seinem Demo-Modus. Der rote Strich zeigt deine Uhrzeit, und die freien Lücken entstehen nach denselben Regeln.</p>
       <p>Am Computer kannst du Mails auch auf die Spur ziehen. Kalender, Personen, Suche und das Schreiben von Mails gibt es nur im Programm selbst.</p>
     </div>
-    <h3 class="mehr-titel">Was Daylane noch kann</h3>
-    <dl class="mehr">
-      <div><dt>Mail, Kalender und Kontakte</dt><dd>Unterhaltungen, Entwürfe und Anhänge, Einladungen, Serientermine und Erinnerungen, auch aus mehreren Konten.</dd></div>
-      <div><dt>Auch ohne Netz</dt><dd>Abgeglichene Daten bleiben lesbar, Änderungen gehen später raus. Die lokale Kopie ist verschlüsselt.</dd></div>
-      <div><dt>Kein eigener Server</dt><dd>Daylane spricht nur mit Microsoft und sendet keine Telemetrie.</dd></div>
-    </dl>
     <div class="links">
       <a href="/daylane.html">Mehr über Daylane</a>
-      <a href="https://github.com/BitShiftDev/daylane/releases">Für Linux herunterladen</a>
-      <a href="https://github.com/BitShiftDev/daylane">Quellcode</a>
       <span>Als .deb, .rpm und AppImage, quelloffen unter GPL 3.0</span>
     </div>
     </div>
@@ -234,12 +211,6 @@ js:
       <p>Das ist der Editor im Kleinen, mit dem Standard-Theme und den Animationen aus SlideHTML. Neue Folien, Formen, Bilder, Layouts und Sprechernotizen gibt es nur im Programm selbst.</p>
       <p>Speichern heißt dort: eine einzige HTML-Datei, in der Folien, Bilder und Abspieler stecken. Wer sie öffnet, braucht nur einen Browser.</p>
     </div>
-    <h3 class="mehr-titel">Was SlideHTML noch kann</h3>
-    <dl class="mehr">
-      <div><dt>Bearbeiten</dt><dd>Texte, Formen und Bilder verschieben, skalieren und drehen. Deine Arbeit wird automatisch gesichert, und Drucken als PDF geht auch.</dd></div>
-      <div><dt>Vorführen</dt><dd>Mit Tastatur, Touch oder Fernbedienung, auf Wunsch mit Referentenansicht samt Notizen und Timer.</dd></div>
-      <div><dt>Weitergeben</dt><dd>Der Editor liest dieselbe Datei ohne Verlust wieder ein. Weil sie aus Text besteht, passt sie auch in Git.</dd></div>
-    </dl>
     <div class="links">
       <a href="/slidehtml.html">Mehr über SlideHTML</a>
     </div>
@@ -247,14 +218,30 @@ js:
   </section>
 
   <section class="kontakt">
-    <div class="ueber">
-      <h2>Über mich</h2>
-      <p>Ich will wissen, wie etwas ganz unten funktioniert, und baue darauf klare, praktische Software. Am liebsten Werkzeuge für Entwickler und Desktop-Programme: kleine Commits, lesbarer Code und Tests dort, wo sie zählen.</p>
+    <div class="frisch">
+      <h2>Zuletzt erschienen</h2>
       <dl class="mehr">
-        <div><dt>Sprachen</dt><dd>Java, TypeScript, JavaScript, Rust, HTML und CSS. In Java bin ich zuhause.</dd></div>
-        <div><dt>Frameworks und Build</dt><dd>Angular, Jakarta EE, Tauri, Electron, Node.js, Maven und Playwright.</dd></div>
-        <div><dt>Werkzeuge</dt><dd>IntelliJ IDEA, Git, GitHub Actions und Linux.</dd></div>
+        {% for programm in site.data.programme -%}
+        {% if programm.neues -%}
+        {% assign eintrag = programm.neues | first -%}
+        <div>
+          <dt><a href="/{{ programm.datei }}.html#neues">{{ programm.name }} {{ eintrag.version }}</a></dt>
+          <dd><time datetime="{{ eintrag.datum | date: "%Y-%m-%d" }}">{{ eintrag.datum | date: "%d.%m.%Y" }}</time></dd>
+          <dd>{{ eintrag.text }}</dd>
+        </div>
+        {% endif -%}
+        {% endfor -%}
       </dl>
+    </div>
+    <div class="ueber" id="ueber-mich">
+      <h2>Über mich</h2>
+      <p>Ich bin Timo, studiere dual Wirtschaftsinformatik und entwickle Werkzeuge für Entwickler und Desktop-Programme. Ich will wissen, wie etwas ganz unten funktioniert, und baue darauf klare, praktische Software: kleine Commits, lesbarer Code und Tests dort, wo sie zählen.</p>
+      <dl class="mehr">
+        <div><dt>Java</dt><dd>Hier bin ich zuhause. Damit ist <a href="/maven-detective.html#technik">Maven Detective</a> gebaut, vom Kern bis zum Plugin für IntelliJ IDEA.</dd></div>
+        <div><dt>TypeScript und Angular</dt><dd>Damit entstehen die Oberflächen von <a href="/mycel.html#technik">Mycel</a>, Daylane und SlideHTML.</dd></div>
+        <div><dt>Rust</dt><dd>Steckt mit Tauri unter <a href="/daylane.html#technik">Daylane</a> und SlideHTML, dort wo es um Netz, Dateien und Verschlüsselung geht.</dd></div>
+      </dl>
+      <p>Außerdem arbeite ich mit Jakarta EE, Electron, Node.js, Maven, Playwright, GitHub Actions und Linux.</p>
     </div>
     <h2>Kontakt</h2>
     <a class="gross" href="mailto:timomielek@bitshiftdev.de">timomielek@bitshiftdev.de</a>

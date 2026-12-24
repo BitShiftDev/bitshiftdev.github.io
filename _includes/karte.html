@@ -2,4 +2,5 @@
         <img src="/bilder/{{ include.programm.datei }}.svg" alt="" width="136" height="136">
         <strong class="name">{{ include.programm.name }}</strong>
         <span class="was">{{ include.programm.satz }}.</span>
+        <span class="lage">{% if include.programm.version %}{{ include.programm.version }} · {% endif %}{{ include.programm.system }}</span>
       </a></li>

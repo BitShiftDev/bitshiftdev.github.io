@@ -6,11 +6,12 @@ const HIMMEL = [
   "#fbdcc0", "#f3e8d8", "#dcecf5", "#cde6f8", "#bfdff9", "#bfdff9", "#c9def8", "#d3dbf6",
   "#ddd2f2", "#e6c4e4", "#d0abdd", "#bfa3da", "#b3a0d8", "#aca0d7", "#a9a1d6", "#a8a2d6",
 ];
+// \u00ad ist eine weiche Trennstelle, damit lange Titel in schmale Blöcke passen.
 const STANDUP = { titel: "Stand-up", von: 555, bis: 570 };
 const HEUTE = [
   STANDUP,
-  { titel: "Kundentermin", von: 660, bis: 720 },
-  { titel: "Arzttermin", von: 1050, bis: 1095 },
+  { titel: "Kunden\u00adtermin", von: 660, bis: 720 },
+  { titel: "Arzt\u00adtermin", von: 1050, bis: 1095 },
 ];
 const MORGEN = [STANDUP, { titel: "Abstimmung Projektplan", von: 840, bis: 900 }];
 const mails = [

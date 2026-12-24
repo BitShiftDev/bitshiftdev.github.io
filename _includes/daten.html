@@ -1,0 +1,38 @@
+{%- comment -%} Strukturierte Daten für Suchmaschinen, siehe schema.org {%- endcomment -%}
+<script type="application/ld+json">
+{%- if include.programm %}
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": {{ include.programm.name | jsonify }},
+  "description": {{ page.beschreibung | jsonify }},
+  "url": "{{ site.url }}/{{ include.programm.datei }}",
+  "image": "{{ site.url }}/bilder/vorschau-{{ include.programm.datei }}.png",
+  "applicationCategory": {{ include.programm.kategorie | jsonify }},
+  {% if include.programm.laden -%}
+  "operatingSystem": "{{ include.programm.betriebssysteme }}",
+  "softwareVersion": "{{ include.programm.version }}",
+  "downloadUrl": "{{ include.programm.laden.ziel }}",
+  "license": "{{ include.programm.lizenz }}",
+  "sameAs": "{{ include.programm.quelle }}",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+  {% endif -%}
+  "author": { "@type": "Person", "name": "Timo Mielek", "url": "{{ site.url }}/" }
+}
+{%- else %}
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "BitShiftDev",
+  "url": "{{ site.url }}/",
+  "inLanguage": "de",
+  "author": {
+    "@type": "Person",
+    "name": "Timo Mielek",
+    "url": "{{ site.url }}/",
+    "jobTitle": "Softwareentwickler",
+    "sameAs": ["https://github.com/BitShiftDev"]
+  }
+}
+{%- endif %}
+</script>

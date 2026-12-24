@@ -12,18 +12,10 @@
   padding-top: clamp(20px, 5vh, 48px);
 }
 
-.zurueck {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: var(--leise);
-}
-
 .schild-klein {
   display: flex;
   align-items: center;
   gap: 20px;
-  margin-top: 20px;
 }
 
 .schild-klein img {
@@ -44,6 +36,10 @@
 .einleitung {
   max-width: 40em;
   margin-top: 12px;
+}
+
+.auftakt .aktionen {
+  margin-top: 24px;
 }
 
 .fakten {
@@ -76,6 +72,94 @@ figure {
 
 .held {
   margin-top: 48px;
+}
+
+/* Maven Detective: links das Log, rechts die Diagnose dazu. Farben der Karte wie in css/demos.css */
+.gegenueber {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.gegenueber > section {
+  display: flex;
+  flex-direction: column;
+}
+
+.gegenueber h2 {
+  margin-bottom: 10px;
+  font-size: 18px;
+}
+
+.gegenueber pre,
+.diagnose {
+  flex: 1;
+  padding: 20px;
+  border: 1px solid var(--linie);
+  border-radius: 10px;
+  background: var(--blatt);
+}
+
+.gegenueber code {
+  color: var(--leise);
+  font-size: 14px;
+  font-variant-ligatures: none;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.gegenueber b {
+  color: var(--tinte);
+}
+
+.diagnose h3 {
+  position: relative;
+  padding-left: 32px;
+}
+
+.diagnose h3::before {
+  content: "!";
+  position: absolute;
+  top: 0.12em;
+  left: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #d64550;
+  color: #fff;
+  font: 700 15px/22px "Schibsted Grotesk", sans-serif;
+  text-align: center;
+}
+
+.diagnose h3 span {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 2px 10px;
+  border-radius: 99px;
+  background: light-dark(#ddf3e2, #2d4733);
+  color: var(--tinte);
+  font-size: 14px;
+  vertical-align: middle;
+}
+
+.diagnose h4 {
+  margin-top: 20px;
+  font-size: 17px;
+}
+
+.diagnose p {
+  margin-top: 8px;
+  overflow-wrap: anywhere;
+}
+
+.diagnose h3 + p {
+  margin-top: 14px;
+  font-size: 19px;
+  line-height: 1.45;
+}
+
+.bild {
+  margin-top: 20px;
 }
 
 .inhaltsliste {
@@ -216,6 +300,64 @@ figure {
   overflow-wrap: normal;
 }
 
+.teil > .mehr + .punkte {
+  margin-top: 32px;
+}
+
+/* Vergleich mit einem anderen Programm */
+.tabelle {
+  margin-top: 24px;
+  overflow-x: auto;
+}
+
+.tabelle table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabelle :is(th, td) {
+  padding: 12px 24px 12px 0;
+  border-bottom: 1px solid var(--linie);
+  text-align: left;
+  vertical-align: top;
+}
+
+.tabelle thead th {
+  color: var(--akzent);
+}
+
+.tabelle tbody th {
+  width: 26%;
+  font-weight: 600;
+}
+
+.tabelle tbody td {
+  width: 37%;
+}
+
+.neues {
+  max-width: 48em;
+  margin-top: 24px;
+}
+
+.neues li {
+  display: grid;
+  grid-template-columns: 9em minmax(0, 1fr);
+  gap: 0 24px;
+  padding-block: 14px;
+  border-top: 1px solid var(--linie);
+}
+
+.neues strong {
+  color: var(--akzent);
+}
+
+.neues time {
+  display: block;
+  color: var(--leise);
+  font-size: 16px;
+}
+
 .weitere {
   padding-block: clamp(80px, 12vh, 128px) 64px;
 }
@@ -235,10 +377,22 @@ figure {
 }
 
 @media (max-width: 760px) {
+  .gegenueber,
   .reihe,
   .fehler,
   .weitere .karten {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .neues li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+
+  .tabelle :is(th, td) {
+    padding-right: 14px;
+    font-size: 16px;
+    hyphens: auto;
   }
 
   .schild-klein img {
