@@ -1,7 +1,7 @@
 // Bringt ein Maskottchen auf eine Projektseite und meldet, bei welcher Station man gerade liest.
 //
 // Eine Station ist eine freie Stelle auf der Oberkante eines Elements oder neben einer Überschrift.
-// Was die Figur dort tut, legt die Seite fest: js/pom.js, js/dayli.js, js/flip.js.
+// Was die Figur dort tut, legt die Seite fest: pom.js, dayli.js, flip.js.
 
 import { Figur, faktorFuer, wenigBewegung } from "./figur.js";
 import { freiesStueck, hindernisse, kasten } from "./platz.js";

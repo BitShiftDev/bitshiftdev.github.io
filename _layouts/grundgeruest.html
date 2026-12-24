@@ -1,0 +1,73 @@
+{%- comment -%} Rahmen jeder Seite: Kopfdaten, Kopfzeile und Fuß. Pfade beginnen mit „/“, damit sie auch auf der 404-Seite stimmen. {%- endcomment -%}
+{%- if page.programm -%}
+  {%- assign programm = site.data.programme | where: "id", page.programm | first -%}
+{%- endif -%}
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% if programm -%}
+<title>{{ programm.name }}: {{ programm.satz }}</title>
+{%- elsif page.url == "/" -%}
+<title>{{ page.titel }}</title>
+{%- else -%}
+<title>{{ page.titel }} – BitShiftDev</title>
+{%- endif %}
+{% if page.beschreibung -%}
+<meta name="description" content="{{ page.beschreibung }}">
+{%- else -%}
+<meta name="robots" content="noindex">
+{%- endif %}
+{% if programm or page.url == "/" -%}
+{%- capture adresse -%}{{ site.url }}/{{ programm.datei }}{%- endcapture -%}
+<link rel="canonical" href="{{ adresse }}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:url" content="{{ adresse }}">
+<meta property="og:title" content="{% if programm %}{{ programm.name }} von BitShiftDev{% else %}{{ page.titel }}{% endif %}">
+<meta property="og:description" content="{{ page.kurz | default: page.beschreibung }}">
+<meta property="og:image" content="{{ site.url }}/bilder/vorschau.png">
+<meta name="twitter:card" content="summary_large_image">
+{% endif -%}
+<meta name="theme-color" content="{{ programm.hell | default: "#ffffff" }}" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="{{ programm.dunkel | default: "#151618" }}" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/bilder/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/bilder/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/schriften/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/basis.css">
+{% if programm -%}
+<link rel="stylesheet" href="/css/projektseiten.css">
+<link rel="stylesheet" href="/css/maskottchen.css">
+<script type="module" src="/js/bilder.js"></script>
+<script type="module" src="/js/maskottchen/{{ programm.figur }}.js"></script>
+{% endif -%}
+{% for datei in page.css -%}
+<link rel="stylesheet" href="/css/{{ datei }}.css">
+{% endfor -%}
+{% for datei in page.js -%}
+<script type="module" src="/js/{{ datei }}.js"></script>
+{% endfor -%}
+</head>
+<body{% if programm %} class="{{ programm.id }} mit-figur"{% elsif page.klasse %} class="{{ page.klasse }}"{% endif %}>
+<a class="sprunglink" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="kopf">
+  <p>{% if page.url == "/" %}<strong>BitShiftDev</strong>{% else %}<a href="/"><strong>BitShiftDev</strong></a>{% endif %}</p>
+  <nav aria-label="Kontakt">
+    <a href="https://github.com/BitShiftDev">GitHub</a>
+    <a href="mailto:timomielek@bitshiftdev.de">Mail</a>
+  </nav>
+</header>
+
+{{ content }}
+
+<footer class="fuss">
+  <a href="/impressum.html">Impressum</a>
+  <a href="/datenschutz.html">Datenschutz</a>
+  <a href="https://github.com/BitShiftDev/bitshiftdev.github.io">Quelltext dieser Seite</a>
+</footer>
+</body>
+</html>

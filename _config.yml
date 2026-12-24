@@ -1,0 +1,5 @@
+# GitHub Pages baut die Website mit Jekyll, siehe README.md
+url: https://bitshiftdev.de
+lang: de
+exclude:
+  - README.md

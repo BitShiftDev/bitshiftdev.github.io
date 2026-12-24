@@ -1,0 +1,240 @@
+/* Die Figuren auf der Startseite und den Projektseiten, siehe js/maskottchen/ */
+
+/* Mycel: Myko läuft über die Seite, siehe js/maskottchen/myko.js. */
+
+body.mit-figur {
+  position: relative;
+}
+
+.myko-weg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.myko-weg svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.myko-weg path {
+  fill: none;
+  stroke: #a8946a;
+  stroke-width: 1.5;
+}
+
+.myko-weg circle {
+  fill: #f1e9d2;
+  stroke: #a8946a;
+  stroke-width: 1.5;
+}
+
+.myko {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.myko div {
+  background: url("../bilder/myko-laeuft.png") 0 0 no-repeat;
+  image-rendering: pixelated;
+}
+
+.anhalten {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--leise);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+/* Maskottchen, siehe js/maskottchen/figur.js und js/maskottchen/begleiter.js. Die Abstände der Seiten lassen ihnen Platz. */
+
+.buehne {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.figur {
+  position: absolute;
+  top: 0;
+  left: 0;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.figur div,
+.brief {
+  background: 0 0 no-repeat;
+  background-size: auto 100%;
+  image-rendering: pixelated;
+}
+
+.figur.gespiegelt div {
+  scale: -1 1;
+}
+
+.figur.dreht div {
+  animation: drehen 0.7s ease-in-out;
+}
+
+@keyframes drehen {
+  50% {
+    translate: 0 -24px;
+  }
+
+  to {
+    rotate: 360deg;
+  }
+}
+
+.brief {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background-image: url("../bilder/brief.png");
+}
+
+.pfote {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  fill: #b98236;
+  opacity: 0.8;
+}
+
+/* Pom markiert, was er gefunden hat. */
+.fund {
+  padding-block: 2px;
+  border-radius: 3px;
+  background: linear-gradient(#ffd34d, #ffd34d) 0 / 0 100% no-repeat;
+  color: inherit;
+  transition: background-size 0.7s;
+}
+
+.fund.da {
+  background-size: 100% 100%;
+}
+
+/* Flip unterstreicht die Überschrift, auf die er zeigt. */
+.slidehtml.mit-figur .teil > h2,
+.slidehtml.mit-figur .weitere > h2 {
+  width: fit-content;
+  background: linear-gradient(#f5a742, #f5a742) 0 100% / 0 4px no-repeat;
+  transition: background-size 0.5s;
+}
+
+.slidehtml.mit-figur h2.gezeigt {
+  background-size: 100% 4px;
+}
+
+/* Startseite: Auf jeder Karte und auf jedem Probierfeld steht eine Figur, siehe js/maskottchen/startseite.js. */
+.start .karten {
+  row-gap: 64px;
+  margin-top: 48px;
+}
+
+.start .anhalten {
+  margin: 14px var(--rand) 0;
+}
+
+.mitgebracht {
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+
+.mitgebracht.da {
+  opacity: 1;
+}
+
+.faden {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background: #a8946a;
+}
+
+.faden::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  right: -4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: inherit;
+}
+
+@media (prefers-color-scheme: dark) {
+  .fund {
+    background-image: linear-gradient(#6b5310, #6b5310);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fund,
+  .mit-figur h2,
+  .mitgebracht {
+    transition: none;
+  }
+}
+
+@media (min-width: 1100px) {
+  .mit-figur .held {
+    margin-top: 80px;
+  }
+
+  .mit-figur .reihe {
+    column-gap: 96px;
+    margin-top: 88px;
+  }
+
+  .mit-figur .teil > .reihe + .mehr {
+    margin-top: 96px;
+  }
+
+  .mit-figur .weitere {
+    padding-bottom: 88px;
+  }
+}
+
+@media (max-width: 760px) {
+  .mit-figur .held {
+    margin-top: 60px;
+  }
+
+  .mit-figur .reihe {
+    row-gap: 56px;
+    margin-top: 72px;
+  }
+
+  .mit-figur .teil > h3 {
+    margin-top: 60px;
+  }
+
+  /* Auf dem Handy stehen die Figuren rechts in der Karte. */
+  .start .karten {
+    row-gap: 8px;
+    margin-top: 0;
+  }
+
+  .start .karten a {
+    padding-right: 72px;
+  }
+}

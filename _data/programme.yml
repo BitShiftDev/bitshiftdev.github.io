@@ -1,0 +1,39 @@
+# Die vier Programme in der Reihenfolge der Startseite. Karten, Überschriften, Projektseiten und
+# Sitemap lesen hier. `id` ist zugleich CSS-Klasse und Sprungmarke, `datei` steht in der Adresse und
+# im Namen des Logos, `figur` ist das Skript in js/maskottchen/. `hell` und `dunkel` färben die
+# Browserleiste, passend zu --grund in css/basis.css.
+- id: maven
+  datei: maven-detective
+  name: Maven Detective
+  satz: Sagt dir, warum dein Maven-Build rot ist
+  art: Plugin für IntelliJ IDEA ab 2025.3, dazu fürs Terminal und die CI
+  figur: pom
+  hell: "#fcf5dc"
+  dunkel: "#211e14"
+
+- id: mycel
+  datei: mycel
+  name: Mycel
+  satz: Notizen-App, die deinen Obsidian-Vault öffnet
+  art: Beta für Windows, macOS und Linux
+  figur: myko
+  hell: "#e8f2eb"
+  dunkel: "#15231c"
+
+- id: daylane
+  datei: daylane
+  name: Daylane
+  satz: Mails und Termine in einer gemeinsamen Spur
+  art: App für Linux, braucht ein Konto bei Microsoft 365
+  figur: dayli
+  hell: "#f3eef8"
+  dunkel: "#211f2c"
+
+- id: slidehtml
+  datei: slidehtml
+  name: SlideHTML
+  satz: Präsentationen, die nur eine HTML-Datei sind
+  art: Desktop-App in Arbeit, wird öffentlich, sobald sie fertig ist
+  figur: flip
+  hell: "#e6eefb"
+  dunkel: "#172136"

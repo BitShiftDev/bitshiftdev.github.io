@@ -1,6 +1,6 @@
 // Build Doctor aus Maven Detective in klein: ordnet ein Maven-Log einer Regel zu.
 // Die Prüfungen an echten Dateien (settings.xml, JDK, lokales Repository) kann nur das Plugin.
-import { REGELN } from "./regeln.js";
+import { REGELN } from "./maven-regeln.js";
 
 const ANSI = /\u001b\[[0-9;]*[A-Za-z]/g;
 const STUFE = /^(.{0,100}?)\[(TRACE|DEBUG|INFO|WARNING|WARN|ERROR|FATAL)\]\s?(.*)$/;

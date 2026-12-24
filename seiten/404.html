@@ -1,0 +1,14 @@
+---
+# Erscheint bei jeder falschen Adresse. Ohne `beschreibung` steht sie nicht in Suchmaschinen.
+layout: text
+permalink: /404.html
+titel: Seite nicht gefunden
+ueberschrift: Diese Seite gibt es nicht.
+---
+  <p>Vielleicht ist die Adresse vertippt oder der Link veraltet. Hier geht es weiter:</p>
+  <p class="links">
+    <a href="/">Startseite</a>
+    {% for programm in site.data.programme -%}
+    <a href="/{{ programm.datei }}.html">{{ programm.name }}</a>
+    {% endfor -%}
+  </p>

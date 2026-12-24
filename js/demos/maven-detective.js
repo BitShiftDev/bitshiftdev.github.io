@@ -1,4 +1,4 @@
-import { diagnose } from "./detective.js";
+import { diagnose } from "./maven-diagnose.js";
 
 const BEISPIELE = {
   jdk: `Apache Maven 3.9.9

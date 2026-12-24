@@ -1,0 +1,9 @@
+{%- assign programm = site.data.programme | where: "id", include.id | first -%}
+<header class="schild">
+      <img src="/bilder/{{ programm.datei }}.svg" alt="" width="150" height="150">
+      <h2 class="name">{{ programm.name }}</h2>
+      <div>
+        <p class="was">{{ programm.satz }}.</p>
+        <p>{{ programm.art }}</p>
+      </div>
+    </header>

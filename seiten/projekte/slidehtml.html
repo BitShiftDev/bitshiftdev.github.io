@@ -1,0 +1,62 @@
+---
+layout: projekt
+permalink: /slidehtml.html
+programm: slidehtml
+beschreibung: "SlideHTML ist ein Editor für Präsentationen, die aus einer einzigen HTML-Datei bestehen und in jedem Browser laufen."
+einleitung: "SlideHTML ist ein Editor für Präsentationen. Gespeichert wird eine einzige HTML-Datei: Ein Doppelklick öffnet sie im Browser als Vortrag, und der Editor liest dieselbe Datei wieder ein."
+fakten:
+  - name: "Stand"
+    wert: "In Arbeit, noch nicht öffentlich"
+  - name: "Geplant für"
+    wert: "Windows, macOS und Linux"
+  - name: "Zum Ansehen reicht"
+    wert: "ein aktueller Browser"
+---
+  <figure class="held"><picture><source media="(max-width: 760px) and (prefers-color-scheme: dark)" srcset="/bilder/screenshots/slidehtml/editor-dunkel.webp" width="1111" height="900"><source media="(max-width: 760px)" srcset="/bilder/screenshots/slidehtml/editor-hell.webp" width="1111" height="900"><source media="(prefers-color-scheme: dark)" srcset="/bilder/screenshots/slidehtml/editor-ganz-dunkel.webp"><img src="/bilder/screenshots/slidehtml/editor-ganz-hell.webp" alt="Der Editor von SlideHTML: links die Folien, in der Mitte die Arbeitsfläche mit einer ausgewählten Form, rechts ihre Eigenschaften." width="1600" height="1000"></picture></figure>
+
+  <nav class="inhaltsliste" aria-label="Auf dieser Seite">
+    <a href="#im-editor">Bearbeiten</a>
+    <a href="#vorfuehren">Vorführen</a>
+    <a href="#datei">Die Datei</a>
+  </nav>
+
+  <section class="teil" id="im-editor">
+    <h2>Bearbeiten</h2>
+    <dl class="mehr">
+      <div><dt>Auf der Folie</dt><dd>Texte, Formen und Bilder einfügen, verschieben, skalieren und drehen, auch mehrere zugleich. Bilder werden beim Einfügen verkleinert.</dd></div>
+      <div><dt>Folien ordnen</dt><dd>Kleine Vorschauen zeigen jede Folie, wie sie ist. Du ziehst sie in die richtige Reihenfolge und wählst Layout und Übergang.</dd></div>
+      <div><dt>Automatisch gesichert</dt><dd>Der Editor sichert deine Arbeit automatisch und stellt sie nach einem Absturz wieder her. Jeden Schritt kannst du rückgängig machen.</dd></div>
+    </dl>
+  </section>
+
+  <section class="teil" id="vorfuehren">
+    <h2>Vorführen</h2>
+    <div class="reihe">
+      <div>
+        <h3>Mit Notizen und Uhr</h3>
+        <p>Die Taste S öffnet die Referentenansicht: aktuelle und nächste Folie, deine Notizen, Laufzeit und Uhrzeit. Das Publikum sieht nur die Folie.</p>
+      </div>
+      <figure><a href="/bilder/screenshots/slidehtml/referent.webp" title="Ganzes Fenster ansehen"><picture><img src="/bilder/screenshots/slidehtml/referent.webp" alt="Referentenansicht mit der aktuellen Folie „Bedienung“, der nächsten Folie, einer Notiz, Laufzeit und Uhrzeit." width="1600" height="1000" loading="lazy"></picture></a></figure>
+    </div>
+    <dl class="mehr">
+      <div><dt>Steuern</dt><dd>Tastatur, Klick, Wischen oder Fernbedienung. B macht den Bildschirm schwarz, F schaltet auf Vollbild.</dd></div>
+      <div><dt>Bewegung</dt><dd>Elemente blenden nacheinander ein, und Folien wechseln mit einem Übergang.</dd></div>
+      <div><dt>Drucken</dt><dd>Über den Druckdialog wird daraus ein PDF mit einer Folie je Seite.</dd></div>
+    </dl>
+  </section>
+
+  <section class="teil" id="datei">
+    <h2>Die Datei</h2>
+    <p class="einleitung">Es gibt kein verstecktes Format. Jede Folie ist ein Abschnitt in normalem HTML, hier etwas vereinfacht:</p>
+    <pre class="code" tabindex="0" role="region" aria-label="Vereinfachter Aufbau einer Präsentation"><code>&lt;main class="deck"&gt;
+  &lt;section class="slide" data-layout="title"&gt;
+    &lt;h1&gt;Willkommen bei SlideHTML&lt;/h1&gt;
+  &lt;/section&gt;
+&lt;/main&gt;</code></pre>
+    <ul class="punkte">
+      <li>Bilder und der Abspieler stecken in der Datei. Zum Vorführen braucht sie kein Internet.</li>
+      <li>Der Abspieler ist rund 20 KB groß.</li>
+      <li>Was der Editor nicht kennt, lässt er beim Speichern stehen.</li>
+      <li>Weil alles Text ist, zeigt Git, was sich zwischen zwei Fassungen geändert hat.</li>
+    </ul>
+  </section>

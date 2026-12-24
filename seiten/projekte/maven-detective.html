@@ -1,63 +1,27 @@
-<!doctype html>
-<html lang="de">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Maven Detective: Sagt dir, warum dein Maven-Build rot ist</title>
-<meta name="description" content="Maven Detective erklärt gescheiterte Maven-Builds in IntelliJ IDEA, im Terminal und in der CI: Ursache, Belege und Behebung.">
-<link rel="canonical" href="https://bitshiftdev.de/maven-detective">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="de_DE">
-<meta property="og:url" content="https://bitshiftdev.de/maven-detective">
-<meta property="og:title" content="Maven Detective von BitShiftDev">
-<meta property="og:description" content="Maven Detective erklärt gescheiterte Maven-Builds in IntelliJ IDEA, im Terminal und in der CI: Ursache, Belege und Behebung.">
-<meta property="og:image" content="https://bitshiftdev.de/bilder/vorschau.png">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#fcf5dc" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#211e14" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="favicon.ico" sizes="32x32">
-<link rel="icon" href="bilder/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="bilder/apple-touch-icon.png">
-<link rel="manifest" href="site.webmanifest">
-<link rel="preload" href="schriften/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
-<script type="module" src="js/bilder.js"></script>
-<script type="module" src="js/pom.js"></script>
-</head>
-<body class="maven mit-figur">
-<a class="sprunglink" href="#inhalt">Zum Inhalt springen</a>
-
-<header class="kopf">
-  <p><a href="index.html"><strong>BitShiftDev</strong></a></p>
-  <nav aria-label="Kontakt">
-    <a href="https://github.com/BitShiftDev">GitHub</a>
-    <a href="mailto:timomielek@bitshiftdev.de">Mail</a>
-  </nav>
-</header>
-
-<main id="inhalt" class="detail">
-  <header class="auftakt">
-    <a class="zurueck" href="index.html#maven">Maven Detective auf der Startseite ausprobieren</a>
-    <div class="schild-klein">
-      <img src="bilder/maven-detective.svg" alt="" width="72" height="72">
-      <h1 class="name">Maven Detective</h1>
-    </div>
-    <p class="satz">Sagt dir, warum dein Maven-Build rot ist.</p>
-    <p class="lang">Nach BUILD FAILURE folgen oft Hunderte Zeilen Log. Maven Detective nennt die Ursache in einem Satz, zeigt die Belege dafür und bietet für viele Fehler die Behebung auf Klick an.</p>
-    <div class="links">
-      <a href="https://plugins.jetbrains.com/plugin/36131">Plugin installieren</a>
-      <a href="https://github.com/BitShiftDev/maven-detective">Quellcode</a>
-    </div>
-    <dl class="fakten">
-      <div><dt>Version</dt><dd>0.1.5</dd></div>
-      <div><dt>Läuft in</dt><dd>IntelliJ IDEA ab 2025.3, Terminal und CI</dd></div>
-      <div><dt>Maven</dt><dd>ab 3.8</dd></div>
-      <div><dt>Sprachen</dt><dd>Deutsch und Englisch</dd></div>
-      <div><dt>Lizenz</dt><dd>Apache 2.0, quelloffen</dd></div>
-    </dl>
-  </header>
-
-  <figure class="held"><picture><source media="(max-width: 760px)" srcset="bilder/seiten/maven-karte.webp" width="800" height="296"><img src="bilder/seiten/ganz-maven-karte.webp" alt="Diagnose-Karte in IntelliJ IDEA: Laufzeitkonflikt in Tests, sicher. Genannt sind das geladene JAR, die verdrängte Version und die nächsten Schritte." width="1516" height="296"></picture></figure>
+---
+layout: projekt
+permalink: /maven-detective.html
+programm: maven
+beschreibung: "Maven Detective erklärt gescheiterte Maven-Builds in IntelliJ IDEA, im Terminal und in der CI: Ursache, Belege und Behebung."
+einleitung: "Nach BUILD FAILURE folgen oft Hunderte Zeilen Log. Maven Detective nennt die Ursache in einem Satz, zeigt die Belege dafür und bietet für viele Fehler die Behebung auf Klick an."
+links:
+  - text: "Plugin installieren"
+    ziel: https://plugins.jetbrains.com/plugin/36131
+  - text: "Quellcode"
+    ziel: https://github.com/BitShiftDev/maven-detective
+fakten:
+  - name: "Version"
+    wert: "0.1.5"
+  - name: "Läuft in"
+    wert: "IntelliJ IDEA ab 2025.3, Terminal und CI"
+  - name: "Maven"
+    wert: "ab 3.8"
+  - name: "Sprachen"
+    wert: "Deutsch und Englisch"
+  - name: "Lizenz"
+    wert: "Apache 2.0, quelloffen"
+---
+  <figure class="held"><picture><source media="(max-width: 760px)" srcset="/bilder/screenshots/maven-detective/karte.webp" width="800" height="296"><img src="/bilder/screenshots/maven-detective/karte-ganz.webp" alt="Diagnose-Karte in IntelliJ IDEA: Laufzeitkonflikt in Tests, sicher. Genannt sind das geladene JAR, die verdrängte Version und die nächsten Schritte." width="1516" height="296"></picture></figure>
 
   <nav class="inhaltsliste" aria-label="Auf dieser Seite">
     <a href="#diagnose">Die Diagnose</a>
@@ -119,28 +83,28 @@
         <p>Alt+Enter auf einer Dependency zeigt den ganzen Weg der Entscheidung. Jeder Schritt führt zu der Zeile in der POM, die ihn auslöst.</p>
         <p>Setzt du eine Property, die gar nichts bewirkt, sagt Maven Detective auch das.</p>
       </div>
-      <figure><a href="bilder/seiten/ganz-maven-warum.webp" title="Ganzes Fenster ansehen"><picture><img src="bilder/seiten/maven-warum.webp" alt="Warum jackson-databind 2.18.2? Die Version kommt aus einer importierten BOM, jeder Schritt nennt seine Zeile in der POM." width="977" height="245" loading="lazy"></picture></a></figure>
+      <figure><a href="/bilder/screenshots/maven-detective/warum-ganz.webp" title="Ganzes Fenster ansehen"><picture><img src="/bilder/screenshots/maven-detective/warum.webp" alt="Warum jackson-databind 2.18.2? Die Version kommt aus einer importierten BOM, jeder Schritt nennt seine Zeile in der POM." width="977" height="245" loading="lazy"></picture></a></figure>
     </div>
     <div class="reihe">
       <div>
         <h3>Konflikte zwischen Modulen</h3>
         <p>Eine Tabelle zeigt für jedes Artifact, welches Modul welche Version nutzt. Mit einem Klick legst du die Version im gemeinsamen Parent fest.</p>
       </div>
-      <figure><a href="bilder/seiten/ganz-maven-konflikte.webp" title="Ganzes Fenster ansehen"><picture><img src="bilder/seiten/maven-konflikte.webp" alt="Konflikt-Matrix: Artifacts in den Zeilen, Module in den Spalten, abweichende Versionen farbig, darunter der Knopf zum Festlegen im Parent." width="1142" height="466" loading="lazy"></picture></a></figure>
+      <figure><a href="/bilder/screenshots/maven-detective/konflikte-ganz.webp" title="Ganzes Fenster ansehen"><picture><img src="/bilder/screenshots/maven-detective/konflikte.webp" alt="Konflikt-Matrix: Artifacts in den Zeilen, Module in den Spalten, abweichende Versionen farbig, darunter der Knopf zum Festlegen im Parent." width="1142" height="466" loading="lazy"></picture></a></figure>
     </div>
     <div class="reihe">
       <div>
         <h3>Ein Upgrade erst einmal durchspielen</h3>
         <p>Der Simulator zeigt vorher, was in jedem Modul steigt, fällt, dazukommt oder verschwindet. Die POMs bleiben unverändert, bis du die Änderung übernimmst.</p>
       </div>
-      <figure><a href="bilder/seiten/ganz-maven-upgrade.webp" title="Ganzes Fenster ansehen"><picture><img src="bilder/seiten/maven-upgrade.webp" alt="Simulation: Guava steigt im Modul billing von 32.1.3 auf 33.3.1, vier weitere Artifacts steigen mit." width="740" height="166" loading="lazy"></picture></a></figure>
+      <figure><a href="/bilder/screenshots/maven-detective/upgrade-ganz.webp" title="Ganzes Fenster ansehen"><picture><img src="/bilder/screenshots/maven-detective/upgrade.webp" alt="Simulation: Guava steigt im Modul billing von 32.1.3 auf 33.3.1, vier weitere Artifacts steigen mit." width="740" height="166" loading="lazy"></picture></a></figure>
     </div>
     <div class="reihe">
       <div>
         <h3>Prüfen, bevor du wartest</h3>
         <p>Preflight ist eine Ampel vor dem Build. Sie prüft settings.xml, JDK, Maven, Projekt und lokales Repository, auf Wunsch auch die Repositories im Netz.</p>
       </div>
-      <figure><a href="bilder/seiten/ganz-maven-preflight.webp" title="Ganzes Fenster ansehen"><picture><img src="bilder/seiten/maven-preflight.webp" alt="Preflight zeigt Rot, weil ein Repository http:// nutzt, und bietet an, die Adresse auf https umzustellen." width="1070" height="385" loading="lazy"></picture></a></figure>
+      <figure><a href="/bilder/screenshots/maven-detective/preflight-ganz.webp" title="Ganzes Fenster ansehen"><picture><img src="/bilder/screenshots/maven-detective/preflight.webp" alt="Preflight zeigt Rot, weil ein Repository http:// nutzt, und bietet an, die Adresse auf https umzustellen." width="1070" height="385" loading="lazy"></picture></a></figure>
     </div>
     <dl class="mehr">
       <div><dt>Doppelte Klassen</dt><dd>Findet Klassen, die in mehreren JARs stecken, zeigt, welche gewinnt, und fügt die passende Exclusion ein.</dd></div>
@@ -175,33 +139,3 @@
       <li>Nicht jeder Fehler ist im Katalog. Eine falsche oder fehlende Diagnose meldest du am besten <a href="https://github.com/BitShiftDev/maven-detective/issues/new?template=misdiagnosis.yml">als Issue</a>, mit anonymisiertem Log.</li>
     </ul>
   </section>
-
-  <nav class="weitere" aria-label="Weitere Programme">
-    <h2>Weitere Programme</h2>
-    <ul class="karten">
-      <li class="mycel"><a href="mycel.html">
-        <img src="bilder/mycel.svg" alt="" width="136" height="136">
-        <strong class="name">Mycel</strong>
-        <span class="was">Notizen-App, die deinen Obsidian-Vault öffnet.</span>
-      </a></li>
-      <li class="daylane"><a href="daylane.html">
-        <img src="bilder/daylane.svg" alt="" width="136" height="136">
-        <strong class="name">Daylane</strong>
-        <span class="was">Mails und Termine in einer gemeinsamen Spur.</span>
-      </a></li>
-      <li class="slidehtml"><a href="slidehtml.html">
-        <img src="bilder/slidehtml.svg" alt="" width="136" height="136">
-        <strong class="name">SlideHTML</strong>
-        <span class="was">Präsentationen, die nur eine HTML-Datei sind.</span>
-      </a></li>
-    </ul>
-  </nav>
-</main>
-
-<footer class="fuss">
-  <a href="impressum.html">Impressum</a>
-  <a href="datenschutz.html">Datenschutz</a>
-  <a href="https://github.com/BitShiftDev/bitshiftdev.github.io">Quelltext dieser Seite</a>
-</footer>
-</body>
-</html>
