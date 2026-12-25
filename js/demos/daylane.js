@@ -16,11 +16,11 @@ const HEUTE = [
   { titel: t.termine.arzt, von: 1050, bis: 1095 },
 ];
 const MORGEN = [STANDUP, { titel: t.termine.abstimmung, von: 840, bis: 900 }];
-// `von`, `betreff` und `text` kommen aus den Texten, `vor` sind Stunden
+// `von`, `adresse`, `betreff` und `text` kommen aus den Texten, `vor` sind Stunden
 const mails = [
-  { ...t.mails.ben, adresse: "ben.hoff@example.org", vor: 2, ungelesen: true, anzahl: 3, anhang: true },
-  { ...t.mails.jana, adresse: "jana.koehler@example.org", vor: 3, ungelesen: true },
-  { ...t.mails.carla, adresse: "carla.weiss@example.org", vor: 7 },
+  { ...t.mails.ben, vor: 2, ungelesen: true, anzahl: 3, anhang: true },
+  { ...t.mails.jana, vor: 3, ungelesen: true },
+  { ...t.mails.carla, vor: 7 },
   { ...t.mails.buchhaltung, vor: 5, ungelesen: true, anhang: true, automatisch: true },
   { ...t.mails.tickets, adresse: "noreply@example.org", vor: 9, automatisch: true },
 ].map((mail) => ({ ...mail, platz: null, erledigt: false, angekommen: new Date(Date.now() - mail.vor * 3600000) }));

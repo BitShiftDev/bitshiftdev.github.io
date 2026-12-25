@@ -162,9 +162,9 @@ daylane:
     arzt: "Arzt\u00adtermin"
     abstimmung: "Abstimmung Projektplan"
   mails:
-    ben: { von: "Ben Hoff", betreff: "Abstimmung Projektplan Q1", text: "Dienstag passt mir auch, ich buche den Raum." }
-    jana: { von: "Jana Köhler", betreff: "Freigabe für den Nordlicht-Vertrag", text: "Der Vertrag ist von der Rechtsabteilung zurück, zwei Stellen sind geändert. Schaust du vor dem Kundentermin kurz drüber?" }
-    carla: { von: "Carla Weiß", betreff: "Mittagessen morgen?", text: "Wollen wir morgen zusammen essen gehen? Die Kantine hat Linsensuppe." }
+    ben: { von: "Ben Hoff", adresse: "ben.hoff@example.org", betreff: "Abstimmung Projektplan Q1", text: "Dienstag passt mir auch, ich buche den Raum." }
+    jana: { von: "Jana Köhler", adresse: "jana.koehler@example.org", betreff: "Freigabe für den Nordlicht-Vertrag", text: "Der Vertrag ist von der Rechtsabteilung zurück, zwei Stellen sind geändert. Schaust du vor dem Kundentermin kurz drüber?" }
+    carla: { von: "Carla Weiß", adresse: "carla.weiss@example.org", betreff: "Mittagessen morgen?", text: "Wollen wir morgen zusammen essen gehen? Die Kantine hat Linsensuppe." }
     buchhaltung: { von: "Buchhaltung", adresse: "buchhaltung@example.org", betreff: "Rechnung Dezember", text: "Im Anhang die Rechnung für Dezember. Bitte bis zum 20. prüfen." }
     tickets: { von: "Ticketsystem", betreff: "3 Tickets warten auf Rückmeldung", text: "Dir sind drei offene Tickets zugewiesen, das älteste seit vier Tagen." }
   heute: "Heute"

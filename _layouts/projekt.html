@@ -15,7 +15,7 @@ layout: grundgeruest
     <p class="aktionen">
       {% if programm.laden -%}
       <a class="hauptknopf" href="{{ programm.laden.ziel }}">{{ programm.laden.text[sprache] }}</a>
-      <a href="{% if programm.demo %}{{ programm.demo }}{% else %}{{ allgemein.start }}#{{ programm.id }}{% endif %}">{{ allgemein.ausprobieren }}</a>
+      <a href="{% if programm.demo %}{{ programm.demo[sprache] }}{% else %}{{ allgemein.start }}#{{ programm.id }}{% endif %}">{{ allgemein.ausprobieren }}</a>
       <a href="{{ programm.quelle }}">{{ allgemein.quellcode }}</a>
       {%- else -%}
       <a class="hauptknopf" href="{{ allgemein.start }}#{{ programm.id }}">{{ allgemein.ausprobieren }}</a>

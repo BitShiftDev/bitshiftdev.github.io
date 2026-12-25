@@ -138,7 +138,7 @@
     </div>
     <div class="links">
       {% assign daylane = site.data.programme | where: "id", "daylane" | first -%}
-      <a href="{{ daylane.demo }}">{{ t.daylane.demo }}</a>
+      <a href="{{ daylane.demo[sprache] }}">{{ t.daylane.demo }}</a>
       <a href="{{ allgemein.start }}daylane.html">{{ t.daylane.mehr }}</a>
       <span>{{ t.daylane.lizenz }}</span>
     </div>

@@ -1,0 +1,1 @@
+import{t as er}from"./chunk-7DDqu3dC.js";import{Q as Lh,Xn as tD}from"./main-TMLT7J7G.js";var a=class t{static ɵfac=function(e){return new(e||t)};static ɵcmp=tD({type:t,selectors:[[`app-root`]],decls:1,vars:0,template:function(e,i){e&1&&Lh(0,`router-outlet`)},dependencies:[er],styles:[`[_nghost-%COMP%]{display:block;height:100%}`]})};export{a as AppComponent};

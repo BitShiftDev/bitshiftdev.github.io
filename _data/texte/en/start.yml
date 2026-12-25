@@ -49,12 +49,12 @@ mycel:
   lizenz: "Free and open source, MPL 2.0"
 
 daylane:
-  aufgabe: "Open a mail and give it a place in your day."
+  aufgabe: "Open a message and give it a slot in your day."
   heute: "Today"
   ohne_js: "This part needs JavaScript to try it out."
   erklaerung:
-    - "This is Daylane’s start view in miniature, with the made-up mails from its demo mode. The red line shows your time, and the free gaps follow the same rules. The program itself is only available in German so far."
-    - "On a computer you can also drag mails onto the lane. Calendar, people, search and writing mails are in the full demo, which is in German."
+    - "This is Daylane’s start view in miniature, with the made-up messages from its demo mode. The red line shows your time, and the free slots follow the same rules."
+    - "On a computer you can also drag messages onto the timeline. Calendar, people, search and writing messages are in the full demo."
   demo: "Open the full demo"
   mehr: "More about Daylane"
   lizenz: "As .deb, .rpm and AppImage, open source under GPL 3.0"

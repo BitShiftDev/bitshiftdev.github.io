@@ -1,10 +1,19 @@
 {%- include sprache.html -%}
 {%- assign t = texte.daylane -%}
 {%- assign programm = site.data.programme | where: "id", "daylane" | first -%}
-{%- assign ordner = "/bilder/screenshots/daylane/" %}
+{%- assign ordner = t.bilder %}
   {% include held.html ordner=ordner bild="mail" breite="930" hoehe="810" alt=t.held %}
 
   {% include inhaltsliste.html liste=t.inhalt %}
+
+  <section class="teil" id="video">
+    <h2>{{ t.video.titel }}</h2>
+    <p class="einleitung">{{ t.video.einleitung }}</p>
+    <video controls playsinline preload="none" poster="{{ ordner }}video.webp" width="1920" height="1080" aria-label="{{ t.video.alt }}">
+      <source src="/videos/daylane-{{ sprache }}.mp4" type="video/mp4">
+      <a href="/videos/daylane-{{ sprache }}.mp4">{{ t.video.laden }}</a>
+    </video>
+  </section>
 
   <section class="teil" id="funktionen">
     <h2>{{ t.funktionen.titel }}</h2>
@@ -13,6 +22,7 @@
     {% include reihe.html text=t.funktionen.kalender ordner=ordner bild="kalender" gross="kalender-ganz" modi=true breite="1300" hoehe="705" %}
     {% include reihe.html text=t.funktionen.konten ordner=ordner bild="konten" gross="konten-ganz" modi=true breite="960" hoehe="760" %}
     {% include reihe.html text=t.funktionen.regeln ordner=ordner bild="regeln" gross="regeln-ganz" modi=true breite="1040" hoehe="670" %}
+    {% include reihe.html text=t.funktionen.dayli ordner=ordner bild="dayli" gross="dayli-ganz" modi=true breite="720" hoehe="540" %}
     {% include mehr.html liste=t.funktionen.mehr %}
   </section>
 
@@ -24,9 +34,9 @@
         <p>{{ absatz }}</p>
         {% endfor -%}
         <p class="aktionen">
-          <a class="hauptknopf" href="{{ programm.demo }}">{{ t.demo.starten }}</a>
+          <a class="hauptknopf" href="{{ programm.demo[sprache] }}">{{ t.demo.starten }}</a>
           <a href="{{ programm.quelle }}/tree/v{{ programm.version }}">{{ allgemein.quellcode }}</a>
-          <a href="{{ programm.demo }}lizenzen.txt">{{ t.demo.lizenzen }}</a>
+          <a href="{{ programm.demo.de }}lizenzen.txt">{{ t.demo.lizenzen }}</a>
         </p>
       </div>
       {% comment %} Wer im System weniger Bewegung eingestellt hat, sieht das letzte Bild. {% endcomment -%}
