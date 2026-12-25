@@ -12,6 +12,7 @@ fakten:
     text: "GPL 3.0, quelloffen"
 held: "Daylane mit dem Dienstag als Zeitspur und den offenen Mails darunter, getrennt nach „Von Menschen“ und „Automatisch“."
 inhalt:
+  - { ziel: "video", text: "Video" }
   - { ziel: "funktionen", text: "Funktionen" }
   - { ziel: "demo", text: "Ausprobieren" }
   - { ziel: "daten", text: "Daten" }
@@ -21,6 +22,12 @@ inhalt:
   - { ziel: "roadmap", text: "Roadmap" }
   - { ziel: "grenzen", text: "Gut zu wissen" }
   - { ziel: "neues", text: "Neuigkeiten" }
+
+video:
+  titel: "Daylane im Video"
+  einleitung: "Von der ersten eingeplanten Mail bis zu allen Konten in einer Spur: 58 Sekunden, ohne Ton, mit kurzen Texten im Bild."
+  alt: "Video: Eine Mail wird in eine freie Lücke auf der Zeitspur gezogen, eine zweite bekommt eine vorgeschlagene Zeit. In der Woche wird eine Einladung zugesagt. Aus einem Vorschlag entsteht eine Regel, die Rechnungen nach „Projekte“ verschiebt. Zum Schluss stehen alle Konten in einer Spur."
+  laden: "Video herunterladen"
 
 funktionen:
   titel: "Funktionen"

@@ -12,6 +12,7 @@ fakten:
     text: "GPL 3.0, open source"
 held: "Daylane with Tuesday as a timeline and the open messages below it, separated into “From people” and “Automated”."
 inhalt:
+  - { ziel: "video", text: "Video" }
   - { ziel: "funktionen", text: "Features" }
   - { ziel: "demo", text: "Try it" }
   - { ziel: "daten", text: "Data" }
@@ -21,6 +22,12 @@ inhalt:
   - { ziel: "roadmap", text: "Roadmap" }
   - { ziel: "grenzen", text: "Good to know" }
   - { ziel: "neues", text: "What’s new" }
+
+video:
+  titel: "Daylane on video"
+  einleitung: "From the first scheduled message to all accounts in one lane: 58 seconds, no sound, with short captions on screen."
+  alt: "Video: A message is dragged into a free slot on the timeline, a second one gets a suggested time. An invitation is accepted in the week view. A suggestion becomes a rule that moves invoices to “Projects”. At the end, all accounts share one lane."
+  laden: "Download the video"
 
 funktionen:
   titel: "Features"

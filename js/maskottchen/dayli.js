@@ -7,6 +7,7 @@ const BRIEF = { breite: 10, hoehe: 7 }; // Pixel in bilder/brief.png
 
 const ORTE = [
   { an: ".held img", breit: true, seite: 0.7 },
+  { an: "#video > h2", seite: 0.6 },
   { an: "#funktionen > h2", seite: 0.3 },
   { an: "#funktionen .reihe:nth-of-type(1) figure", breit: true, seite: 0.15 },
   { an: "#funktionen .reihe:nth-of-type(2) figure", breit: true, seite: 0.8 },

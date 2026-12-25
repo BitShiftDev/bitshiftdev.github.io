@@ -6,6 +6,15 @@
 
   {% include inhaltsliste.html liste=t.inhalt %}
 
+  <section class="teil" id="video">
+    <h2>{{ t.video.titel }}</h2>
+    <p class="einleitung">{{ t.video.einleitung }}</p>
+    <video controls playsinline preload="none" poster="{{ ordner }}video.webp" width="1920" height="1080" aria-label="{{ t.video.alt }}">
+      <source src="/videos/daylane-{{ sprache }}.mp4" type="video/mp4">
+      <a href="/videos/daylane-{{ sprache }}.mp4">{{ t.video.laden }}</a>
+    </video>
+  </section>
+
   <section class="teil" id="funktionen">
     <h2>{{ t.funktionen.titel }}</h2>
     <p class="einleitung">{{ t.funktionen.einleitung }}</p>
