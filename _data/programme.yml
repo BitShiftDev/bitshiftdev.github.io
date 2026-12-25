@@ -104,7 +104,7 @@
   system:
     de: Linux
     en: Linux
-  version: "0.3.1"
+  version: "0.4.0"
   laden:
     text:
       de: Für Linux herunterladen
@@ -118,6 +118,10 @@
   kategorie: BusinessApplication
   betriebssysteme: Linux
   neues:
+    - version: "0.4.0"
+      datum: 2026-12-25
+      de: Daylane gibt es jetzt auch auf Englisch, und das Maskottchen Dayli zeigt, ob etwas leer ist, noch lädt oder alles erledigt ist.
+      en: Daylane now speaks English, and Dayli the mascot shows whether something is empty, still loading or all done.
     - version: "0.3.1"
       datum: 2026-12-24
       de: Eigene Farben, getrennt für hell und dunkel, mit Warnung vor schlecht lesbarer Schrift.
@@ -126,10 +130,6 @@
       datum: 2026-12-23
       de: Mehrere Konten und geteilte Postfächer in einem Posteingang, Abwesenheitsnotiz und „Rückgängig“ nach dem Senden.
       en: Several accounts and shared mailboxes in one inbox, out-of-office replies and “Undo” after sending.
-    - version: "0.2.0"
-      datum: 2026-12-22
-      de: Die Zeitspur wird zur Startansicht, dazu kommen Mail-Regeln.
-      en: The time lane becomes the start view, and mail rules are added.
   hell: "#f3eef8"
   dunkel: "#211f2c"
 
