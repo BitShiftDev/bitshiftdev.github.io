@@ -1,3 +1,4 @@
+bilder: "/bilder/screenshots/daylane/" # Screenshots mit der Oberfläche in dieser Sprache
 beschreibung: "Daylane bringt Mail, Kalender und Kontakte aus Microsoft 365 auf Linux: als Zeitspur, offline lesbar und lokal verschlüsselt."
 einleitung: "Daylane ist ein Programm für Mail, Kalender und Kontakte mit Microsoft 365 unter Linux. Oben läuft dein Tag, darunter steht, worum sich noch niemand gekümmert hat."
 fakten:
@@ -5,6 +6,8 @@ fakten:
     text: "Linux, x86-64"
   - name: "Konten"
     text: "Microsoft 365, privat oder Organisation"
+  - name: "Sprachen"
+    text: "Deutsch und Englisch"
   - name: "Lizenz"
     text: "GPL 3.0, quelloffen"
 held: "Daylane mit dem Dienstag als Zeitspur und den offenen Mails darunter, getrennt nach „Von Menschen“ und „Automatisch“."
@@ -46,6 +49,12 @@ funktionen:
       - "Regeln verschieben, archivieren oder kennzeichnen neue Mails. Beim Anlegen siehst du, auf welche Mails sie zutreffen, und in jeder sortierten Mail steht, welche Regel es war, mit „Rückgängig“."
       - "Die Regeln laufen in Daylane auf deinem Rechner, nur solange das Programm offen ist. Was in der Zwischenzeit ankam, holt der nächste Start nach."
     alt: "Zwei Mail-Regeln in den Einstellungen: Tickets nach Projekte verschieben, gelesene Newsletter nach sieben Tagen archivieren."
+  dayli:
+    titel: "Wenn alles erledigt ist, feiert Dayli"
+    absaetze:
+      - "Dayli ist der Postvogel, der auch über diese Seite fliegt. In Daylane sitzt sie dort, wo gerade nichts anderes steht: in leeren Ordnern, bei einer Suche ohne Treffer und auf der Anmeldeseite."
+      - "Beim Lesen, Schreiben und Planen bleibt sie weg. Wer sie nicht sehen möchte, schaltet sie in den Einstellungen aus."
+    alt: "„Angekommen“ ohne offene Mails: Dayli, ein Vogel mit Postmütze und Brief, freut sich über dem Text „Alles erledigt“."
   mehr:
     - name: "Senden zurücknehmen"
       text: "Nach „Senden“ wartet die Mail zehn Sekunden. „Später senden“ geht auch, solange Daylane dann läuft."
@@ -57,7 +66,7 @@ funktionen:
 demo:
   titel: "Im Browser ausprobieren"
   absaetze:
-    - "Die Demo ist die ganze Oberfläche mit erfundenen Daten: Kalender, Personen, Suche, Regeln und Einstellungen. Zieh eine Mail in eine freie Lücke, und sie hat ihren Platz im Tag."
+    - "Die Demo ist die ganze Oberfläche mit erfundenen Daten: Kalender, Personen, Suche, Regeln und Einstellungen. Zieh eine Mail in eine freie Lücke, und sie hat ihren Platz im Tag. Auf Englisch stellst du sie in den Einstellungen unter „Allgemein“ um."
     - "Du brauchst kein Konto, und was du eintippst, bleibt in deinem Browser. Beim Neuladen beginnt alles von vorn, nur die Einstellungen bleiben. Am besten geht es am Computer, denn Daylane ist für große Fenster gemacht."
   starten: "Demo starten"
   lizenzen: "Lizenzen"
@@ -96,7 +105,7 @@ vergleich:
     - { name: "Verschlüsselte Mails", daylane: "Nein", thunderbird: "OpenPGP und S/MIME", evolution: "OpenPGP und S/MIME" }
     - { name: "Kopie auf deinem Rechner", daylane: "Verschlüsselt", thunderbird: "Nicht verschlüsselt", evolution: "Nicht verschlüsselt" }
     - { name: "Telemetrie", daylane: "Keine", thunderbird: "An, lässt sich abschalten", evolution: "Keine bekannt" }
-    - { name: "Sprache", daylane: "Deutsch", thunderbird: "Viele Sprachen", evolution: "Viele Sprachen" }
+    - { name: "Sprache", daylane: "Deutsch und Englisch", thunderbird: "Viele Sprachen", evolution: "Viele Sprachen" }
     - { name: "Reife", daylane: "Erste Version im Dezember 2026", thunderbird: "Seit über 20 Jahren im Einsatz", evolution: "Seit über 20 Jahren im Einsatz" }
   wahl:
     - name: "Nimm Thunderbird, wenn …"
@@ -121,7 +130,7 @@ technik:
 
 roadmap:
   titel: "Roadmap"
-  einleitung: "Zuerst kommt die englische Oberfläche, danach Postfächer über IMAP, später Gmail und CalDAV. Den Stand siehst du auf GitHub."
+  einleitung: "Als Nächstes kommen Postfächer anderer Anbieter über IMAP, zunächst nur mit Mail. Später folgen Gmail mit Google Kalender sowie CalDAV und CardDAV. Den Stand siehst du auf GitHub."
   ganz: "Ganze Roadmap auf GitHub"
   wunsch: "Etwas vorschlagen"
 

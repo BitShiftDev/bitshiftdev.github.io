@@ -1,5 +1,5 @@
 # Dieselben Schlüssel wie in _data/texte/de/demos.yml. Die Begriffe folgen den englischen Oberflächen von
-# Maven Detective und Mycel.
+# Maven Detective, Mycel und Daylane.
 maven:
   sicher: "certain"
   wahrscheinlich: "likely"
@@ -157,13 +157,13 @@ daylane:
   termine:
     standup: "Stand-up"
     kunde: "Client meeting"
-    arzt: "Doctor"
+    arzt: "Check-up"
     abstimmung: "Project plan review"
   mails:
-    ben: { von: "Ben Hoff", betreff: "Project plan review Q1", text: "Tuesday works for me too, I’ll book the room." }
-    jana: { von: "Jana Köhler", betreff: "Approval for the Northern Lights contract", text: "The contract is back from the legal department, two passages have changed. Could you take a quick look before the client meeting?" }
-    carla: { von: "Carla Weiß", betreff: "Lunch tomorrow?", text: "Shall we have lunch together tomorrow? The cafeteria has lentil soup." }
-    buchhaltung: { von: "Accounting", adresse: "accounting@example.org", betreff: "Invoice for December", text: "Attached is the invoice for December. Please check it by the 20th." }
+    ben: { von: "Ben Hale", adresse: "ben.hale@example.org", betreff: "Q1 project plan review", text: "Tuesday suits me too, I’ll book the room." }
+    jana: { von: "Jenna Cole", adresse: "jenna.cole@example.org", betreff: "Approval for the Northlight contract", text: "The contract is back from legal with two changes. Could you take a quick look before the client meeting?" }
+    carla: { von: "Carla White", adresse: "carla.white@example.org", betreff: "Lunch tomorrow?", text: "Shall we have lunch together tomorrow? The canteen has lentil soup." }
+    buchhaltung: { von: "Billing", adresse: "billing@example.org", betreff: "December invoice", text: "Attached is the invoice for December. Please check it by the 20th." }
     tickets: { von: "Ticket system", betreff: "3 tickets are waiting for a reply", text: "Three open tickets are assigned to you, the oldest for four days." }
   heute: "Today"
   morgen: "Tomorrow"
@@ -174,31 +174,31 @@ daylane:
   stunden: "hr"
   minuten: "min"
   nach_termin: "after “{titel}”"
-  nach_mail: "after the mail from {von}"
-  vor_erstem: "before the first event"
+  nach_mail: "after the message from {von}"
+  vor_erstem: "before your first event"
   gleich_jetzt: "right now"
   frei: "{anschluss}, {dauer} free"
-  eingeplant: "Mail from {von}: {betreff}, scheduled for {uhrzeit}"
+  eingeplant: "Message from {von}: {betreff}, scheduled for {uhrzeit}"
   ungelesen: "Unread: "
-  konversation: "{anzahl} mails in this conversation"
+  konversation: "{anzahl} messages in this conversation"
   angekommen: "Arrived"
   menschen: "From people"
-  automatisch: "Automatic"
+  automatisch: "Automated"
   alle_erledigt: "Mark all {anzahl} as done"
   erledigt: "Done"
   leer: "All done"
   zurueck: "Back"
-  aktionen: "Actions for the open mail"
-  hat_platz: "Has a place"
-  wann: "When will you deal with it?"
-  liegt: "Scheduled {platz}."
+  aktionen: "Actions for the open message"
+  hat_platz: "Scheduled"
+  wann: "When will you deal with this?"
+  liegt: "Its slot is {platz}."
   zuruecklegen: "Back to “Arrived”"
   verlegen: "Move to"
   tag_uhrzeit: "{tag}, {uhrzeit}"
-  meldung_platz: "“{betreff}” is scheduled {platz}"
+  meldung_platz: "“{betreff}” has a slot {platz}"
   meldung_zurueck: "“{betreff}” is back in “Arrived”"
   meldung_erledigt: "“{betreff}” done"
-  meldung_alle: "{anzahl} mails done"
+  meldung_alle: "{anzahl} messages done"
   rueckgaengig: "Undo"
   schliessen: "Dismiss message"
 

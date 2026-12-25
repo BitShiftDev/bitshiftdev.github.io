@@ -110,7 +110,9 @@
       de: Für Linux herunterladen
       en: Download for Linux
     ziel: https://github.com/BitShiftDev/daylane/releases/latest
-  demo: /daylane-demo/ # gebaut mit werkzeuge/daylane-demo.sh
+  demo: # gebaut mit werkzeuge/daylane-demo.sh
+    de: /daylane-demo/
+    en: /daylane-demo/?lang=en
   quelle: https://github.com/BitShiftDev/daylane
   lizenz: https://spdx.org/licenses/GPL-3.0-or-later
   kategorie: BusinessApplication
