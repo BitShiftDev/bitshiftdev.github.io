@@ -6,7 +6,7 @@ fakten:
   - name: "Runs in"
     text: "IntelliJ IDEA 2025.3 or newer, terminal and CI"
   - name: "Maven"
-    text: "3.8 or newer"
+    text: "3.8 or newer, including Maven 4"
   - name: "Languages"
     text: "English and German"
   - name: "License"
@@ -52,7 +52,7 @@ diagnose:
     |     &lt;maven.compiler.release&gt;17&lt;/maven.compiler.release&gt; -&gt; pom.xml:7
     | Fix: Switch the runner JDK to Java 17
     +---------------------------------------------------------------
-  arten: "It recognizes these 15 kinds of errors"
+  arten: "It recognizes these 28 kinds of errors"
   fehler:
     - name: "Artifact cannot be resolved"
       text: "Failed downloads in the cache, offline mode, unknown hosts, modules that were not built."
@@ -69,11 +69,11 @@ diagnose:
     - name: "Invalid POM"
       text: "XML errors with line numbers, location of the parent, <code>relativePath</code>."
     - name: "Reactor problem"
-      text: "Missing child modules and cycles between modules."
+      text: "Missing child modules, cycles between modules, modules that are not packaged yet."
     - name: "Compiler error caused by a dependency"
       text: "Which JAR contains the package, wrong scope, <code>javax</code> instead of <code>jakarta</code>."
     - name: "Runtime conflict"
-      text: "Which JAR the JVM loads and whether it has the method."
+      text: "Which JAR the JVM loads and whether it has the method, plus mixed JUnit versions."
     - name: "Enforcer rule violated"
       text: "Which rule failed and why."
     - name: "Memory"
@@ -84,6 +84,32 @@ diagnose:
       text: "Modules missing from the EAR, WAR without <code>&lt;type&gt;war&lt;/type&gt;</code>, missing descriptors."
     - name: "File locked"
       text: "A file in <code>target/</code> that another program or another user is holding on to."
+    - name: "Repository overloaded or down"
+      text: "When the server answers with 429 or 5xx, it advises waiting, a cache or a mirror instead of <code>-U</code>."
+    - name: "Deploy rejected"
+      text: "Version already published, snapshot sent to a release repository, wrong address, missing <code>&lt;distributionManagement&gt;</code>."
+    - name: "Compiler error in the code"
+      text: "The first message with file and line, <code>-Werror</code>, mismatched Kotlin versions."
+    - name: "Lombok does not fit the JDK"
+      text: "The JDK of the run and the place where the project declares Lombok."
+    - name: "Javadoc error"
+      text: "File and line of the faulty comment, missing <code>javadoc</code> program."
+    - name: "Quality check not passed"
+      text: "Checkstyle, Spotless, JaCoCo, PMD, SpotBugs, Apache RAT, license headers and dependency lock."
+    - name: "No disk space"
+      text: "Which file could no longer be written."
+    - name: "Signing failed"
+      text: "GnuPG missing, no private key, passphrase without a terminal."
+    - name: "No test matches the pattern"
+      text: "<code>-Dtest</code> or <code>-Dit.test</code> in modules that do not have the test."
+    - name: "External program failed"
+      text: "npm, protoc, Docker and others: not installed, not executable or failed on their own."
+    - name: "Maven plugin does not fit the environment"
+      text: "Classes the plugin is missing, such as <code>plexus-utils</code> since Maven 3.9, and native libraries."
+    - name: "No POM found"
+      text: "Maven started in the wrong directory, or <code>-f</code> with a wrong path."
+    - name: "Git directory missing"
+      text: "Plugins that want to read Git data from an unpacked archive or in a Docker build."
   katalog: "The catalog is a YAML file. You can add your own rules without writing Java, as long as they use existing checks."
 
 gruen:
@@ -161,5 +187,5 @@ grenzen:
       text: "you use Gradle or an IDE without IntelliJ plugins. For Maven, you still have the terminal then."
   punkte:
     - 'The checks read <mark class="fund">only local files</mark>. Maven Detective only goes online when you explicitly ask it to.'
-    - "Maven 4 is tested with its release candidates, but not officially supported yet."
+    - "The extension supports Maven 4 from release candidate 4.0.0-rc-7, which needs Java 17. Maven 4.0.0 itself is not released yet."
     - 'Not every error is in the catalog. The best way to report a wrong or missing diagnosis is <a href="https://github.com/BitShiftDev/maven-detective/issues/new?template=misdiagnosis.yml">an issue</a> with an anonymized log.'

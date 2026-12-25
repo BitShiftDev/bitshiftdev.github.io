@@ -5,7 +5,7 @@ fakten:
   - name: "Läuft in"
     text: "IntelliJ IDEA ab 2025.3, Terminal und CI"
   - name: "Maven"
-    text: "ab 3.8"
+    text: "ab 3.8, auch Maven 4"
   - name: "Sprachen"
     text: "Deutsch und Englisch"
   - name: "Lizenz"
@@ -51,7 +51,7 @@ diagnose:
     |     &lt;maven.compiler.release&gt;17&lt;/maven.compiler.release&gt; -&gt; pom.xml:7
     | Behebung: Runner-JDK auf Java 17 umstellen
     +---------------------------------------------------------------
-  arten: "Diese 15 Fehlerarten erkennt es"
+  arten: "Diese 28 Fehlerarten erkennt es"
   fehler:
     - name: "Artifact nicht auflösbar"
       text: "Gescheiterte Downloads im Cache, Offline-Modus, unbekannte Hosts, nicht gebaute Module."
@@ -68,11 +68,11 @@ diagnose:
     - name: "Ungültige POM"
       text: "XML-Fehler mit Zeilennummer, Ort des Parent, <code>relativePath</code>."
     - name: "Reactor-Problem"
-      text: "Fehlende Untermodule und Kreise zwischen Modulen."
+      text: "Fehlende Untermodule, Kreise zwischen Modulen, noch nicht gepackte Module."
     - name: "Compiler-Fehler durch Dependency"
       text: "Welches JAR das Paket enthält, falscher Scope, <code>javax</code> statt <code>jakarta</code>."
     - name: "Laufzeitkonflikt"
-      text: "Welches JAR die JVM lädt und ob es die Methode hat."
+      text: "Welches JAR die JVM lädt und ob es die Methode hat, dazu gemischte JUnit-Versionen."
     - name: "Enforcer-Regel verletzt"
       text: "Welche Regel gescheitert ist und warum."
     - name: "Speicher"
@@ -83,6 +83,32 @@ diagnose:
       text: "Fehlende Module im EAR, WAR ohne <code>&lt;type&gt;war&lt;/type&gt;</code>, fehlende Deskriptoren."
     - name: "Datei gesperrt"
       text: "Eine Datei in <code>target/</code>, die ein anderes Programm oder ein anderer Benutzer festhält."
+    - name: "Repository überlastet oder gestört"
+      text: "Antwortet der Server mit 429 oder 5xx, rät es zum Warten, zum Cache oder zu einem Mirror statt zu <code>-U</code>."
+    - name: "Deploy abgelehnt"
+      text: "Version schon veröffentlicht, Snapshot im Release-Repository, falsche Adresse, fehlendes <code>&lt;distributionManagement&gt;</code>."
+    - name: "Compiler-Fehler im Code"
+      text: "Die erste Meldung mit Datei und Zeile, <code>-Werror</code>, unpassende Kotlin-Versionen."
+    - name: "Lombok passt nicht zum JDK"
+      text: "Das JDK des Laufs und die Stelle, an der das Projekt Lombok einbindet."
+    - name: "Javadoc-Fehler"
+      text: "Datei und Zeile des fehlerhaften Kommentars, fehlendes Programm <code>javadoc</code>."
+    - name: "Qualitätsprüfung nicht bestanden"
+      text: "Checkstyle, Spotless, JaCoCo, PMD, SpotBugs, Apache RAT, Lizenzköpfe und Dependency-Lock."
+    - name: "Kein Speicherplatz"
+      text: "Welche Datei nicht mehr geschrieben werden konnte."
+    - name: "Signatur fehlgeschlagen"
+      text: "GnuPG fehlt, kein privater Schlüssel, Passphrase ohne Terminal."
+    - name: "Kein Test passt zum Muster"
+      text: "<code>-Dtest</code> oder <code>-Dit.test</code> in Modulen, die den Test nicht haben."
+    - name: "Externes Programm gescheitert"
+      text: "npm, protoc, Docker und andere: nicht installiert, nicht ausführbar oder selbst gescheitert."
+    - name: "Maven-Plugin passt nicht zur Umgebung"
+      text: "Klassen, die dem Plugin fehlen, etwa <code>plexus-utils</code> seit Maven 3.9, und native Bibliotheken."
+    - name: "Keine POM gefunden"
+      text: "Maven im falschen Verzeichnis gestartet oder <code>-f</code> mit falschem Pfad."
+    - name: "Git-Verzeichnis fehlt"
+      text: "Plugins, die Git-Daten aus einem entpackten Archiv oder in einem Docker-Build lesen wollen."
   katalog: "Der Katalog ist eine YAML-Datei. Eigene Regeln kannst du ohne Java ergänzen, solange sie vorhandene Prüfungen nutzen."
 
 gruen:
@@ -160,5 +186,5 @@ grenzen:
       text: "du Gradle nutzt oder eine IDE ohne IntelliJ-Plugins. Für Maven bleibt dir dann das Terminal."
   punkte:
     - 'Die Prüfungen lesen <mark class="fund">nur lokale Dateien</mark>. Ins Netz geht Maven Detective nur, wenn du es ausdrücklich verlangst.'
-    - "Maven 4 wird mit den Vorabversionen getestet, aber noch nicht offiziell unterstützt."
+    - "Die Extension unterstützt Maven 4 ab der Vorabversion 4.0.0-rc-7, dafür braucht es Java 17. Maven 4.0.0 selbst ist noch nicht erschienen."
     - 'Nicht jeder Fehler ist im Katalog. Eine falsche oder fehlende Diagnose meldest du am besten <a href="https://github.com/BitShiftDev/maven-detective/issues/new?template=misdiagnosis.yml">als Issue</a>, mit anonymisiertem Log.'

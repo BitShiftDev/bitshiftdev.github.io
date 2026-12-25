@@ -11,7 +11,8 @@ const TEST_BEGINN = /<<< (?:FAILURE|ERROR)!|^(?:Failures|Errors|Flakes):\s*$/;
 const OHNE_WERT =
   /^(?:To see the full stack trace of the errors|Re-run Maven using the -X switch|For more information about the errors and possible solutions|After correcting the problems, you can resume the build|-> \[Help 1\]|\[Help \d+\] https?:\/\/\S+$)/;
 const LAUFZEITFEHLER =
-  /java\.lang\.(?:OutOfMemoryError|NoSuchMethodError|NoClassDefFoundError|UnsupportedClassVersionError)|There is insufficient memory for the Java Runtime/;
+  /java\.lang\.(?:OutOfMemoryError|NoSuchMethodError|NoClassDefFoundError|UnsupportedClassVersionError)|There is insufficient memory for the Java Runtime|^POM file .* does not exist$/;
+const STELLE = /([^\s:[\\/]+\.(?:java|kt|groovy)):(?:\[| ?\()?(\d+)/;
 const MAX_ZEILE = 5000;
 const MAX_BELEGE = 3;
 
@@ -124,6 +125,10 @@ function anwenden(regel, fehler, java) {
   if (werte.classVersion) werte.required ??= String(werte.classVersion - 44);
   if (werte.runtimeClassVersion) werte.runner ??= String(werte.runtimeClassVersion - 44);
   if (java) werte.runner ??= hauptversion(java);
+
+  // im Plugin nennt die Prüfung compiler-message die Stelle
+  const stelle = werte.message && STELLE.exec(zeilen.find((z) => z.includes(werte.message)));
+  if (stelle) werte.sourcePlace = `${stelle[1]}:${stelle[2]}`;
 
   let fix = text(muster, "fix") ?? text(regel, "fix");
   // im Plugin liefert diesen Vorschlag die JDK-Prüfung
