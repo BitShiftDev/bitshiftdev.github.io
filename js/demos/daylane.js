@@ -16,7 +16,7 @@ const HEUTE = [
   { titel: t.termine.arzt, von: 1050, bis: 1095 },
 ];
 const MORGEN = [STANDUP, { titel: t.termine.abstimmung, von: 840, bis: 900 }];
-// `von`, `betreff` und `text` kommen aus den Texten, `vor` sind Stunden
+// `von`, `adresse`, `betreff` und `text` kommen aus den Texten, `vor` sind Stunden
 const mails = [
   { ...t.mails.ben, vor: 2, ungelesen: true, anzahl: 3, anhang: true },
   { ...t.mails.jana, vor: 3, ungelesen: true },
