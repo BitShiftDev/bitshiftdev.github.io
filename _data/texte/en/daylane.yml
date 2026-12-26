@@ -1,11 +1,11 @@
 bilder: "/bilder/screenshots/daylane/en/"
-beschreibung: "Daylane brings mail, calendar and contacts from Microsoft 365 to Linux: on one timeline, readable offline and encrypted locally."
-einleitung: "Daylane is a program for mail, calendar and contacts with Microsoft 365 on Linux. Your day runs along the top, and below it is everything nobody has dealt with yet."
+beschreibung: "Daylane brings mail, calendar and contacts from Microsoft 365 and mailboxes over IMAP to Linux: on one timeline, readable offline and encrypted locally."
+einleitung: "Daylane is a program for mail, calendar and contacts with Microsoft 365 on Linux, and for mailboxes with other providers over IMAP. Your day runs along the top, and below it is everything nobody has dealt with yet."
 fakten:
   - name: "Runs on"
     text: "Linux, x86-64"
   - name: "Accounts"
-    text: "Microsoft 365, personal or organization"
+    text: "Microsoft 365 and mailboxes over IMAP"
   - name: "Languages"
     text: "English and German"
   - name: "License"
@@ -48,6 +48,7 @@ funktionen:
     titel: "Several accounts, one inbox"
     absaetze:
       - "Personal accounts and accounts from different organizations sit side by side, one at a time or all together. Replies always come from the account the message is in."
+      - "Mailboxes with GMX, WEB.DE, Gmail, iCloud or your web host join in over IMAP, with mail but without calendar and contacts."
       - "Shared mailboxes such as info@ are in the same switcher. Daylane changes nothing there on its own until you turn that on."
     alt: "Switcher with “All accounts”, two accounts of your own and a shared mailbox."
   regeln:
@@ -82,10 +83,10 @@ demo:
 daten:
   titel: "What happens to your data"
   mehr:
-    - name: "Only Microsoft"
-      text: "Daylane talks to Microsoft’s sign-in and API and to nobody else. There is no server of mine and no telemetry."
+    - name: "Only your providers"
+      text: "Daylane talks to Microsoft and, for IMAP accounts, to your mail provider, and to nobody else. There is no server of mine and no telemetry."
     - name: "Encrypted on your computer"
-      text: "Messages, events and contacts are stored in a database encrypted with AES-256, the key in your keyring."
+      text: "Messages, events and contacts are stored in a database encrypted with AES-256, the key and the passwords of IMAP accounts in your keyring."
     - name: "Even without a connection"
       text: "What has been loaded stays readable. Changes wait and go out as soon as the connection is back."
   punkte:
@@ -108,7 +109,7 @@ vergleich:
     - { name: "Calendar from Microsoft 365", daylane: "Yes", thunderbird: "Not yet without an add-on, in progress", evolution: "Yes, with evolution-ews" }
     - { name: "Contacts from Microsoft 365", daylane: "Yes", thunderbird: "Not yet without an add-on, planned", evolution: "Yes, with evolution-ews" }
     - { name: "Mail and events", daylane: "On one shared timeline", thunderbird: "Separate, with events at the side if you like", evolution: "Separate, with events at the side if you like" }
-    - { name: "Other providers", daylane: "No", thunderbird: "Yes, for example through IMAP and CalDAV", evolution: "Yes, for example through IMAP and CalDAV" }
+    - { name: "Other providers", daylane: "Mail over IMAP, no calendar or contacts", thunderbird: "Yes, for example through IMAP and CalDAV", evolution: "Yes, for example through IMAP and CalDAV" }
     - { name: "Encrypted messages", daylane: "No", thunderbird: "OpenPGP and S/MIME", evolution: "OpenPGP and S/MIME" }
     - { name: "Copy on your computer", daylane: "Encrypted", thunderbird: "Not encrypted", evolution: "Not encrypted" }
     - { name: "Telemetry", daylane: "None", thunderbird: "On, can be turned off", evolution: "None known" }
@@ -116,7 +117,7 @@ vergleich:
     - { name: "Maturity", daylane: "First version in December 2026", thunderbird: "In use for over 20 years", evolution: "In use for over 20 years" }
   wahl:
     - name: "Choose Thunderbird if …"
-      text: "you have mailboxes with several providers, need add-ons or also work on Windows and macOS."
+      text: "you want calendar and contacts from other providers too, need add-ons or also work on Windows and macOS."
     - name: "Choose Evolution if …"
       text: "you want mail, calendar and contacts from Microsoft 365 in a proven program with a classic view."
     - name: "Choose Daylane if …"
@@ -129,7 +130,7 @@ technik:
     - name: "The problem"
       text: "A message is often a task that takes time. The calendar that holds this time is usually in a different view."
     - name: "The most important decision"
-      text: "The interface has no access to the internet. Only the core, written in Rust, talks to Microsoft, the database and the keyring. The interface may only ask it through approved commands, because it displays messages from strangers."
+      text: "The interface has no access to the internet. Only the core, written in Rust, talks to the providers, the database and the keyring. The interface may only ask it through approved commands, because it displays messages from strangers."
     - name: "Technology"
       text: "Tauri 2 with Rust, the interface in Angular. Messages and events are stored in SQLCipher, an encrypted SQLite with full-text search."
     - name: "Tests"
@@ -137,7 +138,7 @@ technik:
 
 roadmap:
   titel: "Roadmap"
-  einleitung: "Next up are mailboxes from other providers through IMAP, with mail only at first. Gmail with Google Calendar as well as CalDAV and CardDAV follow later. You can follow the progress on GitHub."
+  einleitung: "Planned are Gmail and Google Calendar with Google sign-in, as well as calendars and contacts over CalDAV and CardDAV. You can follow the progress on GitHub."
   ganz: "Full roadmap on GitHub (in German)"
   wunsch: "Suggest something"
 
@@ -145,11 +146,12 @@ grenzen:
   titel: "Good to know"
   mehr:
     - name: "A good fit if …"
-      text: "you work on Linux, have a Microsoft 365 account and want to plan your messages as part of your day."
+      text: "you work on Linux and want to plan your messages as part of your day, with Microsoft 365, other providers or both."
     - name: "Not a good fit if …"
-      text: "you use Windows or macOS or have your mailbox with another provider."
+      text: "you use Windows or macOS or need calendar and contacts from a provider other than Microsoft."
   punkte:
-    - "Daylane is only available for Linux and only works with Microsoft accounts."
+    - "Daylane is only available for Linux. Calendar and contacts only work with Microsoft accounts."
+    - "Some mail providers require a setting or a separate password for IMAP. Daylane tells you which one and shows the instructions."
     - "It does not update itself. You install new versions as a package."
     - "Shared mailboxes only work with accounts from a company, school or university."
     - "Daylane is not a Microsoft product and is not affiliated with Microsoft."

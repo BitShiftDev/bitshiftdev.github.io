@@ -1,11 +1,11 @@
 bilder: "/bilder/screenshots/daylane/" # Screenshots mit der Oberfläche in dieser Sprache
-beschreibung: "Daylane bringt Mail, Kalender und Kontakte aus Microsoft 365 auf Linux: als Zeitspur, offline lesbar und lokal verschlüsselt."
-einleitung: "Daylane ist ein Programm für Mail, Kalender und Kontakte mit Microsoft 365 unter Linux. Oben läuft dein Tag, darunter steht, worum sich noch niemand gekümmert hat."
+beschreibung: "Daylane bringt Mail, Kalender und Kontakte aus Microsoft 365 und Postfächer über IMAP auf Linux: als Zeitspur, offline lesbar und lokal verschlüsselt."
+einleitung: "Daylane ist ein Programm für Mail, Kalender und Kontakte mit Microsoft 365 unter Linux, dazu für Postfächer anderer Anbieter über IMAP. Oben läuft dein Tag, darunter steht, worum sich noch niemand gekümmert hat."
 fakten:
   - name: "Läuft auf"
     text: "Linux, x86-64"
   - name: "Konten"
-    text: "Microsoft 365, privat oder Organisation"
+    text: "Microsoft 365 und Postfächer über IMAP"
   - name: "Sprachen"
     text: "Deutsch und Englisch"
   - name: "Lizenz"
@@ -48,6 +48,7 @@ funktionen:
     titel: "Mehrere Konten, ein Posteingang"
     absaetze:
       - "Private Konten und solche aus verschiedenen Organisationen stehen nebeneinander, einzeln oder zusammen. Antworten gehen immer von dem Konto aus, in dem die Mail liegt."
+      - "Postfächer bei GMX, WEB.DE, Gmail, iCloud oder deinem Webhoster kommen über IMAP dazu, mit Mail, aber ohne Kalender und Kontakte."
       - "Geteilte Postfächer wie info@ kommen im selben Umschalter dazu. Von selbst ändert Daylane dort nichts, bis du es einschaltest."
     alt: "Umschalter mit „Alle Konten“, zwei eigenen Konten und einem geteilten Postfach."
   regeln:
@@ -82,10 +83,10 @@ demo:
 daten:
   titel: "Was mit deinen Daten passiert"
   mehr:
-    - name: "Nur Microsoft"
-      text: "Daylane spricht mit der Anmeldung und der Schnittstelle von Microsoft, sonst mit niemandem. Es gibt keinen Server von mir und keine Telemetrie."
+    - name: "Nur deine Anbieter"
+      text: "Daylane spricht mit Microsoft und bei Konten über IMAP mit deinem Mailanbieter, sonst mit niemandem. Es gibt keinen Server von mir und keine Telemetrie."
     - name: "Verschlüsselt auf deinem Rechner"
-      text: "Mails, Termine und Kontakte liegen in einer mit AES-256 verschlüsselten Datenbank, der Schlüssel im Schlüsselbund."
+      text: "Mails, Termine und Kontakte liegen in einer mit AES-256 verschlüsselten Datenbank, der Schlüssel und die Passwörter der IMAP-Konten im Schlüsselbund."
     - name: "Auch ohne Netz"
       text: "Was geladen ist, bleibt lesbar. Änderungen warten und gehen hinaus, sobald die Verbindung zurück ist."
   punkte:
@@ -108,7 +109,7 @@ vergleich:
     - { name: "Kalender aus Microsoft 365", daylane: "Ja", thunderbird: "Ohne Add-on noch nicht, ist in Arbeit", evolution: "Ja, mit evolution-ews" }
     - { name: "Kontakte aus Microsoft 365", daylane: "Ja", thunderbird: "Ohne Add-on noch nicht, ist geplant", evolution: "Ja, mit evolution-ews" }
     - { name: "Mails und Termine", daylane: "In einer gemeinsamen Zeitspur", thunderbird: "Getrennt, Termine auf Wunsch am Rand", evolution: "Getrennt, Termine auf Wunsch am Rand" }
-    - { name: "Andere Anbieter", daylane: "Nein", thunderbird: "Ja, etwa über IMAP und CalDAV", evolution: "Ja, etwa über IMAP und CalDAV" }
+    - { name: "Andere Anbieter", daylane: "Mail über IMAP, ohne Kalender und Kontakte", thunderbird: "Ja, etwa über IMAP und CalDAV", evolution: "Ja, etwa über IMAP und CalDAV" }
     - { name: "Verschlüsselte Mails", daylane: "Nein", thunderbird: "OpenPGP und S/MIME", evolution: "OpenPGP und S/MIME" }
     - { name: "Kopie auf deinem Rechner", daylane: "Verschlüsselt", thunderbird: "Nicht verschlüsselt", evolution: "Nicht verschlüsselt" }
     - { name: "Telemetrie", daylane: "Keine", thunderbird: "An, lässt sich abschalten", evolution: "Keine bekannt" }
@@ -116,7 +117,7 @@ vergleich:
     - { name: "Reife", daylane: "Erste Version im Dezember 2026", thunderbird: "Seit über 20 Jahren im Einsatz", evolution: "Seit über 20 Jahren im Einsatz" }
   wahl:
     - name: "Nimm Thunderbird, wenn …"
-      text: "du Postfächer bei mehreren Anbietern hast, Add-ons brauchst oder auch unter Windows und macOS arbeitest."
+      text: "du Kalender und Kontakte auch von anderen Anbietern willst, Add-ons brauchst oder auch unter Windows und macOS arbeitest."
     - name: "Nimm Evolution, wenn …"
       text: "du Mail, Kalender und Kontakte aus Microsoft 365 in einem erprobten Programm mit klassischer Ansicht willst."
     - name: "Nimm Daylane, wenn …"
@@ -129,7 +130,7 @@ technik:
     - name: "Das Problem"
       text: "Eine Mail ist oft eine Aufgabe, die Zeit braucht. Der Kalender, in dem diese Zeit steht, liegt meist in einer anderen Ansicht."
     - name: "Die wichtigste Entscheidung"
-      text: "Die Oberfläche kommt nicht ins Netz. Nur der Kern in Rust spricht mit Microsoft, der Datenbank und dem Schlüsselbund. Die Oberfläche darf ihn nur über freigegebene Befehle fragen, denn sie zeigt fremde Mails an."
+      text: "Die Oberfläche kommt nicht ins Netz. Nur der Kern in Rust spricht mit den Anbietern, der Datenbank und dem Schlüsselbund. Die Oberfläche darf ihn nur über freigegebene Befehle fragen, denn sie zeigt fremde Mails an."
     - name: "Technik"
       text: "Tauri 2 mit Rust, die Oberfläche in Angular. Mails und Termine liegen in SQLCipher, einem verschlüsselten SQLite mit Volltextsuche."
     - name: "Tests"
@@ -137,7 +138,7 @@ technik:
 
 roadmap:
   titel: "Roadmap"
-  einleitung: "Als Nächstes kommen Postfächer anderer Anbieter über IMAP, zunächst nur mit Mail. Später folgen Gmail mit Google Kalender sowie CalDAV und CardDAV. Den Stand siehst du auf GitHub."
+  einleitung: "Geplant sind Gmail und Google Kalender mit Anmeldung bei Google sowie Kalender und Kontakte über CalDAV und CardDAV. Den Stand siehst du auf GitHub."
   ganz: "Ganze Roadmap auf GitHub"
   wunsch: "Etwas vorschlagen"
 
@@ -145,11 +146,12 @@ grenzen:
   titel: "Gut zu wissen"
   mehr:
     - name: "Passt zu dir, wenn …"
-      text: "du unter Linux arbeitest, ein Konto bei Microsoft 365 hast und deine Mails als Teil des Tages planen willst."
+      text: "du unter Linux arbeitest und deine Mails als Teil des Tages planen willst, bei Microsoft 365, bei anderen Anbietern oder bei beiden."
     - name: "Passt eher nicht, wenn …"
-      text: "du Windows oder macOS nutzt oder dein Postfach bei einem anderen Anbieter liegt."
+      text: "du Windows oder macOS nutzt oder Kalender und Kontakte von einem anderen Anbieter als Microsoft brauchst."
   punkte:
-    - "Daylane gibt es nur für Linux und nur für Konten bei Microsoft."
+    - "Daylane gibt es nur für Linux. Kalender und Kontakte gehen nur mit Konten bei Microsoft."
+    - "Manche Mailanbieter verlangen für IMAP eine Einstellung oder ein eigenes Passwort. Daylane sagt dir, welche, und zeigt die Anleitung."
     - "Es aktualisiert sich nicht selbst. Neue Versionen installierst du als Paket."
     - "Geteilte Postfächer gehen nur mit Konten aus Firma, Schule oder Hochschule."
     - "Daylane ist kein Produkt von Microsoft und steht in keiner Verbindung zu Microsoft."

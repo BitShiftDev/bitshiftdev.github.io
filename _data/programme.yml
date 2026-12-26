@@ -98,8 +98,8 @@
     de: Mails und Termine in einer gemeinsamen Spur
     en: Mail and appointments in one shared lane
   art:
-    de: App für Linux, braucht ein Konto bei Microsoft 365
-    en: App for Linux, needs a Microsoft 365 account
+    de: App für Linux, für Microsoft 365 und Postfächer über IMAP
+    en: App for Linux, for Microsoft 365 and mailboxes over IMAP
   figur: dayli
   system:
     de: Linux
