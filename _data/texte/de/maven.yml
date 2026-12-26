@@ -51,16 +51,16 @@ diagnose:
     |     &lt;maven.compiler.release&gt;17&lt;/maven.compiler.release&gt; -&gt; pom.xml:7
     | Behebung: Runner-JDK auf Java 17 umstellen
     +---------------------------------------------------------------
-  arten: "Diese 28 Fehlerarten erkennt es"
+  arten: "Diese 29 Fehlerarten erkennt es"
   fehler:
     - name: "Artifact nicht auflösbar"
       text: "Gescheiterte Downloads im Cache, Offline-Modus, unbekannte Hosts, nicht gebaute Module."
     - name: "Zugriff verweigert"
-      text: "Fehlt der passende <code>&lt;server&gt;</code>-Eintrag oder die settings.xml?"
+      text: "Fehlt der passende <code>&lt;server&gt;</code>-Eintrag oder die settings.xml, oder sind die Zugangsdaten leer? Beim Herunterladen und beim Veröffentlichen."
     - name: "HTTP-Repository blockiert"
       text: "Mirrors und Repositories mit <code>http://</code>, die Maven seit 3.8.1 sperrt."
     - name: "Kaputtes JAR im lokalen Repo"
-      text: "Öffnet das JAR und prüft, ob es heil ist."
+      text: "Öffnet das JAR und prüft, ob es heil ist. Findet auch Webseiten, die statt einer POM gespeichert wurden."
     - name: "JDK passt nicht"
       text: "Verlangte Java-Version gegen das JDK, mit dem Maven wirklich läuft."
     - name: "Plugin fehlt oder ohne Version"
@@ -86,7 +86,7 @@ diagnose:
     - name: "Repository überlastet oder gestört"
       text: "Antwortet der Server mit 429 oder 5xx, rät es zum Warten, zum Cache oder zu einem Mirror statt zu <code>-U</code>."
     - name: "Deploy abgelehnt"
-      text: "Version schon veröffentlicht, Snapshot im Release-Repository, falsche Adresse, fehlendes <code>&lt;distributionManagement&gt;</code>."
+      text: "Version schon veröffentlicht, Snapshot im Release-Repository, falsche Adresse, Server nicht erreichbar, verletzte Regeln von Nexus Staging, fehlendes <code>&lt;distributionManagement&gt;</code>."
     - name: "Compiler-Fehler im Code"
       text: "Die erste Meldung mit Datei und Zeile, <code>-Werror</code>, unpassende Kotlin-Versionen."
     - name: "Lombok passt nicht zum JDK"
@@ -102,13 +102,15 @@ diagnose:
     - name: "Kein Test passt zum Muster"
       text: "<code>-Dtest</code> oder <code>-Dit.test</code> in Modulen, die den Test nicht haben."
     - name: "Externes Programm gescheitert"
-      text: "npm, protoc, Docker und andere: nicht installiert, nicht ausführbar oder selbst gescheitert."
+      text: "npm, protoc, Docker, Git und andere: nicht installiert, nicht ausführbar oder selbst gescheitert."
     - name: "Maven-Plugin passt nicht zur Umgebung"
       text: "Klassen, die dem Plugin fehlen, etwa <code>plexus-utils</code> seit Maven 3.9, und native Bibliotheken."
     - name: "Keine POM gefunden"
       text: "Maven im falschen Verzeichnis gestartet oder <code>-f</code> mit falschem Pfad."
     - name: "Git-Verzeichnis fehlt"
       text: "Plugins, die Git-Daten aus einem entpackten Archiv oder in einem Docker-Build lesen wollen."
+    - name: "Java-Programm gescheitert"
+      text: "Die Exception des Programms bei <code>exec:java</code> und <code>spring-boot:run</code>, eine fehlende oder nicht kompilierte Main-Klasse."
   katalog: "Der Katalog ist eine YAML-Datei. Eigene Regeln kannst du ohne Java ergänzen, solange sie vorhandene Prüfungen nutzen."
 
 gruen:

@@ -52,16 +52,16 @@ diagnose:
     |     &lt;maven.compiler.release&gt;17&lt;/maven.compiler.release&gt; -&gt; pom.xml:7
     | Fix: Switch the runner JDK to Java 17
     +---------------------------------------------------------------
-  arten: "It recognizes these 28 kinds of errors"
+  arten: "It recognizes these 29 kinds of errors"
   fehler:
     - name: "Artifact cannot be resolved"
       text: "Failed downloads in the cache, offline mode, unknown hosts, modules that were not built."
     - name: "Access denied"
-      text: "Is the matching <code>&lt;server&gt;</code> entry missing, or the settings.xml?"
+      text: "Is the matching <code>&lt;server&gt;</code> entry missing, or the settings.xml, or are the credentials empty? For downloads and when publishing."
     - name: "HTTP repository blocked"
       text: "Mirrors and repositories with <code>http://</code>, which Maven has blocked since 3.8.1."
     - name: "Corrupt JAR in the local repo"
-      text: "Opens the JAR and checks whether it is intact."
+      text: "Opens the JAR and checks whether it is intact. Also finds web pages that were stored instead of a POM."
     - name: "JDK does not fit"
       text: "The required Java version against the JDK Maven actually runs on."
     - name: "Plugin missing or without version"
@@ -87,7 +87,7 @@ diagnose:
     - name: "Repository overloaded or down"
       text: "When the server answers with 429 or 5xx, it advises waiting, a cache or a mirror instead of <code>-U</code>."
     - name: "Deploy rejected"
-      text: "Version already published, snapshot sent to a release repository, wrong address, missing <code>&lt;distributionManagement&gt;</code>."
+      text: "Version already published, snapshot sent to a release repository, wrong address, server not reachable, violated Nexus staging rules, missing <code>&lt;distributionManagement&gt;</code>."
     - name: "Compiler error in the code"
       text: "The first message with file and line, <code>-Werror</code>, mismatched Kotlin versions."
     - name: "Lombok does not fit the JDK"
@@ -103,13 +103,15 @@ diagnose:
     - name: "No test matches the pattern"
       text: "<code>-Dtest</code> or <code>-Dit.test</code> in modules that do not have the test."
     - name: "External program failed"
-      text: "npm, protoc, Docker and others: not installed, not executable or failed on their own."
+      text: "npm, protoc, Docker, Git and others: not installed, not executable or failed on their own."
     - name: "Maven plugin does not fit the environment"
       text: "Classes the plugin is missing, such as <code>plexus-utils</code> since Maven 3.9, and native libraries."
     - name: "No POM found"
       text: "Maven started in the wrong directory, or <code>-f</code> with a wrong path."
     - name: "Git directory missing"
       text: "Plugins that want to read Git data from an unpacked archive or in a Docker build."
+    - name: "Java program failed"
+      text: "The exception of the program in <code>exec:java</code> and <code>spring-boot:run</code>, a main class that is missing or not compiled."
   katalog: "The catalog is a YAML file. You can add your own rules without writing Java, as long as they use existing checks."
 
 gruen:
