@@ -7,11 +7,15 @@ const t = demos.maven;
 
 const ANSI = /\u001b\[[0-9;]*[A-Za-z]/g;
 const STUFE = /^(.{0,100}?)\[(TRACE|DEBUG|INFO|WARNING|WARN|ERROR|FATAL)\]\s?(.*)$/;
+// Startet ein Plugin selbst Maven (release:perform), steht dessen Stufe hinter der des äußeren Laufs: [INFO] [ERROR] …
+const INNEN = /^\[(TRACE|DEBUG|INFO|WARNING|WARN|ERROR|FATAL)\]\s?(.*)$/;
 const TEST_BEGINN = /<<< (?:FAILURE|ERROR)!|^(?:Failures|Errors|Flakes):\s*$/;
 const OHNE_WERT =
   /^(?:To see the full stack trace of the errors|Re-run Maven using the -X switch|For more information about the errors and possible solutions|After correcting the problems, you can resume the build|-> \[Help 1\]|\[Help \d+\] https?:\/\/\S+$)/;
 const LAUFZEITFEHLER =
   /java\.lang\.(?:OutOfMemoryError|NoSuchMethodError|NoClassDefFoundError|UnsupportedClassVersionError)|There is insufficient memory for the Java Runtime|^POM file .* does not exist$/;
+// Den Grund für den Abbruch der Test-JVM nennt Surefire erst in der Zeile danach.
+const ABBRUCH = "There was an error in the forked process";
 const STELLE = /([^\s:[\\/]+\.(?:java|kt|groovy)):(?:\[| ?\()?(\d+)/;
 const MAX_ZEILE = 5000;
 const MAX_BELEGE = 3;
@@ -31,6 +35,7 @@ function lesen(log) {
   const fehler = [];
   const lose = [];
   let java = null;
+  let abbruch = null;
   let vorherFehler = false;
   let imTest = false;
   let erfolg = false;
@@ -42,16 +47,25 @@ function lesen(log) {
       .replace(/^(?:\[(?:ERROR|FATAL|WARNING)\]\s*)+/, "")
       .replace(/\s*-> \[Help \d+\]$/, "")
       .trim();
-    if (text && text !== "@" && !OHNE_WERT.test(text)) {
-      fehler.push({ text: text.slice(0, MAX_ZEILE), test, schwach });
+    if (!text || text === "@" || OHNE_WERT.test(text)) return;
+    const neu = (t) => fehler.push({ text: t.slice(0, MAX_ZEILE), test, schwach });
+    if (text.endsWith(ABBRUCH)) {
+      abbruch = `${ABBRUCH}:`;
+    } else if (abbruch && text.endsWith(":")) {
+      abbruch += ` ${text}`;
+    } else if (abbruch) {
+      neu(text.startsWith("at ") ? abbruch : `${abbruch} ${text}`);
+      abbruch = null;
     }
+    neu(text);
   };
 
   for (const roh of log.split(/\r?\n/)) {
     const zeile = roh.replace(ANSI, "").slice(0, MAX_ZEILE);
     const treffer = STUFE.exec(zeile);
-    const stufe = treffer?.[2];
-    const text = treffer ? treffer[3] : zeile;
+    const innen = treffer?.[2] === "INFO" ? INNEN.exec(treffer[3]) : null;
+    const stufe = innen?.[1] ?? treffer?.[2];
+    const text = innen?.[2] ?? treffer?.[3] ?? zeile;
     java ??= /^Java version: ([^,\s]+)/.exec(text)?.[1] ?? null;
     gescheitert ||= text.includes("BUILD FAILURE");
     erfolg ||= text.includes("BUILD SUCCESS");
