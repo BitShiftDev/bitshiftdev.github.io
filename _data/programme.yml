@@ -26,7 +26,7 @@
   system:
     de: IntelliJ, Terminal, CI
     en: IntelliJ, terminal, CI
-  version: "0.1.7"
+  version: "0.1.8"
   laden:
     text:
       de: Plugin installieren
@@ -37,6 +37,10 @@
   kategorie: DeveloperApplication
   betriebssysteme: Windows, macOS, Linux
   neues:
+    - version: "0.1.8"
+      datum: 2026-12-26
+      de: Findet die Ursache auch in Logs aus der Windows-Konsole, aus Docker-Builds und aus Zitaten. Erklärt gescheiterte Veröffentlichungen genauer und erkennt als 29. Fehlerart Java-Programme, die in exec:java abbrechen.
+      en: Finds the cause in logs from the Windows console, from Docker builds and from quotes, too. Explains failed releases in more detail and recognizes Java programs that fail in exec:java as the 29th kind of failure.
     - version: "0.1.7"
       datum: 2026-12-25
       de: Erkennt 28 statt 15 Fehlerarten, unterstützt Maven 4 ab 4.0.0-rc-7 und gibt die Diagnose auch als JSON oder SARIF aus. Zugangsdaten erscheinen jetzt maskiert.
@@ -45,10 +49,6 @@
       datum: 2026-12-24
       de: Zeigt die Konflikt-Matrix auf Wunsch in einem eigenen Tab und blendet Module ohne Abweichung aus. Der Fuchs Pom begleitet dich jetzt auch im Plugin.
       en: Opens the conflict matrix in its own tab if you like and hides modules without deviations. Pom the fox now keeps you company in the plugin, too.
-    - version: "0.1.5"
-      datum: 2026-12-04
-      de: Erkennt gesperrte Dateien in target/, zeigt Dauer und Befehl jedes Laufs und schreibt die Diagnose in die Zusammenfassung von GitHub Actions.
-      en: Recognizes locked files in target/, shows the duration and command of every run and writes the diagnosis to the GitHub Actions job summary.
   hell: "#fcf5dc"
   dunkel: "#211e14"
 
