@@ -24,6 +24,8 @@ version: "Version"
 auf_dieser_seite: "Auf dieser Seite"
 ganzes_fenster: "Ganzes Fenster ansehen"
 downloads: "Zu den Downloads auf GitHub"
+heruntergeladen: "Downloads" # Schild mit der Zahl, siehe _includes/downloads.html
+tausender: "." # Trennzeichen in großen Zahlen
 neuigkeiten: "Neuigkeiten"
 alle_versionen: "Alle Versionen auf GitHub"
 weitere: "Weitere Programme"

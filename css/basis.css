@@ -263,6 +263,32 @@ button:not(:disabled) {
   background: color-mix(in srgb, var(--akzent) 86%, var(--tinte));
 }
 
+/* Zahl der Downloads, sieht aus wie das Schild in den READMEs auf GitHub */
+.downloads {
+  display: inline-flex;
+  flex-shrink: 0;
+  overflow: hidden;
+  border: 1px solid var(--akzent);
+  border-radius: 6px;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.downloads span,
+.downloads strong {
+  padding-inline: 10px;
+}
+
+.downloads strong {
+  background: var(--akzent);
+  color: var(--auf-akzent);
+  font-variant-numeric: tabular-nums;
+}
+
+.schild .downloads {
+  margin-top: 14px;
+}
+
 .sprunglink {
   position: absolute;
   top: -80px;

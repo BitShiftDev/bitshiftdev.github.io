@@ -5,6 +5,7 @@
       <div>
         <p class="was">{{ programm.satz[sprache] }}.</p>
         <p>{{ programm.art[sprache] }}</p>
+        {% include downloads.html id=programm.id %}
       </div>
       {%- if programm.laden %}
       <p class="aktionen">

@@ -1,0 +1,7 @@
+{%- comment -%} Ganze Zahl unter einer Million mit Trennzeichen, etwa 12.345 {%- endcomment -%}
+{%- if include.zahl > 999 -%}
+{%- assign rest = include.zahl | modulo: 1000 | prepend: "000" | slice: -3, 3 -%}
+{{ include.zahl | divided_by: 1000 }}{{ include.tausender }}{{ rest }}
+{%- else -%}
+{{ include.zahl }}
+{%- endif -%}

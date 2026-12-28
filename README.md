@@ -18,9 +18,13 @@ Die Website gibt es auf Deutsch und unter `/en/` auf Englisch. Der Link in der K
 | `_data/programme.yml` | Name, Satz, Version, Neuigkeiten, Links, Farben und Figur der vier Programme, steht nur hier, Texte auf Deutsch und Englisch nebeneinander |
 | `_data/texte/de/`, `_data/texte/en/` | Alle übrigen Texte, je Sprache dieselben Dateien und Schlüssel, siehe unten |
 | `.github/workflows/versionen.yml` | Vergleicht die Versionen täglich mit den Releases auf GitHub und öffnet bei einer neuen einen Pull Request, siehe unten |
+| `_data/downloads.yml` | Zahl der Downloads je Programm, schreibt der Workflow „Downloads“, siehe unten |
+| `seiten/downloads/` | Dieselben Zahlen als JSON für die Schilder in den READMEs der Programme, Vorlage ist `_layouts/schild.json` |
+| `.github/workflows/downloads.yml` | Zählt die Downloads täglich neu, siehe unten |
 | `_config.yml` | Einstellungen für Jekyll |
 | `daylane-demo/` | Demo-Modus von Daylane, gebaut aus dem Release, nicht von Hand ändern |
 | `werkzeuge/neue-version.rb` | Trägt ein neues Release in `_data/programme.yml` ein, siehe unten |
+| `werkzeuge/downloads.rb` | Zählt die Downloads auf GitHub und im JetBrains Marketplace |
 | `werkzeuge/daylane-demo.sh` | Baut `daylane-demo/` neu |
 | `werkzeuge/maven-katalog.rb` | Schreibt `js/demos/maven-regeln.js` aus dem Fehlerkatalog von Maven Detective |
 | `css/basis.css` | Gilt überall: Schriften, Farben (hell und dunkel nach Systemeinstellung), Kopf, Karten, Fuß |
@@ -68,7 +72,7 @@ Wer einen Text ändert, ändert ihn in beiden Sprachen. Die Texte dürfen HTML e
 
 Die Adresse einer Seite steht als `permalink` in ihrem Kopf, der Ordner spielt dafür keine Rolle. Deutsche Seiten liegen im Web auf der obersten Ebene, englische unter `/en/` mit demselben Dateinamen. `redirect_from` leitet die Adresse mit Schrägstrich am Ende auf die Seite um, sonst käme dort die 404-Seite. Pfade im HTML und in den Skripten beginnen mit `/`. Sprungmarken wie `#ueber-mich` heißen in beiden Sprachen gleich.
 
-Ein neues Programm braucht einen Eintrag in `_data/programme.yml`, je Sprache eine Datei in `_data/texte/`, den Aufbau in `_includes/seiten/`, eine Seite in `seiten/projekte/` und in `seiten/en/projekte/`, ein Logo in `bilder/`, ein Vorschaubild je Sprache, eine Figur in `js/maskottchen/` und Farben in `css/basis.css`.
+Ein neues Programm braucht einen Eintrag in `_data/programme.yml`, je Sprache eine Datei in `_data/texte/`, den Aufbau in `_includes/seiten/`, eine Seite in `seiten/projekte/` und in `seiten/en/projekte/`, eine JSON-Datei in `seiten/downloads/`, ein Logo in `bilder/`, ein Vorschaubild je Sprache, eine Figur in `js/maskottchen/` und Farben in `css/basis.css`.
 
 Nach einem Release öffnet der Workflow „Versionen“ einen Pull Request, spätestens am nächsten Morgen. Unter „Actions“ lässt er sich auch sofort starten. Er übernimmt:
 
@@ -83,6 +87,12 @@ Von Hand geht es genauso, mit Ruby, der [GitHub CLI](https://cli.github.com/) un
 ```bash
 ruby werkzeuge/neue-version.rb eintragen daylane
 werkzeuge/daylane-demo.sh
+```
+
+Der Workflow „Downloads“ zählt jeden Morgen, wie oft die Programme heruntergeladen wurden. Haben sich die Zahlen geändert, committet er `_data/downloads.yml` direkt auf `main`, und GitHub Pages baut die Website neu. Prüfsummen, Stücklisten und Update-Dateien zählen nicht mit. Die Zahl steht auf der Startseite, auf den Projektseiten und in den READMEs, dort über [shields.io](https://shields.io/badges/endpoint-badge) mit `https://bitshiftdev.de/downloads/<datei>.json`. Von Hand:
+
+```bash
+ruby werkzeuge/downloads.rb
 ```
 
 Lokal ansehen, mit Ruby:
