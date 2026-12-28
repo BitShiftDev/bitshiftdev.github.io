@@ -1,0 +1,44 @@
+# Zählt täglich die Downloads der Programme und schreibt sie nach _data/downloads.yml. Geänderte Zahlen
+# gehen ohne Pull Request direkt auf main und damit live.
+name: Downloads
+
+on:
+  schedule:
+    - cron: "41 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: downloads
+
+jobs:
+  zaehlen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - name: Downloads zählen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: ruby werkzeuge/downloads.rb
+      - name: Neue Zahlen veröffentlichen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- _data/downloads.yml; then
+            echo "Keine neuen Downloads"
+            exit
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Download-Zahlen aktualisieren" -- _data/downloads.yml
+          git push origin main
+          # Ein Push mit dem Token des Workflows baut GitHub Pages nicht neu, deshalb der eigene Auftrag.
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

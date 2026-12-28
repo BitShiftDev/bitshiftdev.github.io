@@ -1,0 +1,5 @@
+{%- comment -%} Schild mit der Zahl der Downloads, ohne Zahl in _data/downloads.yml bleibt es weg {%- endcomment -%}
+{%- assign zahl = site.data.downloads[include.id] -%}
+{%- if zahl -%}
+<p class="downloads"><span>{{ allgemein.heruntergeladen }}</span><strong>{% include zahl.html zahl=zahl tausender=allgemein.tausender %}</strong></p>
+{%- endif -%}

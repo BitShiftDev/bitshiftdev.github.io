@@ -432,6 +432,18 @@ figure {
 }
 
 @media (max-width: 760px) {
+  /* Die Zahl der Downloads steht unter Logo und Name. */
+  .schild-klein {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 16px 20px;
+  }
+
+  .schild-klein .downloads {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+
   .gegenueber,
   .profile,
   .reihe,

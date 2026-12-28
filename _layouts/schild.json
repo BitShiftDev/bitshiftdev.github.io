@@ -1,0 +1,3 @@
+{%- comment -%} Schild für die READMEs auf GitHub, siehe https://shields.io/badges/endpoint-badge {%- endcomment -%}
+{%- assign zahl = site.data.downloads[page.programm] -%}
+{"schemaVersion": 1, "label": "downloads", "message": "{% include zahl.html zahl=zahl tausender="," %}", "color": "7C8BFB"}

@@ -12,6 +12,8 @@
 # letzten Releases, das neueste zuerst. Die Startseite zeigt je Programm den ersten Eintrag.
 # `demo` ist die Adresse, unter der das ganze Programm im Browser läuft, sonst führt „Im Browser
 # ausprobieren“ zur kleinen Version auf der Startseite.
+# `marketplace` ist die Nummer des Plugins im JetBrains Marketplace, werkzeuge/downloads.rb zählt die
+# Downloads dort mit.
 # `lizenz`, `kategorie` und `betriebssysteme` lesen nur Suchmaschinen, siehe _includes/daten.html.
 - id: maven
   datei: maven-detective
@@ -32,6 +34,7 @@
       de: Plugin installieren
       en: Install the plugin
     ziel: https://plugins.jetbrains.com/plugin/36131
+  marketplace: 36131
   quelle: https://github.com/BitShiftDev/maven-detective
   lizenz: https://spdx.org/licenses/Apache-2.0
   kategorie: DeveloperApplication

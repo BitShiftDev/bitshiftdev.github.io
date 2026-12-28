@@ -9,6 +9,7 @@ layout: grundgeruest
     <div class="schild-klein">
       <img src="/bilder/{{ programm.datei }}.svg" alt="" width="72" height="72">
       <h1 class="name">{{ programm.name }}</h1>
+      {% include downloads.html id=programm.id %}
     </div>
     <p class="satz">{{ programm.satz[sprache] }}.</p>
     <p class="lang">{{ seite.einleitung }}</p>
