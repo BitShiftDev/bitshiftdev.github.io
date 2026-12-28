@@ -103,7 +103,7 @@ plugins:
     titel: "Du entscheidest, was laufen darf"
     absaetze:
       - "Community-Plugins laufen unverändert aus dem Ordner <code>.obsidian/plugins/</code>, aber erst, wenn du dem Vault vertraust. Vorher zeigt Mycel, worauf ein Plugin zugreift, zum Beispiel auf das Netzwerk."
-      - "Die 100 meistgeladenen Plugins laden alle. Im Testlauf ohne Internet bestehen 84 davon, weiteren 12 fehlt dort nur Internet, ein Zusatzprogramm oder eine Einrichtung. Von Hand geprüft ist das noch nicht."
+      - "Die 100 meistgeladenen Plugins laden alle. Im Testlauf ohne Internet bestehen 88 davon, den übrigen 12 fehlt dort nur Internet, ein Zusatzprogramm oder eine Einrichtung. Von Hand geprüft ist das noch nicht."
     alt: "Dialog „Community-Plugins aktivieren?“ mit dem Plugin Erntekalender und dem Hinweis, dass es das Netzwerk nutzt."
 
 daten:
@@ -144,7 +144,7 @@ vergleich:
   zeilen:
     - { name: "Preis", mycel: "Kostenlos", obsidian: "Kostenlos, Sync und Publish kosten extra" }
     - { name: "Quellcode", mycel: "Offen, MPL 2.0", obsidian: "Nicht offen" }
-    - { name: "Community-Plugins", mycel: "84 der 100 meistgeladenen bestehen den Test ohne Internet", obsidian: "Alle, mit Verzeichnis zum Stöbern" }
+    - { name: "Community-Plugins", mycel: "88 der 100 meistgeladenen bestehen den Test ohne Internet", obsidian: "Alle, mit Verzeichnis zum Stöbern" }
     - { name: "Seiten für Fächer und Projekte", mycel: "Eingebaut", obsidian: "Über Plugins" }
     - { name: "Abgleich", mycel: "Über dein eigenes Git-Repository", obsidian: "Obsidian Sync oder Plugins" }
     - { name: "Handy", mycel: "Nein", obsidian: "iOS und Android" }

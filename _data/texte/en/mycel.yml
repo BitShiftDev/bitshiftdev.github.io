@@ -104,7 +104,7 @@ plugins:
     titel: "You decide what may run"
     absaetze:
       - "Community plugins run unchanged from the folder <code>.obsidian/plugins/</code>, but only once you trust the vault. Before that, Mycel shows what a plugin accesses, for example the network."
-      - "The 100 most downloaded plugins all load. In the test run without internet, 84 of them pass; another 12 only lack internet, an additional program or some setup there. None of this has been checked by hand yet."
+      - "The 100 most downloaded plugins all load. In the test run without internet, 88 of them pass; the other 12 only lack internet, an additional program or some setup there. None of this has been checked by hand yet."
     alt: "Dialog “Enable community plugins?” with the plugin Harvest Calendar and the note that it uses the network."
 
 daten:
@@ -145,7 +145,7 @@ vergleich:
   zeilen:
     - { name: "Price", mycel: "Free", obsidian: "Free, Sync and Publish cost extra" }
     - { name: "Source code", mycel: "Open, MPL 2.0", obsidian: "Not open" }
-    - { name: "Community plugins", mycel: "84 of the 100 most downloaded pass the test without internet", obsidian: "All of them, with a directory to browse" }
+    - { name: "Community plugins", mycel: "88 of the 100 most downloaded pass the test without internet", obsidian: "All of them, with a directory to browse" }
     - { name: "Pages for courses and projects", mycel: "Built in", obsidian: "Through plugins" }
     - { name: "Sync", mycel: "Through your own Git repository", obsidian: "Obsidian Sync or plugins" }
     - { name: "Phone", mycel: "No", obsidian: "iOS and Android" }
