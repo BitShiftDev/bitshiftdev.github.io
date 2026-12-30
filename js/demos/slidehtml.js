@@ -15,6 +15,8 @@ const UEBERGANG = {
   slide: [{ translate: "100% 0" }, { translate: "0 0" }],
   zoom: [{ opacity: 0, scale: "0.85" }, { opacity: 1, scale: "1" }],
 };
+// Auf diesen Farben ist weiße Schrift lesbar, auf den übrigen die dunkle.
+const KRAEFTIG = new Set(["--color-text", "--color-muted", "--color-accent"]);
 const ERLAUBT = new Set(["H1", "H2", "H3", "P", "UL", "OL", "LI", "STRONG", "EM", "CODE", "BR"]);
 
 const $ = (id) => document.getElementById(id);
@@ -44,6 +46,8 @@ function kopie(folie) {
   });
   return k;
 }
+
+const art = (el) => el.dataset.art ?? "text";
 
 const massstab = (e) => e.clientWidth / BREITE;
 const passen = (e) => e.style.setProperty("--massstab", massstab(e));
@@ -118,6 +122,7 @@ function inspektor() {
     return;
   }
   const el = gewaehlt;
+  const form = art(el) === "form";
   const felder = Object.entries(t.rahmen).map(([seite, [kurz, name]]) => element("label", {}, kurz, element("input", {
     inputmode: "numeric",
     "aria-label": name,
@@ -139,13 +144,16 @@ function inspektor() {
     title: name,
     style: `background:var(${variable})`,
     onclick: () => {
-      el.style.color = `var(${variable})`;
+      if (form) {
+        el.style.background = `var(${variable})`;
+        el.style.color = KRAEFTIG.has(variable) ? "#fff" : "var(--color-text)";
+      } else el.style.color = `var(${variable})`;
       faerben();
       miniaturen();
     },
   }));
   const faerben = () => {
-    const farbe = el.style.color;
+    const farbe = form ? el.style.background : el.style.color;
     farben.forEach((k, i) => k.setAttribute("aria-pressed", String(farbe === `var(${Object.keys(t.farben)[i]})`)));
     hinweis.textContent = farbe ? fuelle(t.folgt_theme, { farbe }) : t.aus_layout;
   };
@@ -170,18 +178,18 @@ function inspektor() {
   });
   inhalt.value = el.innerHTML;
   $("inspektor").replaceChildren(
-    element("p", { class: "art" }, element("b", {}, t.textfeld), ` ${el.dataset.id}`),
+    element("p", { class: "art" }, element("b", {}, t.arten[art(el)]), ` ${el.dataset.id}`),
     element("section", {}, beschriftung(t.anordnen), element("div", { class: "masse" }, ...felder)),
-    element("section", {}, beschriftung(t.farbe), element("div", { class: "farben" }, ...farben), hinweis),
+    ...(art(el) === "bild" ? [] : [element("section", {}, beschriftung(t.farbe), element("div", { class: "farben" }, ...farben), hinweis)]),
     element("section", {}, beschriftung(t.animation), effekt),
-    element("section", {}, beschriftung(t.inhalt), inhalt),
+    ...(art(el) === "bild" ? [] : [element("section", {}, beschriftung(t.inhalt), inhalt)]),
   );
 }
 
 folien.forEach((folie) => folie.querySelectorAll(".el").forEach((el) => {
   el.tabIndex = 0;
   el.setAttribute("role", "button");
-  el.setAttribute("aria-label", `${t.textfeld} ${el.dataset.id}: ${el.textContent}`);
+  el.setAttribute("aria-label", `${t.arten[art(el)]} ${el.dataset.id}: ${el.dataset.name ?? [...el.children].map((k) => k.textContent.trim()).join(", ")}`);
 }));
 
 let zug = null;
@@ -236,8 +244,8 @@ function auflegen(i, fertig, bewegt) {
   schritte.forEach((e) => { e.style.visibility = fertig ? "" : "hidden"; });
   schirm.replaceChildren(element("div", { class: "folien" }, folie));
   skalieren();
-  const art = UEBERGANG[folie.dataset.transition];
-  if (bewegt && art && !ruhig.matches) folie.parentElement.animate(art, { duration: 450, easing: "ease" });
+  const uebergang = UEBERGANG[folie.dataset.transition];
+  if (bewegt && uebergang && !ruhig.matches) folie.parentElement.animate(uebergang, { duration: 450, easing: "ease" });
   anzeigen();
 }
 
@@ -258,8 +266,8 @@ function weiter() {
   const naechstes = lauf.schritte[lauf.schritt];
   if (naechstes) {
     naechstes.style.visibility = "";
-    const art = BEWEGUNG[naechstes.dataset.anim];
-    if (art && !ruhig.matches) naechstes.animate(art, { duration: 450, easing: "ease-out" });
+    const bewegung = BEWEGUNG[naechstes.dataset.anim];
+    if (bewegung && !ruhig.matches) naechstes.animate(bewegung, { duration: 450, easing: "ease-out" });
     lauf.schritt++;
     anzeigen();
   } else if (lauf.i < folien.length - 1) auflegen(lauf.i + 1, false, true);

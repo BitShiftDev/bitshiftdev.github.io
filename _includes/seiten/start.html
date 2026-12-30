@@ -162,23 +162,35 @@
       <div class="flaeche">
         <div class="blatt-rahmen">
           <div class="folien" id="folien">
-            <section class="slide" data-layout="title">
-              <div class="el" data-id="e1" data-placeholder="title" style="left:80px; top:150px; width:800px; height:130px"><h1>{{ t.slidehtml.folie1.titel }}</h1></div>
-              <div class="el" data-id="e2" data-placeholder="subtitle" style="left:80px; top:300px; width:800px; height:110px"><p>{{ t.slidehtml.folie1.text }}</p></div>
-            </section>
-            <section class="slide" data-layout="title-content" data-transition="fade">
-              <div class="el" data-id="e3" data-placeholder="title" style="left:60px; top:50px; width:840px; height:90px"><h2>{{ t.slidehtml.folie2.titel }}</h2></div>
-              <div class="el" data-id="e4" data-placeholder="body" data-anim="fade-in" style="left:60px; top:190px; width:840px; height:60px"><ul><li>{{ t.slidehtml.folie2.punkte[0] }}</li></ul></div>
-              <div class="el" data-id="e5" data-anim="fade-in" style="left:60px; top:275px; width:840px; height:60px"><ul><li>{{ t.slidehtml.folie2.punkte[1] }}</li></ul></div>
-              <div class="el" data-id="e6" data-anim="fly-in" style="left:60px; top:360px; width:840px; height:60px"><ul><li>{{ t.slidehtml.folie2.punkte[2] }}</li></ul></div>
+            <section class="slide dunkel" data-layout="title">
+              <div class="el" data-id="e1" data-art="bild" data-name="{{ t.slidehtml.folie1.bild }}" style="left:500px; top:58px; width:430px; height:424px">{% include folienbild.svg %}</div>
+              <div class="el" data-id="e2" data-placeholder="title" style="left:64px; top:158px; width:470px; height:100px"><h1>{{ t.slidehtml.folie1.titel }}</h1></div>
+              <div class="el" data-id="e3" data-placeholder="subtitle" style="left:64px; top:276px; width:400px; height:92px"><p>{{ t.slidehtml.folie1.text }}</p></div>
             </section>
             <section class="slide" data-layout="title-content" data-transition="slide">
-              <div class="el" data-id="e7" data-placeholder="title" style="left:60px; top:50px; width:840px; height:90px"><h2>{{ t.slidehtml.folie3.titel }}</h2></div>
-              <div class="el" data-id="e8" data-placeholder="body" style="left:60px; top:190px; width:840px; height:180px"><p>{{ t.slidehtml.folie3.text }}</p></div>
+              <div class="el" data-id="e4" data-placeholder="title" style="left:64px; top:60px; width:832px; height:68px"><h2>{{ t.slidehtml.folie2.titel }}</h2></div>
+              {% for karte in t.slidehtml.folie2.karten -%}
+              <div class="el kennzahl" data-id="e{{ forloop.index | plus: 4 }}" data-art="form" data-anim="fly-in" style="left:{{ forloop.index0 | times: 285 | plus: 64 }}px; top:184px; width:262px; height:292px; background:var({% if forloop.first %}--color-accent{% else %}--color-surface{% endif %}); color:{% if forloop.first %}#fff{% else %}var(--color-text){% endif %}"><h3>{{ karte.zahl }}</h3><p>{{ karte.text }}</p></div>
+              {% endfor -%}
             </section>
-            <section class="slide" data-layout="section" data-transition="zoom">
-              <div class="el" data-id="e9" data-placeholder="title" style="left:80px; top:170px; width:800px; height:90px"><h2>{{ t.slidehtml.folie4.titel }}</h2></div>
-              <div class="el" data-id="e10" data-anim="zoom-in" style="left:80px; top:290px; width:800px; height:110px"><p>{{ t.slidehtml.folie4.text }}</p></div>
+            <section class="slide" data-layout="two-column" data-transition="slide">
+              <div class="el" data-id="e8" data-placeholder="title" style="left:64px; top:60px; width:832px; height:68px"><h2>{{ t.slidehtml.folie3.titel }}</h2></div>
+              <div class="el quelltext" data-id="e9" data-art="form" style="left:64px; top:184px; width:490px; height:292px; background:var(--color-text); color:#fff"><p><code>&lt;section&gt;</code></p><p>  <code>&lt;h1&gt;</code>{{ t.slidehtml.folie3.gruss }}<code>&lt;/h1&gt;</code></p><p>  <code>&lt;p&gt;</code>{{ t.slidehtml.folie3.satz }}<code>&lt;/p&gt;</code></p><p><code>&lt;/section&gt;</code></p></div>
+              <div class="el ergebnis" data-id="e10" data-art="form" data-anim="zoom-in" style="left:524px; top:236px; width:372px; height:204px; background:var(--color-accent); color:#fff"><h3>{{ t.slidehtml.folie3.gruss }}</h3><p>{{ t.slidehtml.folie3.satz }}</p></div>
+            </section>
+            <section class="slide" data-layout="two-column" data-transition="fade">
+              <div class="el" data-id="e11" data-placeholder="title" style="left:64px; top:148px; width:400px; height:132px"><h2>{{ t.slidehtml.folie4.titel }}</h2></div>
+              <div class="el" data-id="e12" data-placeholder="body" style="left:64px; top:300px; width:340px; height:130px"><p>{{ t.slidehtml.folie4.text }}</p></div>
+              <div class="el kreis" data-id="e13" data-art="form" style="left:452px; top:58px; width:270px; height:270px; background:var(--color-accent); color:#fff"><p>{{ t.slidehtml.folie4.formen[0] }}</p></div>
+              <div class="el quadrat" data-id="e14" data-art="form" style="left:688px; top:190px; width:208px; height:208px; background:var(--color-accent-2); color:var(--color-text)"><p>{{ t.slidehtml.folie4.formen[1] }}</p></div>
+              <div class="el pille" data-id="e15" data-art="form" style="left:482px; top:388px; width:300px; height:88px; background:var(--color-text); color:#fff"><p>{{ t.slidehtml.folie4.formen[2] }}</p></div>
+            </section>
+            <section class="slide dunkel" data-layout="section" data-transition="zoom">
+              <div class="el" data-id="e16" data-placeholder="title" style="left:64px; top:92px; width:832px; height:88px"><h2>{{ t.slidehtml.folie5.titel }}</h2></div>
+              <div class="el" data-id="e17" data-art="form" data-name="{{ t.slidehtml.folie5.linie }}" style="left:64px; top:275px; width:896px; height:4px; background:var(--color-accent)"></div>
+              {% for station in t.slidehtml.folie5.stationen -%}
+              <div class="el station" data-id="e{{ forloop.index | plus: 17 }}" data-anim="fade-in" style="left:{{ forloop.index0 | times: 285 | plus: 64 }}px; top:264px; width:250px; height:170px"><h3>{{ station.titel }}</h3><p>{{ station.text }}</p></div>
+              {% endfor -%}
             </section>
           </div>
         </div>

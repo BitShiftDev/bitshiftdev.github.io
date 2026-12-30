@@ -65,19 +65,32 @@ slidehtml:
   vorschau: "Vorschau"
   praesentieren: "Präsentieren"
   folien: "Folien"
-  # Die vier Folien, mit denen man anfängt
-  folie1: { titel: "SlideHTML", text: "Präsentationen, die nur eine HTML-Datei sind." }
+  # Die fünf Folien, mit denen man anfängt
+  folie1: { titel: "SlideHTML", text: "Präsentationen, die nur eine HTML-Datei sind.", bild: "Eine HTML-Datei, in der Folien stecken" }
   folie2:
     titel: "Eine Datei genügt"
-    punkte: ["Folien, Bilder und Abspieler in einem", "Zum Ansehen reicht ein Browser", "Der Editor öffnet sie wieder"]
-  folie3: { titel: "Ändere etwas", text: "Tipp diesen Text an. Du kannst ihn verschieben, umfärben und umschreiben." }
-  folie4: { titel: "Noch in Arbeit", text: "Der Editor ist noch nicht öffentlich." }
+    karten:
+      - { zahl: "1", text: "Datei für Folien, Bilder und Abspieler" }
+      - { zahl: "0", text: "Programme, die dein Publikum braucht" }
+      - { zahl: "20 KB", text: "ist der Abspieler darin ungefähr groß" }
+  folie3: { titel: "Jede Folie ist HTML", gruss: "Guten Morgen", satz: "Schön, dass du da bist." }
+  folie4:
+    titel: "Jetzt bist du dran"
+    text: "Tipp etwas an und probier es aus."
+    formen: ["Zieh mich", "Färb mich um", "Schreib mich um"]
+  folie5:
+    titel: "Noch in Arbeit"
+    linie: "Zeitachse"
+    stationen:
+      - { titel: "Heute", text: "Editor und Abspieler laufen" }
+      - { titel: "Version 1.0", text: "Die Grundversion erscheint kostenlos" }
+      - { titel: "Version 1.1", text: "Pro kommt dazu, als Einmalkauf" }
   praesentation: "Präsentation"
   zurueck: "Zurück"
   weiter: "Weiter"
   beenden: "Beenden"
   erklaerung:
-    - "Das ist der Editor im Kleinen, mit dem Standard-Theme und den Animationen aus SlideHTML. Neue Folien, Formen, Bilder, Layouts und Sprechernotizen gibt es nur im Programm selbst."
+    - "Das ist der Editor im Kleinen, mit den Farben und Animationen dieser Präsentation. Neue Folien, eigene Formen und Bilder, Layouts und Sprechernotizen gibt es nur im Programm selbst."
     - "Speichern heißt dort: eine einzige HTML-Datei, in der Folien, Bilder und Abspieler stecken. Wer sie öffnet, braucht nur einen Browser."
   mehr: "Mehr über SlideHTML"
 

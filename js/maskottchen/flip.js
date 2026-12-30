@@ -9,6 +9,8 @@ const ORTE = [
   { an: "#vorfuehren > h2", breit: true },
   { an: "#vorfuehren > .mehr", breit: true, trick: true }, // darunter steht, wie sich Elemente bewegen
   { an: "#datei > h2", breit: true },
+  { an: "#geplant > h2", breit: true },
+  { an: "#pro > h2", breit: true },
   { an: ".weitere > h2", breit: true },
   { an: ".fuss", breit: true, ruhe: "schlaeft" },
 ];

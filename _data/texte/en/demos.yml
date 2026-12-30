@@ -227,7 +227,7 @@ slidehtml:
   nichts_gewaehlt: "No element selected. Tap an element on the slide."
   folgt_theme: "{farbe} · changes with the theme"
   aus_layout: "Color from the layout"
-  textfeld: "Text box"
+  arten: { text: "Text box", form: "Shape", bild: "Image" }
   anordnen: "Arrange"
   farbe: "Color from the theme"
   animation: "Animation"

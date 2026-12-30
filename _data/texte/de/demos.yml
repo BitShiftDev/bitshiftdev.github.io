@@ -230,7 +230,7 @@ slidehtml:
   nichts_gewaehlt: "Kein Element ausgewählt. Tipp ein Element auf der Folie an."
   folgt_theme: "{farbe} · ändert sich mit dem Theme"
   aus_layout: "Farbe aus dem Layout"
-  textfeld: "Textfeld"
+  arten: { text: "Textfeld", form: "Form", bild: "Bild" }
   anordnen: "Anordnen"
   farbe: "Farbe aus Theme"
   animation: "Animation"

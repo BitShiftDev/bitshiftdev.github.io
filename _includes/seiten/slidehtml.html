@@ -27,7 +27,21 @@
     {% include punkte.html liste=t.datei.punkte %}
   </section>
 
+  <section class="teil" id="geplant">
+    <h2>{{ t.geplant.titel }}</h2>
+    <p class="einleitung">{{ t.geplant.einleitung }}</p>
+    {% include mehr.html liste=t.geplant.mehr %}
+  </section>
+
+  <section class="teil" id="pro">
+    <h2>{{ t.pro.titel }}</h2>
+    <p class="einleitung">{{ t.pro.einleitung }}</p>
+    {% include mehr.html liste=t.pro.mehr %}
+    <h3>{{ t.pro.regeln }}</h3>
+    {% include punkte.html liste=t.pro.punkte %}
+  </section>
+
   <section class="teil" id="technik">
     <h2>{{ t.technik.titel }}</h2>
-    {% include mehr.html liste=t.technik.mehr %}
+    {% include mehr.html liste=t.technik.mehr zwei=true %}
   </section>
