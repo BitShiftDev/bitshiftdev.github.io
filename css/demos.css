@@ -1403,7 +1403,7 @@ button.knoten:hover span {
   outline-color: var(--bg);
 }
 
-/* SlideHTML: Editor und Standard-Theme wie im Programm (styles.css, templates.ts) */
+/* SlideHTML: Editor wie im Programm (styles.css), die Folien haben ein eigenes Theme */
 
 .editor {
   --e-flaeche: #fff;
@@ -1416,11 +1416,11 @@ button.knoten:hover span {
   --e-leise: #52525b;
   --e-akzent: #2563eb;
 
-  /* Standard-Theme der Folien, in hell und dunkel gleich */
+  /* Theme der Folien, in hell und dunkel gleich */
   --color-background: #fff;
-  --color-text: #1d2433;
-  --color-muted: #667085;
-  --color-surface: #f2f4f8;
+  --color-text: #0f1b33;
+  --color-muted: #56647c;
+  --color-surface: #e9eff9;
   --color-accent: #2f6fde;
   --color-accent-2: #f2a541;
 
@@ -1571,29 +1571,37 @@ button.knoten:hover span {
   overflow-wrap: break-word;
 }
 
-.slide :is(h1, h2, h3) {
+.slide :is(h1, h2, h3, p) {
   margin: 0;
+}
+
+.slide :is(h1, h2, h3) {
   color: inherit;
-  letter-spacing: normal;
-  line-height: 1.1;
+  font-weight: 750;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
 }
 
 .slide h1 {
-  font-size: 112px;
+  font-size: 82px;
 }
 
 .slide h2 {
-  font-size: 72px;
+  font-size: 60px;
+}
+
+.slide h3 {
+  font-size: 38px;
 }
 
 .slide :is(p, li) {
-  font-size: 40px;
+  font-size: 32px;
   line-height: 1.35;
 }
 
 .slide :is(ul, ol) {
   padding-left: 1.2em;
-  font-size: 40px;
+  font-size: 32px;
   list-style: disc;
 }
 
@@ -1601,17 +1609,126 @@ button.knoten:hover span {
   list-style: decimal;
 }
 
-.slide[data-layout="title"] [data-placeholder="title"] {
-  color: var(--color-accent);
-}
-
-.slide[data-layout="title"] [data-placeholder="subtitle"] {
+.slide [data-placeholder="body"] {
   color: var(--color-muted);
 }
 
-.slide[data-layout="section"] {
-  background: var(--color-accent);
+.slide.dunkel {
+  background: var(--color-text);
   color: #fff;
+}
+
+.slide.dunkel [data-placeholder="subtitle"],
+.station p {
+  color: #b9c6de;
+}
+
+.slide svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.slide [data-art="form"] {
+  border-radius: 20px;
+}
+
+.slide .kennzahl {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 26px 26px 28px;
+}
+
+.kennzahl h3 {
+  font-size: 74px;
+  white-space: nowrap;
+}
+
+.kennzahl p {
+  font-size: 27px;
+  line-height: 1.25;
+}
+
+.slide .quelltext {
+  padding: 34px 30px;
+}
+
+.quelltext p {
+  font: 21px/1.8 var(--code);
+  font-variant-ligatures: none;
+  white-space: pre;
+}
+
+.quelltext code {
+  color: #8fb6ff;
+  font: inherit;
+}
+
+.slide .ergebnis {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 34px;
+  box-shadow: 0 0 0 8px var(--color-background);
+}
+
+.ergebnis h3 {
+  font-size: 46px;
+}
+
+.ergebnis p {
+  font-size: 27px;
+}
+
+.slide :is(.kreis, .quadrat, .pille) {
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  text-align: center;
+}
+
+:is(.kreis, .quadrat, .pille) p {
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.slide :is(.kreis, .pille) {
+  border-radius: 50%;
+}
+
+.slide .pille {
+  padding: 0;
+  border-radius: 44px;
+}
+
+.slide .quadrat {
+  rotate: 8deg;
+}
+
+/* Station im Zeitplan: Punkt auf der Linie, darunter der Text */
+.station::before {
+  content: "";
+  display: block;
+  box-sizing: border-box;
+  width: 26px;
+  height: 26px;
+  margin-bottom: 26px;
+  border: 5px solid var(--color-accent);
+  border-radius: 50%;
+  background: var(--color-text);
+}
+
+.station[data-id="e18"]::before {
+  border-color: var(--color-accent-2);
+  background: var(--color-accent-2);
+}
+
+.station p {
+  margin-top: 8px;
+  font-size: 27px;
+  line-height: 1.3;
 }
 
 #folien .el {
@@ -1630,7 +1747,7 @@ button.knoten:hover span {
   touch-action: none;
 }
 
-#folien .slide[data-layout="section"] .el:is(:hover, :focus-visible, .gewaehlt) {
+#folien .slide.dunkel .el:is(:hover, :focus-visible, .gewaehlt) {
   outline-color: #fff;
 }
 
@@ -1815,8 +1932,8 @@ button.knoten:hover span {
 
   #folien-klein {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 10px;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
   }
 
   #folien-klein li {

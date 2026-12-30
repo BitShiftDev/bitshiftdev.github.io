@@ -1,0 +1,23 @@
+<svg viewBox="0 0 430 424" aria-hidden="true" focusable="false">
+  <g transform="rotate(7 215 212)">
+    <rect x="128" y="34" width="250" height="330" rx="18" style="fill:var(--color-accent-2)"/>
+  </g>
+  <g transform="rotate(1 215 212)">
+    <rect x="96" y="40" width="250" height="330" rx="18" style="fill:var(--color-accent)"/>
+  </g>
+  <g transform="rotate(-6 215 212)">
+    <path d="M78 46h186l64 64v248a18 18 0 0 1-18 18H78a18 18 0 0 1-18-18V64a18 18 0 0 1 18-18z" style="fill:var(--color-background)"/>
+    <path d="M264 46l64 64h-46a18 18 0 0 1-18-18z" style="fill:#c9d6ee"/>
+    <text x="86" y="100" style="fill:var(--color-accent);font:700 30px var(--code)">&lt;html&gt;</text>
+    <rect x="86" y="132" width="216" height="122" rx="10" style="fill:var(--color-text)"/>
+    <path d="M178 166v54l46-27z" style="fill:var(--color-accent-2)"/>
+    <rect x="86" y="274" width="98" height="56" rx="8" style="fill:var(--color-surface)"/>
+    <rect x="100" y="306" width="12" height="14" rx="2" style="fill:var(--color-accent)"/>
+    <rect x="120" y="296" width="12" height="24" rx="2" style="fill:var(--color-accent)"/>
+    <rect x="140" y="286" width="12" height="34" rx="2" style="fill:var(--color-accent-2)"/>
+    <rect x="204" y="274" width="98" height="56" rx="8" style="fill:var(--color-surface)"/>
+    <rect x="218" y="288" width="52" height="8" rx="4" style="fill:var(--color-text)"/>
+    <rect x="218" y="304" width="70" height="6" rx="3" style="fill:#b3c0d6"/>
+    <rect x="218" y="316" width="60" height="6" rx="3" style="fill:#b3c0d6"/>
+  </g>
+</svg>

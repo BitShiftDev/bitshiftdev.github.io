@@ -65,18 +65,31 @@ slidehtml:
   vorschau: "Preview"
   praesentieren: "Present"
   folien: "Slides"
-  folie1: { titel: "SlideHTML", text: "Presentations that are just one HTML file." }
+  folie1: { titel: "SlideHTML", text: "Presentations that are just one HTML file.", bild: "An HTML file with slides inside" }
   folie2:
     titel: "One file is enough"
-    punkte: ["Slides, images and player in one", "A browser is all you need to watch", "The editor opens it again"]
-  folie3: { titel: "Change something", text: "Tap this text. You can move it, recolor it and rewrite it." }
-  folie4: { titel: "Still in progress", text: "The basic version will be free." }
+    karten:
+      - { zahl: "1", text: "file for slides, images and player" }
+      - { zahl: "0", text: "programs your audience needs" }
+      - { zahl: "20 KB", text: "is roughly the size of the player inside" }
+  folie3: { titel: "Every slide is HTML", gruss: "Good morning", satz: "Great to have you here." }
+  folie4:
+    titel: "Now it’s your turn"
+    text: "Tap something and try it out."
+    formen: ["Drag me", "Recolor me", "Rewrite me"]
+  folie5:
+    titel: "Still in progress"
+    linie: "Timeline"
+    stationen:
+      - { titel: "Today", text: "Editor and player are working" }
+      - { titel: "Version 1.0", text: "The basic version launches for free" }
+      - { titel: "Version 1.1", text: "Pro is added as a one-time purchase" }
   praesentation: "Presentation"
   zurueck: "Back"
   weiter: "Next"
   beenden: "Exit"
   erklaerung:
-    - "This is the editor in miniature, with the default theme and the animations from SlideHTML. New slides, shapes, images, layouts and speaker notes are only in the program itself."
+    - "This is the editor in miniature, with the colors and animations of this presentation. New slides, your own shapes and images, layouts and speaker notes are only in the program itself."
     - "Saving there means a single HTML file that contains slides, images and player. Whoever opens it only needs a browser."
   mehr: "More about SlideHTML"
 
