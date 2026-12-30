@@ -12,6 +12,12 @@
   {%- assign seite = texte.start -%}
 {%- endif -%}
 {%- if programm or startseite -%}{%- assign uebersetzt = true -%}{%- endif -%}
+{%- comment -%}
+  Browser heben CSS und Skripte bis zu zehn Minuten auf. Die Nummer des Builds in der Adresse sorgt dafür, dass
+  eine neue Seite nie mit alten Dateien erscheint. Für Skripte, die einander importieren, erledigt das die importmap.
+{%- endcomment -%}
+{%- capture stand -%}?v={{ site.time | date: "%s" }}{%- endcapture -%}
+{%- assign skripte = site.static_files | where_exp: "datei", "datei.path contains '/js/'" -%}
 <!doctype html>
 <html lang="{{ sprache }}">
 <head>
@@ -58,21 +64,24 @@
 <link rel="apple-touch-icon" href="/bilder/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/schriften/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/basis.css">
+<script type="importmap">{"imports": {
+{%- for datei in skripte %}"{{ datei.path }}": "{{ datei.path }}{{ stand }}"{% unless forloop.last %}, {% endunless %}{% endfor -%}
+}}</script>
+<link rel="stylesheet" href="/css/basis.css{{ stand }}">
 {% if uebersetzt -%}
 <script type="application/json" id="texte">{"figur": {{ allgemein.figur | jsonify }}{% if startseite %}, "demos": {{ texte.demos | jsonify }}{% endif %}}</script>
 {% endif -%}
 {% if programm -%}
-<link rel="stylesheet" href="/css/projektseiten.css">
-<link rel="stylesheet" href="/css/maskottchen.css">
-<script type="module" src="/js/bilder.js"></script>
-<script type="module" src="/js/maskottchen/{{ programm.figur }}.js"></script>
+<link rel="stylesheet" href="/css/projektseiten.css{{ stand }}">
+<link rel="stylesheet" href="/css/maskottchen.css{{ stand }}">
+<script type="module" src="/js/bilder.js{{ stand }}"></script>
+<script type="module" src="/js/maskottchen/{{ programm.figur }}.js{{ stand }}"></script>
 {% endif -%}
 {% for datei in page.css -%}
-<link rel="stylesheet" href="/css/{{ datei }}.css">
+<link rel="stylesheet" href="/css/{{ datei }}.css{{ stand }}">
 {% endfor -%}
 {% for datei in page.js -%}
-<script type="module" src="/js/{{ datei }}.js"></script>
+<script type="module" src="/js/{{ datei }}.js{{ stand }}"></script>
 {% endfor -%}
 </head>
 <body{% if programm %} class="{{ programm.id }} mit-figur"{% elsif page.klasse %} class="{{ page.klasse }}"{% endif %}>
