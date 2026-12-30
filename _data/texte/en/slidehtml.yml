@@ -2,9 +2,11 @@ beschreibung: "SlideHTML is an editor for presentations that consist of a single
 einleitung: "SlideHTML is an editor for presentations. It saves a single HTML file: a double-click opens it in the browser as a talk, and the editor reads the same file back in."
 fakten:
   - name: "Status"
-    text: "In progress, not public yet"
+    text: "In progress, no download yet"
   - name: "Planned for"
     text: "Windows, macOS and Linux"
+  - name: "Price"
+    text: "Basic version is free"
   - name: "All you need for viewing"
     text: "a current browser"
 held: "The SlideHTML editor, shown in German: the slides on the left, the canvas with a selected shape in the middle, its properties on the right."
@@ -12,6 +14,8 @@ inhalt:
   - { ziel: "im-editor", text: "Edit" }
   - { ziel: "vorfuehren", text: "Present" }
   - { ziel: "datei", text: "The file" }
+  - { ziel: "geplant", text: "Planned" }
+  - { ziel: "pro", text: "Free and Pro" }
   - { ziel: "technik", text: "How it’s built" }
 
 bearbeiten:
@@ -37,8 +41,8 @@ vorfuehren:
       text: "Keyboard, click, swipe or remote control. B turns the screen black, F switches to full screen."
     - name: "Motion"
       text: "Elements appear one after another, and slides change with a transition."
-    - name: "Print"
-      text: "The print dialog turns it into a PDF with one slide per page."
+    - name: "As a PDF"
+      text: "The editor can write a PDF with one slide per page, without a detour through the print dialog."
 
 datei:
   titel: "The file"
@@ -51,6 +55,34 @@ datei:
     - "Whatever the editor does not know, it leaves in place when saving."
     - "Because everything is text, Git shows what changed between two versions."
 
+geplant:
+  titel: "What’s coming"
+  einleitung: "Everything up to here is built. These features are planned, and there is no date for the first version yet."
+  mehr:
+    - name: "Up next"
+      text: "Format text right on the slide, set your own colors and fonts, and embed the fonts in the file."
+    - name: "For version 1.0"
+      text: "Tables, video and sound, icons and guides. Existing presentations come in from PowerPoint or Markdown."
+    - name: "Later"
+      text: "Formulas, and code that runs on the slide."
+
+pro:
+  titel: "Free and Pro"
+  einleitung: "Version 1.0 will be free, for work as well. A Pro license is planned to join it with version 1.1. You pay for it once, and it covers all 1.x versions."
+  mehr:
+    - name: "Free"
+      text: "Editing, presenting, saving and PDF, so everything the editor can do today. What is listed above under “What’s coming” will be free, too."
+    - name: "Pro at launch"
+      text: "Your own slide masters and templates for your brand, export as PNG and JPG, and charts from data."
+    - name: "Pro later"
+      text: "Export to PowerPoint and as video, comments, earlier versions of a file and more elaborate animations."
+  regeln: "The rules"
+  punkte:
+    - "Every presentation can be opened, presented, saved and printed without a license, even if it contains Pro content."
+    - "There are no watermarks, no ads in your files and no pop-ups at startup."
+    - "What was free in one version stays free."
+    - "Pro only needs the internet for activation. After that, the app checks the license offline."
+
 technik:
   titel: "How it’s built"
   mehr:
@@ -60,3 +92,5 @@ technik:
       text: "The file is document and player in one. What you save, you can present without any further step."
     - name: "Technology"
       text: "Tauri with Rust, the interface in Angular. The player inside the file needs neither of them."
+    - name: "Source code"
+      text: "The app is not open source. The player and the file format are under the MIT license, so you can pass on your presentations freely."

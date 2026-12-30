@@ -71,7 +71,7 @@ slidehtml:
     titel: "Eine Datei genügt"
     punkte: ["Folien, Bilder und Abspieler in einem", "Zum Ansehen reicht ein Browser", "Der Editor öffnet sie wieder"]
   folie3: { titel: "Ändere etwas", text: "Tipp diesen Text an. Du kannst ihn verschieben, umfärben und umschreiben." }
-  folie4: { titel: "Noch in Arbeit", text: "Der Editor ist noch nicht öffentlich." }
+  folie4: { titel: "Noch in Arbeit", text: "Die Grundversion wird kostenlos." }
   praesentation: "Präsentation"
   zurueck: "Zurück"
   weiter: "Weiter"

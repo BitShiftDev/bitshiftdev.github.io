@@ -70,7 +70,7 @@ slidehtml:
     titel: "One file is enough"
     punkte: ["Slides, images and player in one", "A browser is all you need to watch", "The editor opens it again"]
   folie3: { titel: "Change something", text: "Tap this text. You can move it, recolor it and rewrite it." }
-  folie4: { titel: "Still in progress", text: "The editor is not public yet." }
+  folie4: { titel: "Still in progress", text: "The basic version will be free." }
   praesentation: "Presentation"
   zurueck: "Back"
   weiter: "Next"
