@@ -1,0 +1,10 @@
+{%- comment -%} Notizen mit Datum und Beschreibung, `liste` ist schon nach Sprache gefiltert. Notizen gehören über `farbe` zu einem Programm. {%- endcomment -%}
+<dl class="mehr">
+      {% for notiz in include.liste -%}
+      <div>
+        <dt><a href="{{ notiz.url }}">{{ notiz.titel }}</a></dt>
+        <dd><time datetime="{{ notiz.datum | date: "%Y-%m-%d" }}">{{ notiz.datum | date: allgemein.datum }}</time></dd>
+        <dd>{{ notiz.beschreibung }}</dd>
+      </div>
+      {% endfor -%}
+    </dl>

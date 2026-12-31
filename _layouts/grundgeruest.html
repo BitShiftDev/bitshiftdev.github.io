@@ -17,6 +17,9 @@
   {%- assign uebersetzt = true -%}
   {%- if page.datei == "notizen" -%}{%- assign seite = texte.notizen -%}{%- endif -%}
 {%- endif -%}
+{%- comment -%} Notizen zeigen beim Teilen das Bild des Programms, zu dem sie über `farbe` gehören. {%- endcomment -%}
+{%- assign bildprogramm = programm -%}
+{%- if page.layout == "notiz" -%}{%- assign bildprogramm = site.data.programme | where: "id", page.farbe | first -%}{%- endif -%}
 {%- if programm or startseite -%}{%- assign uebersetzt = true -%}{%- endif -%}
 {%- comment -%}
   Browser heben CSS und Skripte bis zu zehn Minuten auf. Die Nummer des Builds in der Adresse sorgt dafür, dass
@@ -43,10 +46,13 @@
 {%- endif %}
 {% if uebersetzt -%}
 {%- capture adresse -%}{{ site.url }}{{ allgemein.start }}{{ datei }}{%- endcapture -%}
-{%- capture bild -%}{{ site.url }}{{ allgemein.vorschau }}vorschau{% if programm %}-{{ programm.datei }}{% endif %}.png{%- endcapture -%}
+{%- capture bild -%}{{ site.url }}{{ allgemein.vorschau }}vorschau{% if bildprogramm %}-{{ bildprogramm.datei }}{% endif %}.png{%- endcapture -%}
 <link rel="canonical" href="{{ adresse }}">
 {% include sprachen.html datei=datei -%}
-<meta property="og:type" content="website">
+<meta property="og:type" content="{% if page.layout == "notiz" %}article{% else %}website{% endif %}">
+{% if page.layout == "notiz" -%}
+<meta property="article:published_time" content="{{ page.datum | date: "%Y-%m-%d" }}">
+{% endif -%}
 <meta property="og:locale" content="{{ allgemein.locale }}">
 {% for andere in site.sprachen -%}
 {% if andere != sprache -%}
@@ -59,9 +65,9 @@
 <meta property="og:image" content="{{ bild }}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{% if programm %}{{ programm.name }}: {{ programm.satz[sprache] }}{% else %}{{ allgemein.vorschau_alt }} {{ site.data.programme | map: "name" | join: ", " }}{% endif %}">
+<meta property="og:image:alt" content="{% if bildprogramm %}{{ bildprogramm.name }}: {{ bildprogramm.satz[sprache] }}{% else %}{{ allgemein.vorschau_alt }} {{ site.data.programme | map: "name" | join: ", " }}{% endif %}">
 <meta name="twitter:card" content="summary_large_image">
-{% unless page.datei %}{% include daten.html programm=programm %}{% endunless %}
+{% if page.layout == "notiz" or programm or startseite %}{% include daten.html programm=programm %}{% endif %}
 {% endif -%}
 <meta name="theme-color" content="{{ programm.hell | default: "#ffffff" }}" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="{{ programm.dunkel | default: "#151618" }}" media="(prefers-color-scheme: dark)">

@@ -1,6 +1,19 @@
 {%- comment -%} Strukturierte Daten für Suchmaschinen, siehe schema.org. Nutzt `seite`, `adresse` und `bild` aus dem Grundgerüst. {%- endcomment -%}
 <script type="application/ld+json">
-{%- if include.programm %}
+{%- if page.layout == "notiz" %}
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": {{ page.titel | jsonify }},
+  "description": {{ page.beschreibung | jsonify }},
+  "url": "{{ adresse }}",
+  "mainEntityOfPage": "{{ adresse }}",
+  "inLanguage": "{{ sprache }}",
+  "datePublished": "{{ page.datum | date: "%Y-%m-%d" }}",
+  "image": "{{ bild }}",
+  "author": { "@type": "Person", "name": "Timo Mielek", "url": "{{ site.url }}{{ allgemein.start }}" }
+}
+{%- elsif include.programm %}
 {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",

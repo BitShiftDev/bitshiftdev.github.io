@@ -47,6 +47,14 @@ layout: grundgeruest
     <div class="links"><a href="{{ programm.quelle }}/releases">{{ allgemein.alle_versionen }}</a></div>
   </section>
   {% endif %}
+  {% assign notizen = site.notizen | where: "lang", sprache | where: "farbe", programm.id | sort: "datum" | reverse -%}
+  {% if notizen.size > 0 -%}
+  <section class="teil" id="notizen">
+    <h2>{{ allgemein.notizen }}</h2>
+    {% include notizliste.html liste=notizen %}
+    <div class="links"><a href="{{ allgemein.start }}notizen.html">{{ texte.notizen.alle }}</a></div>
+  </section>
+  {% endif %}
   <nav class="weitere" aria-label="{{ allgemein.weitere }}">
     <h2>{{ allgemein.weitere }}</h2>
     <ul class="karten">

@@ -7,4 +7,6 @@ layout: grundgeruest
   <h1>{{ page.titel }}</h1>
   <p class="datum-zeile"><time datetime="{{ page.datum | date: "%Y-%m-%d" }}">{{ page.datum | date: allgemein.datum }}</time></p>
 {{ content }}
+  {% assign programm = site.data.programme | where: "id", page.farbe | first -%}
+  {% if programm %}<p><a href="{{ allgemein.start }}{{ programm.datei }}.html">{{ texte.start[programm.id].mehr }}</a></p>{% endif %}
 </main>
