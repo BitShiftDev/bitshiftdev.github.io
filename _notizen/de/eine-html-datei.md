@@ -31,6 +31,6 @@ Jede Folie ist ein Abschnitt in normalem HTML. Dazu kommen die Bilder und ein kl
 
 ## Was noch fehlt
 
-SlideHTML ist in Arbeit, es gibt noch keinen Download. Text ändert man heute über das HTML eines Elements, direkt auf der Folie zu schreiben kommt als Nächstes. Wer jetzt eine fertige App braucht, ist mit einem anderen Programm besser bedient.
+SlideHTML ist in Arbeit, es gibt noch keinen Download. Text schreibst und formatierst du direkt auf der Folie, aber Tabellen, Video und Ton oder der Import aus PowerPoint fehlen noch. Wer jetzt eine fertige App braucht, ist mit einem anderen Programm besser bedient.
 
 Ein Stück davon kannst du schon [im Browser ausprobieren](/#slidehtml).

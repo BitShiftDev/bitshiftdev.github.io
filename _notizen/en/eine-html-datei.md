@@ -31,6 +31,6 @@ Every slide is a section in plain HTML. The images are in there too, and a small
 
 ## What is still missing
 
-SlideHTML is in progress, and there is no download yet. Today you change text through an element's HTML. Typing right on the slide comes next. If you need a finished app now, another program will serve you better.
+SlideHTML is in progress, and there is no download yet. You type and format text right on the slide, but tables, video and sound, or import from PowerPoint are still missing. If you need a finished app now, another program will serve you better.
 
 You can already [try a small part of it in your browser](/en/#slidehtml).

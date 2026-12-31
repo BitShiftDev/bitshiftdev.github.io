@@ -9,7 +9,7 @@ fakten:
     text: "Grundversion kostenlos"
   - name: "Zum Ansehen reicht"
     text: "ein aktueller Browser"
-held: "Der Editor von SlideHTML: links die Folien, in der Mitte die Arbeitsfläche mit einer ausgewählten Form, rechts ihre Eigenschaften."
+held: "Der Editor von SlideHTML: links die Folien, in der Mitte die Arbeitsfläche mit einem ausgewählten Textfeld, rechts ihre Eigenschaften."
 inhalt:
   - { ziel: "im-editor", text: "Bearbeiten" }
   - { ziel: "vorfuehren", text: "Vorführen" }
@@ -23,6 +23,8 @@ bearbeiten:
   mehr:
     - name: "Auf der Folie"
       text: "Texte, Formen und Bilder einfügen, verschieben, skalieren und drehen, auch mehrere zugleich. Bilder werden beim Einfügen verkleinert."
+    - name: "Text"
+      text: "Du klickst ein Textfeld an und schreibst los. Schriftart, Größe, Farbe, Ausrichtung und Listen stellst du rechts ein. Eingefügter Text kommt noch ohne Formatierung an."
     - name: "Folien ordnen"
       text: "Kleine Vorschauen zeigen jede Folie, wie sie ist. Du ziehst sie in die richtige Reihenfolge und wählst Layout und Übergang."
     - name: "Automatisch gesichert"
@@ -60,9 +62,9 @@ geplant:
   einleitung: "Alles bis hierher ist gebaut. Diese Funktionen sind geplant, einen Termin für die erste Version gibt es noch nicht."
   mehr:
     - name: "Als Nächstes"
-      text: "Text direkt auf der Folie schreiben und formatieren. Heute änderst du Text über das HTML eines Elements."
+      text: "Eigene Farben für die ganze Präsentation und eigene Schriften, in die Datei eingebettet."
     - name: "Danach"
-      text: "Eigene Farben und Schriften, in die Datei eingebettet. Dazu Funktionen wie Tabellen, Video und Ton oder der Import aus PowerPoint. Welche davon schon in Version 1.0 kommen, entscheidet ein Test mit ersten Nutzern."
+      text: "Funktionen wie Tabellen, Video und Ton oder der Import aus PowerPoint. Welche davon schon in Version 1.0 kommen, entscheidet ein Test mit ersten Nutzern."
     - name: "Später"
       text: "Formeln und Code, der auf der Folie läuft."
 

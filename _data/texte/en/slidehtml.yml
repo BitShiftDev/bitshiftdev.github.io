@@ -9,7 +9,7 @@ fakten:
     text: "Basic version is free"
   - name: "All you need for viewing"
     text: "a current browser"
-held: "The SlideHTML editor, shown in German: the slides on the left, the canvas with a selected shape in the middle, its properties on the right."
+held: "The SlideHTML editor, shown in German: the slides on the left, the canvas with a selected text box in the middle, its properties on the right."
 inhalt:
   - { ziel: "im-editor", text: "Edit" }
   - { ziel: "vorfuehren", text: "Present" }
@@ -23,6 +23,8 @@ bearbeiten:
   mehr:
     - name: "On the slide"
       text: "Insert, move, scale and rotate text, shapes and images, several at once if you like. Images are scaled down when you insert them."
+    - name: "Text"
+      text: "Click a text box and start typing. You set font, size, color, alignment and lists on the right. Pasted text still arrives without its formatting."
     - name: "Arrange slides"
       text: "Small previews show every slide as it is. You drag them into the right order and choose layout and transition."
     - name: "Saved automatically"
@@ -61,9 +63,9 @@ geplant:
   einleitung: "Everything up to here is built. These features are planned, and there is no date for the first version yet."
   mehr:
     - name: "Up next"
-      text: "Type and format text right on the slide. Today you change text through an element’s HTML."
+      text: "Your own colors for the whole presentation and your own fonts, embedded in the file."
     - name: "After that"
-      text: "Your own colors and fonts, embedded in the file. Also features such as tables, video and sound, or import from PowerPoint. A test with first users decides which of them make it into version 1.0."
+      text: "Features such as tables, video and sound, or import from PowerPoint. A test with first users decides which of them make it into version 1.0."
     - name: "Later"
       text: "Formulas, and code that runs on the slide."
 
