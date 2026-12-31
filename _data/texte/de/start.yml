@@ -1,9 +1,9 @@
 # Startseite. Was die kleinen Programme beim Benutzen sagen, steht in demos.yml.
-titel: "BitShiftDev: Vier Programme zum Ausprobieren"
-beschreibung: "Timo Mielek schreibt Desktop-Programme. Hier kannst du kleine Versionen davon benutzen: Maven Detective, Mycel, Daylane und SlideHTML."
-kurz: "Timo Mielek schreibt Desktop-Programme. Hier kannst du kleine Versionen davon benutzen."
-ueberschrift: "Ich bin Timo Mielek und entwickle Desktop-Programme."
-vorstellung: "Ich studiere dual Wirtschaftsinformatik. Diese vier Programme kannst du hier direkt ausprobieren."
+titel: "BitShiftDev: Programme für Maven, Notizen, Mail und Präsentationen"
+beschreibung: "Vier Programme zum Ausprobieren im Browser: Maven Detective erklärt rote Builds, Mycel öffnet deinen Obsidian-Vault, Daylane zeigt Mails und Termine unter Linux, und SlideHTML für Präsentationen ist in Arbeit."
+kurz: "Maven Detective, Mycel, Daylane und SlideHTML: vier Programme, die du im Browser ausprobieren kannst."
+ueberschrift: "Programme für Maven-Builds, Notizen, Mail und Präsentationen."
+vorstellung: "Von jedem kannst du hier eine kleine Version ausprobieren, ohne etwas zu installieren. Entwickelt von Timo Mielek."
 
 maven:
   aufgabe: "Füge ein Maven-Log ein und lies die Diagnose."
