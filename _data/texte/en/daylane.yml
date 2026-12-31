@@ -138,7 +138,7 @@ technik:
 
 roadmap:
   titel: "Roadmap"
-  einleitung: "Planned are Gmail and Google Calendar with Google sign-in, as well as calendars and contacts over CalDAV and CardDAV. You can follow the progress on GitHub."
+  einleitung: "Planned are Gmail and Google Calendar with Google sign-in, calendars and contacts over CalDAV and CardDAV, and alias addresses as senders. In companies, the IT department will be able to decide which types of accounts are allowed. With version 1.0, Daylane will also run on Windows, macOS and Android. You can follow the progress on GitHub."
   ganz: "Full roadmap on GitHub (in German)"
   wunsch: "Suggest something"
 
