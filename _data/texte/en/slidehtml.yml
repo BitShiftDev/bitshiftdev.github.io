@@ -33,7 +33,7 @@ vorfuehren:
   referent:
     titel: "With notes and a clock"
     absaetze:
-      - "The S key opens the presenter view: current and next slide, your notes, elapsed time and the time of day. The audience only sees the slide."
+      - "In the saved file, the S key opens the presenter view: current and next slide, your notes, elapsed time and the time of day. The audience only sees the slide."
       - "The pictures show the German interface."
     alt: "Presenter view, shown in German, with the current slide, the next slide, a note, the elapsed time and the time of day."
   mehr:
@@ -57,12 +57,13 @@ datei:
 
 geplant:
   titel: "What’s coming"
+  verfolgen: "News about it goes into the notes"
   einleitung: "Everything up to here is built. These features are planned, and there is no date for the first version yet."
   mehr:
     - name: "Up next"
-      text: "Format text right on the slide, set your own colors and fonts, and embed the fonts in the file."
-    - name: "For version 1.0"
-      text: "Tables, video and sound, icons and guides. Existing presentations come in from PowerPoint or Markdown."
+      text: "Type and format text right on the slide. Today you change text through an element’s HTML."
+    - name: "After that"
+      text: "Your own colors and fonts, embedded in the file. Also features such as tables, video and sound, or import from PowerPoint. A test with first users decides which of them make it into version 1.0."
     - name: "Later"
       text: "Formulas, and code that runs on the slide."
 

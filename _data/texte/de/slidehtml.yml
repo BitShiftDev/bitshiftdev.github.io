@@ -33,7 +33,7 @@ vorfuehren:
   referent:
     titel: "Mit Notizen und Uhr"
     absaetze:
-      - "Die Taste S öffnet die Referentenansicht: aktuelle und nächste Folie, deine Notizen, Laufzeit und Uhrzeit. Das Publikum sieht nur die Folie."
+      - "In der gespeicherten Datei öffnet die Taste S die Referentenansicht: aktuelle und nächste Folie, deine Notizen, Laufzeit und Uhrzeit. Das Publikum sieht nur die Folie."
     alt: "Referentenansicht mit der aktuellen Folie „Bedienung“, der nächsten Folie, einer Notiz, Laufzeit und Uhrzeit."
   mehr:
     - name: "Steuern"
@@ -56,12 +56,13 @@ datei:
 
 geplant:
   titel: "Was noch kommt"
+  verfolgen: "Neues dazu steht in den Notizen"
   einleitung: "Alles bis hierher ist gebaut. Diese Funktionen sind geplant, einen Termin für die erste Version gibt es noch nicht."
   mehr:
     - name: "Als Nächstes"
-      text: "Text direkt auf der Folie formatieren, eigene Farben und Schriften festlegen und die Schriften in die Datei einbetten."
-    - name: "Für Version 1.0"
-      text: "Tabellen, Video und Ton, Icons und Hilfslinien. Vorhandene Präsentationen kommen aus PowerPoint oder Markdown herein."
+      text: "Text direkt auf der Folie schreiben und formatieren. Heute änderst du Text über das HTML eines Elements."
+    - name: "Danach"
+      text: "Eigene Farben und Schriften, in die Datei eingebettet. Dazu Funktionen wie Tabellen, Video und Ton oder der Import aus PowerPoint. Welche davon schon in Version 1.0 kommen, entscheidet ein Test mit ersten Nutzern."
     - name: "Später"
       text: "Formeln und Code, der auf der Folie läuft."
 
