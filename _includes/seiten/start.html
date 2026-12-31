@@ -234,6 +234,12 @@
         {% endfor -%}
       </dl>
     </div>
+    {% assign notizen = site.notizen | where: "lang", sprache | sort: "datum" | reverse | slice: 0, 3 -%}
+    <div class="frisch" id="notizen">
+      <h2>{{ allgemein.notizen }}</h2>
+      {% include notizliste.html liste=notizen %}
+      <div class="links"><a href="{{ allgemein.start }}notizen.html">{{ texte.notizen.alle }}</a></div>
+    </div>
     <div class="ueber" id="ueber-mich">
       <h2>{{ t.ueber.titel }}</h2>
       <p>{{ t.ueber.text }}</p>
