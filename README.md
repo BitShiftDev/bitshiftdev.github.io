@@ -11,6 +11,7 @@ Die Website gibt es auf Deutsch und unter `/en/` auf Englisch. Der Link in der K
 | `seiten/index.html`, `seiten/projekte/` | Adressen der Startseite und der Projektseiten, der Inhalt kommt aus `_includes/seiten/` |
 | `seiten/en/` | Dasselbe für die englische Fassung |
 | `seiten/rechtliches/` | Impressum und Datenschutz |
+| `_notizen/de/`, `_notizen/en/` | Notizen, je Sprache eine Datei mit demselben Namen. Übersicht und RSS-Feed (`notizen.xml`) entstehen daraus |
 | `seiten/404.html` | Erscheint bei falschen Adressen |
 | `_layouts/` | Vorlagen: `grundgeruest.html` ist der Rahmen jeder Seite, `projekt.html` und `text.html` bauen darauf auf |
 | `_includes/seiten/` | Aufbau der Startseite und der Projektseiten, für beide Sprachen gemeinsam |

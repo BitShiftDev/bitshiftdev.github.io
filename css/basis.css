@@ -656,3 +656,26 @@ button:not(:disabled) {
     height: 60px;
   }
 }
+
+/* Notizen nutzen die Spalte der Textseiten */
+
+.datum-zeile {
+  color: var(--leise);
+  font-size: 16px;
+}
+
+.notiz-seite li {
+  margin-top: 6px;
+  margin-left: 1.2em;
+  list-style: disc;
+}
+
+.notiz-seite pre {
+  margin-top: 16px;
+  padding: 16px;
+  overflow-x: auto;
+  border: 1px solid var(--linie);
+  border-radius: 8px;
+  background: var(--blatt);
+  font: 14px/1.6 var(--code);
+}

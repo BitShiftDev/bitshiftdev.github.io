@@ -1,0 +1,14 @@
+{%- include sprache.html -%}
+{%- assign notizen = site.notizen | where: "lang", sprache | sort: "datum" | reverse -%}
+<main id="inhalt" class="rechtliches">
+  <h1>{{ texte.notizen.titel }}</h1>
+  <p>{{ texte.notizen.einleitung }}</p>
+  <p><a href="{{ allgemein.start }}notizen.xml">{{ texte.notizen.feed }}</a></p>
+  {% for notiz in notizen -%}
+  <article>
+    <h2><a href="{{ notiz.url }}">{{ notiz.titel }}</a></h2>
+    <p class="datum-zeile"><time datetime="{{ notiz.datum | date: "%Y-%m-%d" }}">{{ notiz.datum | date: allgemein.datum }}</time></p>
+    <p>{{ notiz.beschreibung }}</p>
+  </article>
+  {% endfor %}
+</main>

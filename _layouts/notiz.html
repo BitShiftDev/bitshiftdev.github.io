@@ -1,0 +1,10 @@
+---
+layout: grundgeruest
+---
+{%- include sprache.html -%}
+<main id="inhalt" class="rechtliches notiz-seite">
+  <p><a href="{{ allgemein.start }}notizen.html">{{ texte.notizen.alle }}</a></p>
+  <h1>{{ page.titel }}</h1>
+  <p class="datum-zeile"><time datetime="{{ page.datum | date: "%Y-%m-%d" }}">{{ page.datum | date: allgemein.datum }}</time></p>
+{{ content }}
+</main>
