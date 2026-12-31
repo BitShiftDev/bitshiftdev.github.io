@@ -11,6 +11,12 @@
   {%- assign startseite = true -%}
   {%- assign seite = texte.start -%}
 {%- endif -%}
+{%- comment -%} Notizen und ihre Übersicht haben `datei` im Kopf: die Adresse ohne Sprache und Endung. {%- endcomment -%}
+{%- assign datei = programm.datei | default: page.datei -%}
+{%- if page.datei -%}
+  {%- assign uebersetzt = true -%}
+  {%- if page.datei == "notizen" -%}{%- assign seite = texte.notizen -%}{%- endif -%}
+{%- endif -%}
 {%- if programm or startseite -%}{%- assign uebersetzt = true -%}{%- endif -%}
 {%- comment -%}
   Browser heben CSS und Skripte bis zu zehn Minuten auf. Die Nummer des Builds in der Adresse sorgt dafür, dass
@@ -36,10 +42,10 @@
 <meta name="robots" content="noindex">
 {%- endif %}
 {% if uebersetzt -%}
-{%- capture adresse -%}{{ site.url }}{{ allgemein.start }}{{ programm.datei }}{%- endcapture -%}
+{%- capture adresse -%}{{ site.url }}{{ allgemein.start }}{{ datei }}{%- endcapture -%}
 {%- capture bild -%}{{ site.url }}{{ allgemein.vorschau }}vorschau{% if programm %}-{{ programm.datei }}{% endif %}.png{%- endcapture -%}
 <link rel="canonical" href="{{ adresse }}">
-{% include sprachen.html datei=programm.datei -%}
+{% include sprachen.html datei=datei -%}
 <meta property="og:type" content="website">
 <meta property="og:locale" content="{{ allgemein.locale }}">
 {% for andere in site.sprachen -%}
@@ -55,10 +61,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{% if programm %}{{ programm.name }}: {{ programm.satz[sprache] }}{% else %}{{ allgemein.vorschau_alt }} {{ site.data.programme | map: "name" | join: ", " }}{% endif %}">
 <meta name="twitter:card" content="summary_large_image">
-{% include daten.html programm=programm %}
+{% unless page.datei %}{% include daten.html programm=programm %}{% endunless %}
 {% endif -%}
 <meta name="theme-color" content="{{ programm.hell | default: "#ffffff" }}" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="{{ programm.dunkel | default: "#151618" }}" media="(prefers-color-scheme: dark)">
+<link rel="alternate" type="application/rss+xml" title="BitShiftDev: {{ allgemein.notizen }}" href="{{ allgemein.start }}notizen.xml">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/bilder/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/bilder/apple-touch-icon.png">
@@ -84,13 +91,14 @@
 <script type="module" src="/js/{{ datei }}.js{{ stand }}"></script>
 {% endfor -%}
 </head>
-<body{% if programm %} class="{{ programm.id }} mit-figur"{% elsif page.klasse %} class="{{ page.klasse }}"{% endif %}>
+<body{% if page.farbe %} class="{{ page.farbe }}"{% elsif programm %} class="{{ programm.id }} mit-figur"{% elsif page.klasse %} class="{{ page.klasse }}"{% endif %}>
 <a class="sprunglink" href="#inhalt">{{ allgemein.sprunglink }}</a>
 
 <header class="kopf">
   <p>{% if startseite %}<strong>BitShiftDev</strong>{% else %}<a href="{{ allgemein.start }}"><strong>BitShiftDev</strong></a>{% endif %}</p>
   <nav aria-label="{{ allgemein.navigation }}">
     <a href="{{ allgemein.start }}#programme">{{ allgemein.programme }}</a>
+    <a href="{{ allgemein.start }}notizen.html">{{ allgemein.notizen }}</a>
     <a href="{{ allgemein.start }}#ueber-mich">{{ allgemein.ueber_mich }}</a>
     <a href="https://github.com/BitShiftDev">GitHub</a>
     <a href="mailto:timomielek@bitshiftdev.de">{{ allgemein.mail }}</a>
@@ -99,7 +107,7 @@
   {% for andere in site.sprachen -%}
   {% if andere != sprache -%}
   {% assign ziel = site.data.texte[andere].allgemein -%}
-  <a class="sprachwechsel" href="{{ ziel.start }}{% if programm %}{{ programm.datei }}.html{% endif %}" lang="{{ andere }}" hreflang="{{ andere }}">{{ ziel.sprachname }}</a>
+  <a class="sprachwechsel" href="{{ ziel.start }}{% if datei %}{{ datei }}.html{% endif %}" lang="{{ andere }}" hreflang="{{ andere }}">{{ ziel.sprachname }}</a>
   {% endif -%}
   {% endfor -%}
 </header>

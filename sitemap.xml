@@ -9,5 +9,10 @@ layout: null
   {% for programm in site.data.programme -%}
   {% include sitemap-eintrag.xml start=start datei=programm.datei -%}
   {% endfor -%}
+  {% include sitemap-eintrag.xml start=start datei="notizen" -%}
+  {% assign notizen = site.notizen | where: "lang", sprache -%}
+  {% for notiz in notizen -%}
+  {% include sitemap-eintrag.xml start=start datei=notiz.datei -%}
+  {% endfor -%}
   {% endfor -%}
 </urlset>
