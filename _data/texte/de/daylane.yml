@@ -138,7 +138,7 @@ technik:
 
 roadmap:
   titel: "Roadmap"
-  einleitung: "Geplant sind Gmail und Google Kalender mit Anmeldung bei Google sowie Kalender und Kontakte über CalDAV und CardDAV. Den Stand siehst du auf GitHub."
+  einleitung: "Geplant sind Gmail und Google Kalender mit Anmeldung bei Google, Kalender und Kontakte über CalDAV und CardDAV sowie Alias-Adressen als Absender. In Unternehmen kann die IT künftig festlegen, welche Arten von Konten erlaubt sind. Mit Version 1.0 läuft Daylane auch unter Windows, macOS und Android. Den Stand siehst du auf GitHub."
   ganz: "Ganze Roadmap auf GitHub"
   wunsch: "Etwas vorschlagen"
 
