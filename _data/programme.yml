@@ -28,7 +28,7 @@
   system:
     de: IntelliJ, Terminal, CI
     en: IntelliJ, terminal, CI
-  version: "0.1.8"
+  version: "0.2.0"
   laden:
     text:
       de: Plugin installieren
@@ -40,6 +40,10 @@
   kategorie: DeveloperApplication
   betriebssysteme: Windows, macOS, Linux
   neues:
+    - version: "0.2.0"
+      datum: 2027-01-01
+      de: Zeigt die Versionskonflikte eines Moduls nach Risiko und alle Dependencies als Liste oder Baum, auch in einem Tab direkt in der pom.xml. Beim Ausschließen, Entfernen und Festlegen einer Version siehst du vorher, was sich ändert.
+      en: Shows the version conflicts of a module by risk and all dependencies as a list or a tree, also in a tab right in your pom.xml. When you exclude or remove a dependency or set its version, you see what changes beforehand.
     - version: "0.1.8"
       datum: 2026-12-26
       de: Findet die Ursache auch in Logs aus der Windows-Konsole, aus Docker-Builds und aus Zitaten. Erklärt gescheiterte Veröffentlichungen genauer und erkennt als 29. Fehlerart Java-Programme, die in exec:java abbrechen.
@@ -48,10 +52,6 @@
       datum: 2026-12-25
       de: Erkennt 28 statt 15 Fehlerarten, unterstützt Maven 4 ab 4.0.0-rc-7 und gibt die Diagnose auch als JSON oder SARIF aus. Zugangsdaten erscheinen jetzt maskiert.
       en: Recognizes 28 instead of 15 kinds of failure, supports Maven 4 from 4.0.0-rc-7 and also outputs the diagnosis as JSON or SARIF. Credentials now show up masked.
-    - version: "0.1.6"
-      datum: 2026-12-24
-      de: Zeigt die Konflikt-Matrix auf Wunsch in einem eigenen Tab und blendet Module ohne Abweichung aus. Der Fuchs Pom begleitet dich jetzt auch im Plugin.
-      en: Opens the conflict matrix in its own tab if you like and hides modules without deviations. Pom the fox now keeps you company in the plugin, too.
   hell: "#fcf5dc"
   dunkel: "#211e14"
 
