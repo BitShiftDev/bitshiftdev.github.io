@@ -907,8 +907,8 @@ export const REGELN = [
     "regex": "There was an error in the forked process: (?<class>(?:[\\w$]+/)+[\\w$]+)$"
    }
   ],
-  "fix": "Gewinnende Version prüfen und pinnen",
-  "fix_en": "Check and pin the winning version"
+  "fix": "Gewinnende Version prüfen und pinnen („Warum diese Version?“)",
+  "fix_en": "Check and pin the winning version (“Why This Version?”)"
  },
  {
   "id": "external-program",
