@@ -133,7 +133,13 @@ dependencies:
     absaetze:
       - 'Alt+Enter on a dependency shows the full decision chain. Every step leads to the <mark class="fund">line in the POM</mark> that caused it.'
       - "If you set a property that has no effect at all, Maven Detective tells you that too."
-    alt: "Why jackson-databind 2.18.2? The version comes from an imported BOM, and every step names its line in the POM."
+    alt: "Why jackson-databind 2.15.4? The module gateway sets the version itself and displaces 2.18.2. Every step names its line in the POM."
+  modul:
+    titel: "All dependencies of a module"
+    absaetze:
+      - 'A tab next to the text of the pom.xml shows conflicts, list and tree. <mark class="fund">Risky conflicts come first</mark>, and the reversed tree shows who brings a dependency in.'
+      - "Right-click a dependency to exclude it, remove it or set its version. You see beforehand which version applies afterwards."
+    alt: "Dependencies tab in the pom.xml: in the tree, jackson-databind 2.18.2 is struck through because 2.15.4 applies. The menu for Guava offers to exclude it or to set its version."
   konflikte:
     titel: "Conflicts between modules"
     absaetze:

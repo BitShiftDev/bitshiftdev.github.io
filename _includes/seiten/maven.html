@@ -38,7 +38,7 @@
     <h2>{{ t.diagnose.titel }}</h2>
     <p class="einleitung">{{ t.diagnose.einleitung }}</p>
     <h3>{{ t.diagnose.ide }}</h3>
-    <figure class="bild"><picture><source media="(max-width: 760px)" srcset="{{ ordner }}karte.webp" width="800" height="296"><img src="{{ ordner }}karte-ganz.webp" alt="{{ t.diagnose.ide_alt }}" width="1516" height="296"></picture></figure>
+    <figure class="bild"><picture><source media="(max-width: 760px)" srcset="{{ ordner }}karte.webp" width="1175" height="369"><img src="{{ ordner }}karte-ganz.webp" alt="{{ t.diagnose.ide_alt }}" width="1516" height="517"></picture></figure>
     <h3>{{ t.diagnose.terminal }}</h3>
     <pre class="code" tabindex="0" role="region" aria-label="{{ t.diagnose.terminal_name }}"><code>{{ t.diagnose.terminal_ausgabe }}</code></pre>
     <h3>{{ t.diagnose.arten }}</h3>
@@ -60,10 +60,11 @@
   <section class="teil" id="dependencies">
     <h2>{{ t.dependencies.titel }}</h2>
     <p class="einleitung">{{ t.dependencies.einleitung }}</p>
-    {% include reihe.html text=t.dependencies.warum ordner=ordner bild="warum" gross="warum-ganz" breite="977" hoehe="245" %}
-    {% include reihe.html text=t.dependencies.konflikte ordner=ordner bild="konflikte" gross="konflikte-ganz" breite="1142" hoehe="466" %}
-    {% include reihe.html text=t.dependencies.upgrade ordner=ordner bild="upgrade" gross="upgrade-ganz" breite="740" hoehe="166" %}
-    {% include reihe.html text=t.dependencies.preflight ordner=ordner bild="preflight" gross="preflight-ganz" breite="1070" hoehe="385" %}
+    {% include reihe.html text=t.dependencies.warum ordner=ordner bild="warum" gross="warum-ganz" breite="977" hoehe="372" %}
+    {% include reihe.html text=t.dependencies.modul ordner=ordner bild="pom-tab" gross="pom-tab-ganz" breite="1000" hoehe="643" %}
+    {% include reihe.html text=t.dependencies.konflikte ordner=ordner bild="konflikte" gross="konflikte-ganz" breite="1142" hoehe="573" %}
+    {% include reihe.html text=t.dependencies.upgrade ordner=ordner bild="upgrade" gross="upgrade-ganz" breite="1000" hoehe="223" %}
+    {% include reihe.html text=t.dependencies.preflight ordner=ordner bild="preflight" gross="preflight-ganz" breite="1070" hoehe="378" %}
     {% include mehr.html liste=t.dependencies.mehr %}
   </section>
 

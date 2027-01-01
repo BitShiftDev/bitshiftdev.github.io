@@ -18,6 +18,7 @@ const ORTE = [
   { an: "#dependencies .reihe:nth-of-type(2) figure", breit: true, fund: 0 },
   { an: "#dependencies .reihe:nth-of-type(3) figure", breit: true, fund: 0 },
   { an: "#dependencies .reihe:nth-of-type(4) figure", breit: true, fund: 0 },
+  { an: "#dependencies .reihe:nth-of-type(5) figure", breit: true, fund: 0 },
   { an: "#einrichten > h2" },
   { an: "#einrichten > pre", fund: 0 },
   { an: "#grenzen > h2", fund: 0 },
